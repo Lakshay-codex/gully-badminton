@@ -158,6 +158,12 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #resBadge b{display:block;font:400 17px/1.05 var(--display)}
 #resBadge small{font:600 12px/1 var(--body)}
 #resImg{position:absolute;right:-4%;bottom:0;height:100%;max-height:300px;transform:rotate(6deg);transform-origin:bottom center;filter:drop-shadow(0 6px 0 rgba(27,18,48,.35))}
+#resHeckle{display:flex;align-items:center;gap:10px;margin:8px auto 2px;max-width:340px;background:var(--card);color:var(--card-ink);border:3px solid var(--ink);border-radius:16px;padding:6px 12px 6px 6px;transform:rotate(-1.5deg);animation:heckleIn .4s 1.2s both}
+#resHeckle[hidden]{display:none}
+#resHeckle img{width:44px;height:44px;flex:none;border-radius:50%;border:3px solid var(--pink,#ff4fa0);background:#fff;object-fit:cover;object-position:50% 8%}
+#resHeckle p{margin:0;text-align:left;font:700 15px/1.15 var(--body)}
+#resHeckle small{display:block;font:600 11px/1.2 var(--body);opacity:.7;margin-top:2px}
+@keyframes heckleIn{from{opacity:0;transform:translateY(8px) rotate(-1.5deg) scale(.9)}to{opacity:1;transform:rotate(-1.5deg)}}
 #resSay{position:absolute;left:4px;top:86px;background:var(--card);color:var(--card-ink);border:3px solid var(--ink);border-radius:14px;padding:6px 10px;font:700 13px/1.2 var(--body);max-width:48%;z-index:2}
 .statcard{background:var(--panel);border:4px solid var(--ink);border-radius:18px;padding:6px 14px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
 .statcard div{display:flex;justify-content:space-between;padding:7px 0;font:600 15px/1 var(--body);border-bottom:2px dashed var(--edge)}
@@ -331,6 +337,127 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:30;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:18px;
   padding:14px 18px;font:400 22px/1.1 var(--display);text-align:center;box-shadow:0 6px 0 var(--ink);max-width:86%;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- 0.6.1 menu + settings screens ---- */
+#menu{background:repeating-conic-gradient(from 0deg at 50% 24%,#3a1d70 0deg 9deg,#2a1650 9deg 18deg);overflow-x:hidden}
+#menu::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(rgba(27,18,48,0),rgba(27,18,48,.8));pointer-events:none;z-index:0}
+#menu .wrap{position:relative;z-index:1;gap:12px;padding-block:30px 14px}
+.bunting{position:absolute;left:0;right:0;top:0;height:26px;display:flex;justify-content:space-between;padding:9px 4px 0;box-sizing:border-box;z-index:1;
+  background:linear-gradient(rgba(201,191,232,.6),rgba(201,191,232,.6)) 0 8px/100% 2px no-repeat}
+.bunting i{width:14px;height:14px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.mtop{display:flex;align-items:center;gap:8px}
+.mtop .grow{flex:1}
+.starpill{display:flex;align-items:center;gap:6px;background:var(--ink);border:3px solid var(--yellow);border-radius:999px;padding:6px 12px;font:700 15px/1 var(--body)}
+.starpill span{color:var(--yellow);font-size:17px}
+.sq.mlime{background:var(--lime)} .sq.mblue{background:var(--blue)} .sq.myellow{background:var(--yellow)}
+.sq.qmark{font:400 22px/1 var(--display)}
+.sq svg{display:block}
+#menu .logo{transform:rotate(-4deg);width:min(250px,66%);margin-top:4px}
+#menu .tag{font-size:14px;font-weight:600;color:#e6defa;margin-top:-4px}
+.hero{position:relative;height:58px;z-index:1}
+.hero .peek{position:absolute;right:-58px;top:-14px;height:176px;transform:scaleX(-1);pointer-events:none}
+.hero .bubble{position:absolute;right:86px;top:8px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:5px 10px;font:700 13px/1.2 var(--body);
+  transform:rotate(3deg);box-shadow:0 3px 0 var(--ink);white-space:nowrap;max-width:62vw;overflow:hidden;text-overflow:ellipsis}
+.story-btn{position:relative;z-index:2;min-height:118px;padding:12px 14px 12px 112px;align-items:flex-start}
+.story-btn img{position:absolute;left:-4px;bottom:-4px;width:auto;height:150px;border:0;border-radius:0;background:none;object-fit:contain}
+.story-btn .sinfo{display:flex;flex-direction:column;gap:4px;width:100%}
+.story-btn b{font-size:24px}
+.story-btn .prog{display:flex;align-items:center;gap:8px;margin-top:2px}
+.story-btn .prog .trk{flex:1;height:10px;border-radius:99px;background:rgba(27,18,48,.2);overflow:hidden;display:block}
+.story-btn .prog .trk i{display:block;height:100%;width:0;background:var(--ink);border-radius:99px}
+.story-btn .prog em{font:700 12px/1 var(--body);font-style:normal}
+.story-btn strong{align-self:flex-start;margin-top:3px;background:var(--ink);color:var(--lime);border-radius:999px;padding:5px 12px;font:400 13px/1.2 var(--display)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:2}
+.tile{height:100px;border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;color:var(--ink)}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.tile b{display:block;font:400 17px/1 var(--display)}
+.tile small{display:block;font:600 12px/1.2 var(--body);margin-top:3px}
+.tile img{width:30px;height:30px;transform:rotate(-30deg)}
+.tpink{background:var(--pink);color:#fff;transform:rotate(-1.5deg)} .tblue{background:var(--blue);transform:rotate(1.5deg)}
+.tpink:active{transform:rotate(-1.5deg) translateY(4px)} .tblue:active{transform:rotate(1.5deg) translateY(4px)}
+.news{display:flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 12px;transform:rotate(-1deg);position:relative;z-index:2}
+.news span{flex:none;background:var(--ink);color:var(--yellow);border-radius:6px;padding:4px 6px;font:400 11px/1 var(--display)}
+.news b{font:700 13px/1.25 var(--body)}
+.bigsig{align-self:center;background:var(--ink);border:3px solid var(--pink);border-radius:999px;padding:8px 16px;opacity:1;font:700 15px/1 var(--body);margin-top:6px}
+.ver{align-self:center;font:600 11px/1 var(--body);color:var(--muted)}
+/* screens with a header */
+#settings,#privacy,#credits{background:var(--night)}
+.shead{display:flex;align-items:center;gap:12px;padding:max(18px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));background:var(--violet);border-bottom:4px solid var(--ink);flex:none}
+.shead.plain{background:none;border:0}
+.shead h1{margin:0;font:400 clamp(20px,6.6vw,26px)/1 var(--display);color:var(--lime);transform:rotate(-2deg)}
+.shead em{margin-left:auto;font:700 15px/1 var(--body);font-style:normal;color:var(--muted)}
+.sq.back{font:400 20px/1 var(--display);box-shadow:0 4px 0 var(--ink)}
+.sbody{width:100%;max-width:460px;margin:0 auto;box-sizing:border-box;padding:16px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
+.sh{margin:10px 4px 0;font:400 13px/1 var(--display);color:var(--yellow);letter-spacing:.04em}
+.scard{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:4px 14px}
+.srow{display:flex;align-items:center;gap:10px;min-height:52px;width:100%;font:700 16px/1.2 var(--body);color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.srow+.srow{border-top:2px dashed #e4ddf5}
+.srow.danger{color:#c2185b}
+.srow .go{margin-left:auto;font:700 24px/1 var(--body);color:var(--purple)}
+.srow.danger .go{color:#c2185b}
+.sval{margin-left:auto;font:600 15px/1 var(--body);font-style:normal;color:#5b4a86}
+.tg{margin-left:auto;flex:none;width:58px;height:34px;border-radius:99px;border:3px solid var(--ink);background:#cfc6e6;position:relative;cursor:pointer;padding:0;transition:background .15s}
+.tg i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box;transition:left .15s}
+.tg[aria-pressed="true"]{background:var(--green)} .tg[aria-pressed="true"] i{left:27px}
+.sseg{margin-left:auto;background:#fff;border-color:var(--ink);padding:2px}
+.sseg button{flex:none;color:var(--ink);padding:9px 10px;font-size:13px}
+.pcard{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.pcard.plime{background:var(--lime)}
+.pcard h2{margin:0;font:400 15px/1.15 var(--display)}
+.pcard p{margin:0;font:500 14px/1.35 var(--body);color:#3a2f55}
+.pcard.plime p{color:var(--ink)}
+.pbtn{align-self:flex-start;margin-top:4px;border:3px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);padding:10px 12px;font:700 14px/1 var(--body);color:var(--ink);cursor:pointer;min-height:44px}
+.pyellow{background:var(--yellow)} .pblue{background:var(--blue)} .ppink{background:var(--pink);color:#fff}
+.clogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:4px}
+.clogo img{width:200px;transform:rotate(-3deg)}
+.clogo span{font:700 14px/1 var(--body);color:var(--muted)}
+.clogo b{background:var(--pink);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font:400 15px/1 var(--display);transform:rotate(2deg);box-shadow:0 4px 0 var(--ink)}
+.crow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font:600 14px/1.3 var(--body)}
+.crow+.crow{border-top:2px dashed #e4ddf5}
+.crow b{text-align:right}
+.disc{margin:8px 0;font:600 13px/1.4 var(--body)}
+.ded{margin:14px 0 0;text-align:center;font:600 14px/1.4 var(--body);color:#e6defa}
+/* how to play */
+#howto{background:repeating-conic-gradient(from 0deg at 50% 30%,#3a1d70 0deg 9deg,#2a1650 9deg 18deg)}
+.hcard{flex:1;min-height:0;margin:4px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:var(--violet);border:4px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden;max-width:460px;align-self:center;width:calc(100% - 32px);box-sizing:border-box}
+.hart{flex:1 1 52%;min-height:180px;background:#3a1d70;border-bottom:4px solid var(--ink);display:grid;place-items:center;padding:14px;box-sizing:border-box;position:relative;overflow:hidden}
+.htext{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.htext h2{margin:0;font:400 21px/1.1 var(--display);color:var(--yellow)}
+.htext p{margin:0;font:500 16px/1.4 var(--body)}
+.hdots{display:flex;justify-content:center;gap:8px;padding:16px 0 10px}
+.hdots i{width:10px;height:10px;border-radius:99px;background:#7a68b0;transition:width .2s}
+.hdots i.on{width:26px;background:var(--lime)}
+.hnav{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:0 max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));max-width:460px;width:100%;box-sizing:border-box;align-self:center}
+.hprev{background:#fff;color:var(--ink)}
+.hchip{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 13px/1.1 var(--body);text-align:center}
+.hchip b{font:400 15px/1 var(--display)} .hchip i{font-style:normal;font-size:24px;line-height:1}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(280px,100%)}
+.hrings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(310px,100%);text-align:center;font:700 11px/1.1 var(--body)}
+.hrings div div{width:52px;height:52px;border-radius:50%;box-sizing:border-box;border:6px solid;margin:0 auto 6px}
+/* confirm dialog */
+#confirm{background:rgba(20,10,40,.8);align-items:center;justify-content:center;z-index:20}
+.dlg{position:relative;width:min(316px,86%);background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:54px 18px 18px;display:flex;flex-direction:column;gap:10px;text-align:center;margin-top:40px}
+.dface{position:absolute;left:50%;top:-44px;width:84px;height:84px;margin-left:-42px;border-radius:50%;border:4px solid var(--pink);background:#fff;overflow:hidden;box-sizing:border-box}
+.dface img{position:absolute;width:210px;left:-67px;top:-56px}
+.dlg h2{margin:0;font:400 22px/1.1 var(--display)}
+.dlg h2.red{color:#c2185b}
+.dlg p{margin:0;font:600 15px/1.35 var(--body)}
+.dlg .dq{font:700 14px/1.3 var(--body);color:var(--purple)}
+.dlg .big-btn{font-size:18px;margin-top:6px}
+.dno{min-height:48px;border:3px solid var(--ink);border-radius:14px;background:#fff;font:700 15px/1 var(--body);color:var(--ink);cursor:pointer}
+.dno.red{color:#c2185b}
+.big-btn.lime{background:var(--lime)}
+/* pause */
+#pause .box{background:var(--violet);border:4px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);padding:20px 18px 14px;width:min(320px,88%);gap:11px}
+#pause h2{color:var(--lime);transform:rotate(-3deg)}
+.pscore{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);border-radius:14px;padding:10px;font:700 14px/1 var(--body)}
+.pscore b{font:400 22px/1 var(--display)} .pscore .po{color:var(--pink)} .pscore .py{color:var(--lime)}
+.pscore em{font:400 12px/1 var(--display);font-style:normal;background:var(--yellow);color:var(--ink);border-radius:8px;padding:4px 7px}
+#pause .duo .btn{font-size:15px;padding:12px 8px}
+.mini{min-height:46px;border:3px solid var(--ink);border-radius:14px;background:#cfc6e6;font:700 14px/1 var(--body);color:var(--ink);cursor:pointer}
+.mini[aria-pressed="true"]{background:var(--green)}
+.ptip{display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 10px;text-align:left}
+.ptip span{flex:none;background:var(--blue);border:2px solid var(--ink);border-radius:8px;padding:4px 6px;font:400 11px/1 var(--display)}
+.ptip b{font:600 13px/1.3 var(--body)}
 </style>
 
 <div id="stage">
@@ -354,21 +481,120 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
   <!-- MENU -->
   <div class="layer scroll gutter" id="menu">
+    <div class="bunting" id="bunting" aria-hidden="true"></div>
     <div class="wrap">
-      <img class="logo" src="a-0.6.1/logo.png" alt="Gully Badminton">
-      <p class="tag">Kunicka Aunty took every court in the gully. Win them back.</p>
-      <button class="story-btn" id="storyBtn"><img src="a-0.6.1/char-dboy.png" alt=""><div><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span></div></button>
-      <button class="quick-btn" id="quickBtn" aria-label="Quick match: choose your opponent"><img src="a-0.6.1/btn-quick.png" alt=""></button>
-      <div class="row"><label>Level</label><div class="seg" id="lvl" role="group" aria-label="Quick match level">
-        <button data-v="0" aria-pressed="false">Easy</button><button data-v="1" aria-pressed="true">Medium</button><button data-v="2" aria-pressed="false">Hard</button></div></div>
-      <div class="row"><label>Controls</label><div class="seg" id="ctl" role="group" aria-label="Controls">
-        <button data-v="swipe" aria-pressed="true">Swipe</button><button data-v="tap" aria-pressed="false">Tap only</button></div></div>
-      <div class="duo">
-        <button class="btn pink" id="surviveBtn">Practice<small>Beaten opponents · no timer</small></button>
-        <button class="btn ghost" id="soundBtn">Sound: on<small>tap to switch</small></button>
+      <div class="mtop">
+        <div class="starpill"><span>★</span><b id="mStars">0 / 0</b></div>
+        <span class="grow"></span>
+        <button class="sq mlime" id="sndQuick" aria-label="Sound on"></button>
+        <button class="sq mblue qmark" id="howBtn" aria-label="How to play">?</button>
+        <button class="sq myellow" id="setBtn" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </div>
-      <button class="linkish" id="howBtn">How to play</button>
-      <div class="sig">Made with <span>❤</span> by MajorBeast</div>
+      <img class="logo" src="a-0.6.1/logo.png" alt="Gully Badminton">
+      <p class="tag">Kunicka Aunty took every court in the gully.<br>Win them back.</p>
+      <div class="hero" aria-hidden="true">
+        <img class="peek" src="a-0.6.1/kunicka-idle.png" alt="">
+        <div class="bubble" id="mBubble">This gully is MINE, beta!</div>
+      </div>
+      <button class="story-btn" id="storyBtn"><img src="a-0.6.1/char-dboy.png" alt=""><div class="sinfo"><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span><div class="prog"><span class="trk"><i id="storyBar"></i></span><em id="storyCount">0 / 5</em></div><strong id="storyGo">▶ PLAY</strong></div></button>
+      <div class="tiles">
+        <button class="tile tpink" id="quickBtn"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFC83D" stroke="#1B1230" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span><b>QUICK MATCH</b><small>90 sec vs anyone</small></span></button>
+        <button class="tile tblue" id="surviveBtn"><img src="a-0.6.1/shuttle.png" alt=""><span><b>PRACTICE</b><small>No timer, no pressure</small></span></button>
+      </div>
+      <div class="news"><span>GULLY NEWS</span><b id="mNews"></b></div>
+      <div class="sig bigsig">Made with <span>❤</span> by MajorBeast</div>
+      <small class="ver" id="mVer"></small>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="layer scroll" id="settings" hidden>
+    <div class="shead"><button class="sq back" id="setBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>SETTINGS</h1></div>
+    <div class="sbody">
+      <p class="sh">SOUND</p>
+      <div class="scard">
+        <div class="srow"><span>Sound effects</span><button class="tg" id="tSfx" aria-label="Sound effects"><i></i></button></div>
+        <div class="srow"><span>Music</span><button class="tg" id="tMusic" aria-label="Music"><i></i></button></div>
+        <div class="srow"><span>Vibration</span><button class="tg" id="tVib" aria-label="Vibration"><i></i></button></div>
+      </div>
+      <p class="sh">GAMEPLAY</p>
+      <div class="scard">
+        <div class="srow"><span>Controls</span><div class="seg sseg" id="ctl" role="group" aria-label="Controls"><button data-v="swipe" aria-pressed="true">Swipe</button><button data-v="tap" aria-pressed="false">Tap only</button></div></div>
+        <div class="srow"><span>Level</span><div class="seg sseg" id="lvl" role="group" aria-label="Quick match level"><button data-v="0" aria-pressed="false">Easy</button><button data-v="1" aria-pressed="true">Medium</button><button data-v="2" aria-pressed="false">Hard</button></div></div>
+      </div>
+      <p class="sh">HELP</p>
+      <div class="scard">
+        <button class="srow" id="sHow"><span>How to play</span><b class="go">›</b></button>
+        <button class="srow" id="sTut"><span>Replay the tutorial</span><b class="go">›</b></button>
+        <button class="srow" id="sMail" hidden><span>Contact support</span><b class="go">›</b></button>
+        <button class="srow" id="sRate" hidden><span>Rate Gully Badminton</span><b class="go">★</b></button>
+      </div>
+      <p class="sh">PRIVACY &amp; DATA</p>
+      <div class="scard">
+        <button class="srow" id="sPriv"><span>Privacy &amp; your data</span><b class="go">›</b></button>
+        <button class="srow danger" id="sReset"><span>Reset progress</span><b class="go">›</b></button>
+      </div>
+      <p class="sh">ABOUT</p>
+      <div class="scard">
+        <button class="srow" id="sCred"><span>Credits &amp; sounds</span><b class="go">›</b></button>
+        <div class="srow"><span>Version</span><em class="sval" id="sVer"></em></div>
+      </div>
+      <div class="sig bigsig">Made with <span>❤</span> by MajorBeast</div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div class="layer" id="howto" hidden>
+    <div class="shead plain"><button class="sq back" id="howBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>HOW TO PLAY</h1><em id="howStep">1 / 5</em></div>
+    <div class="hcard"><div class="hart" id="howArt"></div><div class="htext"><h2 id="howTitle"></h2><p id="howText"></p></div></div>
+    <div class="hdots" id="howDots"></div>
+    <div class="hnav"><button class="btn hprev" id="howPrev">BACK</button><button class="btn lime" id="howNext">NEXT ▶</button></div>
+    <div class="sig">Made with <span>❤</span> by MajorBeast</div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="layer scroll" id="privacy" hidden>
+    <div class="shead"><button class="sq back" id="privBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>PRIVACY &amp; DATA</h1></div>
+    <div class="sbody">
+      <div class="pcard plime"><h2>SAVED ON THIS PHONE ONLY</h2><p>Your stars and chapters stay on this device. No account, no sign-in. We never ask for your name or email.</p></div>
+      <div class="pcard" id="pAds" hidden><h2>ADS KEEP THE GULLY FREE</h2><p>Our ad partner may use your device's advertising ID to choose ads. You can change how it is used at any time.</p><button class="pbtn pyellow" id="pAdBtn">Ad privacy choices</button></div>
+      <div class="pcard" id="pPol" hidden><h2>PRIVACY POLICY</h2><p>The full details, in plain words.</p><button class="pbtn pblue" id="pPolBtn">Read the privacy policy ↗</button></div>
+      <div class="pcard"><h2>DELETE YOUR DATA</h2><p>Reset progress wipes everything this game saved. Uninstalling the game does the same.</p><button class="pbtn ppink" id="pReset">Reset progress</button></div>
+      <div class="pcard" id="pMail" hidden><h2>QUESTIONS?</h2><p>Write to us at <b id="pMailAddr"></b>. We reply within 3 days.</p></div>
+      <div class="sig bigsig">Made with <span>❤</span> by MajorBeast</div>
+    </div>
+  </div>
+
+  <!-- CREDITS -->
+  <div class="layer scroll" id="credits" hidden>
+    <div class="shead"><button class="sq back" id="credBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>CREDITS</h1></div>
+    <div class="sbody">
+      <div class="clogo"><img src="a-0.6.1/logo.png" alt="Gully Badminton"><span id="cVer"></span><b>A MAJORBEAST GAME</b></div>
+      <p class="sh">THE CREW</p>
+      <div class="scard">
+        <div class="crow"><span>Game, story &amp; art direction</span><b>MajorBeast</b></div>
+        <div class="crow"><span>UI &amp; UX design</span><b>MajorBeast</b></div>
+        <div class="crow"><span>Music &amp; jingles</span><b>Made in-house</b></div>
+      </div>
+      <p class="sh">THANK YOU</p>
+      <div class="scard">
+        <div class="crow"><span>Crowd, whistle &amp; court sounds</span><b>Pixabay creators, edited by us</b></div>
+        <div class="crow"><span>Fonts</span><b>Bungee, Fredoka (SIL Open Font License)</b></div>
+      </div>
+      <p class="sh">DISCLAIMER</p>
+      <div class="scard"><p class="disc">Gully Badminton is a work of fiction. Its story is an original story from the developer's imagination. All characters, names, places and items in this game are fictional. Any resemblance to real persons, living or dead, or to real places, products or events is purely coincidental.</p></div>
+      <p class="ded">For every kid who played badminton in the street<br>until the streetlights came on.</p>
+      <div class="sig bigsig">Made with <span>❤</span> by MajorBeast</div>
+    </div>
+  </div>
+
+  <!-- CONFIRM (reset progress / leave the game) -->
+  <div class="layer" id="confirm" hidden>
+    <div class="dlg" role="dialog" aria-labelledby="cfT">
+      <div class="dface"><img src="a-0.6.1/kunicka-idle.png" alt="Kunicka Aunty"></div>
+      <h2 id="cfT"></h2><p id="cfP"></p><p class="dq" id="cfQ"></p>
+      <button class="big-btn lime" id="cfSafe"></button>
+      <button class="dno" id="cfDanger"></button>
     </div>
   </div>
 
@@ -502,9 +728,12 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <div class="layer" id="pause" hidden>
     <div class="box">
       <h2>PAUSED</h2>
-      <button class="big-btn" id="resumeBtn">RESUME</button>
-      <button class="btn purple" id="restartBtn">Restart match</button>
-      <button class="btn ghost" id="quitBtn">Quit</button>
+      <div class="pscore" id="pScore"></div>
+      <button class="big-btn lime" id="resumeBtn">▶ RESUME</button>
+      <div class="duo"><button class="btn purple" id="restartBtn">↻ Restart</button><button class="btn ghost" id="pSetBtn">Settings</button></div>
+      <div class="duo"><button class="mini" id="pSfx">Sound ON</button><button class="mini" id="pMusic">Music ON</button></div>
+      <button class="linkish" id="quitBtn">Quit</button>
+      <div class="ptip"><span>TIP</span><b id="pTip"></b></div>
       <div class="sig">Made with <span>❤</span> by MajorBeast</div>
     </div>
   </div>
@@ -520,6 +749,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
         <div id="resSay"></div>
         <img id="resImg" src="a-0.6.1/char-uncle.png" alt="">
       </div>
+      <div id="resHeckle" hidden><img src="a-0.6.1/kunicka-idle.png" alt=""><p><b>"Hmph. Fixed match."</b><small>Kunicka Aunty, from the sidelines</small></p></div>
       <div class="statcard" id="resStats"></div>
       <div id="hintBox" hidden><button class="btn" id="hintBtn">🎬 Watch an ad · get a hint<small>how to beat Kunicka</small></button><p id="hintText" hidden></p></div>
       <div class="resbtns"><button class="sqbig" id="retryBtn" aria-label="Play this match again">↻</button><button class="big-btn" id="nextBtn">NEXT MATCH ▶</button></div>
@@ -723,6 +953,7 @@ const QUICK_GOAL = {k:"special", n:1, t:"Survive a Harsh Punishment (perfect tim
 const SAVE_KEY="gully-badminton-041";
 let SAVE={prog:{}, stars:{}, level:1, controls:"swipe", muted:false};
 try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); if(s) SAVE={...SAVE,...s}; }catch(e){}
+if(SAVE.muted){ SAVE.sfxOff=SAVE.musicOff=true; } delete SAVE.muted; // 0.6.1: one mute became separate sound and music switches
 function persist(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }catch(e){} }
 const prog=ch=>SAVE.prog[ch]||0;
 const nStages=ch=>STORY[ch].stages.length;
@@ -750,7 +981,7 @@ function initAudio(){
   for(const f of SND_FILES) load(f,f);
 }
 function sfx(name,vol=0,pitch=1,jit=0.06){
-  if(SAVE.muted||adPlaying||!AC||!BUF[name]) return;
+  if(SAVE.sfxOff||adPlaying||!AC||!BUF[name]) return;
   const list=BUF[name].filter(Boolean), src=AC.createBufferSource(), g=AC.createGain();
   src.buffer=list[Math.floor(Math.random()*list.length)];
   src.playbackRate.value=pitch*rand(1-jit,1+jit);
@@ -761,19 +992,19 @@ function sfx(name,vol=0,pitch=1,jit=0.06){
 let bgmSrc=null, wantBgm=false;
 function bgm(on){
   wantBgm=on;
-  if(on && !SAVE.muted && AC && BUF.boss_bgm && !bgmSrc){
+  if(on && !SAVE.musicOff && AC && BUF.boss_bgm && !bgmSrc){
     const g=AC.createGain(); g.gain.value=Math.pow(10,-13/20);
     bgmSrc=AC.createBufferSource(); bgmSrc.buffer=BUF.boss_bgm[0]; bgmSrc.loop=true; bgmSrc.connect(g).connect(AC.destination); bgmSrc.start();
-  } else if((!on||SAVE.muted) && bgmSrc){ try{bgmSrc.stop();}catch(e){} bgmSrc=null; }
+  } else if((!on||SAVE.musicOff) && bgmSrc){ try{bgmSrc.stop();}catch(e){} bgmSrc=null; }
   murmur(wantMurmur); // the boss music takes over from the match music, and hands back when it stops
 }
-// Match music: lofi beat + soft crowd (a-0.6.1/snd/crowd_murmur.ogg, made by tools/make_match_bgm.js). Fades in.
+// Match music: upbeat 160 BPM track + crowd cheer swells (a-0.6.1/snd/crowd_murmur.ogg, made by tools/make_match_bgm.js). Fades in.
 function murmur(on){
   wantMurmur=on; if(bgmSrc) on=false;
-  if(on && !SAVE.muted && AC && BUF.crowd_murmur && !murmurSrc){
-    const g=AC.createGain(); g.gain.setValueAtTime(0.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(Math.pow(10,-18/20),AC.currentTime+1.5);
+  if(on && !SAVE.musicOff && AC && BUF.crowd_murmur && !murmurSrc){
+    const g=AC.createGain(); g.gain.setValueAtTime(0.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(Math.pow(10,-15/20),AC.currentTime+1);
     murmurSrc=AC.createBufferSource(); murmurSrc.buffer=BUF.crowd_murmur[0]; murmurSrc.loop=true; murmurSrc.connect(g).connect(AC.destination); murmurSrc.start();
-  } else if((!on||SAVE.muted) && murmurSrc){ try{murmurSrc.stop();}catch(e){} murmurSrc=null; }
+  } else if((!on||SAVE.musicOff) && murmurSrc){ try{murmurSrc.stop();}catch(e){} murmurSrc=null; }
 }
 document.addEventListener("pointerdown",unlockAudio,{capture:true});
 document.addEventListener("click",e=>{ if(e.target.closest("button")) sfx("click"); },{capture:true});
@@ -942,8 +1173,8 @@ function action(g){
   if(off<-CFG.ignoreEarly) return;
   G.tapped=true;
   const ms=Math.round(off*1000);
-  if(off<-CFG.early){say("TOO EARLY",PINK,"wait a moment longer");sfx("miss");return;}
-  if(off>CFG.late){say("TOO LATE",PINK,"swipe a little sooner");sfx("miss");return;}
+  if(off<-CFG.early){say("TOO EARLY",PINK,"wait a moment longer");sfx("miss");heckle("miss");return;}
+  if(off>CFG.late){say("TOO LATE",PINK,"swipe a little sooner");sfx("miss");heckle("miss");return;}
   const c=G.plan.contact;
   if(d2(c,[G.you[0]+RACKET[0],G.you[1]+RACKET[1]])>(G.controls==="twothumb"?AUTO_REACH:CFG.reach)){say("TOO FAR",PINK,"couldn't reach it");sfx("miss");return;}
 
@@ -1005,7 +1236,7 @@ function hit(hitter,shot,aimX,q,off=0,note="",pop=false){
   sfx(G.hot?"smash":((shot===DROP||pop)?"soft":"hit"),0,hitter===1?1:0.92);
   const kmh=Math.round(sol.speed*3.6);
   if(hitter===1){
-    G.rally++; G.best=Math.max(G.best,G.rally);
+    G.rally++; G.best=Math.max(G.best,G.rally); buzz(q==="perfect"?24:12);
     if(q==="perfect") G.perfects++;
     if(shot===SMASH && q!=="weak") G.smashes++;
     const ms=Math.round(off*1000);
@@ -1026,6 +1257,7 @@ function update(dt){
   if(G.tutFreeze){ G.tutT+=dt; return; }
   if(G.hpWarn>0){ G.hpWarn-=dt; G.shake=Math.max(G.shake,0.35); if(G.hpWarn<=0) launchSpecial(); return; }
   if(G.taunt){ G.taunt.life-=dt; if(G.taunt.life<=0) G.taunt=null; }
+  if(G.heckle){ G.heckle.life-=dt; if(G.heckle.life<=0) G.heckle=null; }
   if(G.phase===2) dadiTick(dt);
   if(G.wobble>0) G.wobble-=dt; if(G.dark>0) G.dark-=dt;
   if(G.wobble>0) G.shake=Math.max(G.shake,0.25);
@@ -1137,7 +1369,8 @@ function land(){
   const pts=punished?HP.points:1;
   G.score[won===1?0:1]+=pts;
   G.server=won;
-  if(won===1){sfx("crowd_cheer");sfx("point_won");} else {sfx("crowd_aww");sfx("point_lost");}
+  if(won===1){sfx("crowd_cheer");sfx("point_won");} else {sfx("crowd_aww");sfx("point_lost");buzz(punished?90:40);}
+  if(won===1) heckle("luck"); else if(G.lastHitter===1 || why==="MISSED") heckle("miss");
   const reason = why==="NET" ? (won===1?"their shot hit the net":"your shot hit the net")
     : why==="OUT" ? (won===1?"their shot went out":"your shot went out")
     : (won===1?"clean winner · "+OPP().short.toLowerCase()+" couldn't reach it":"you couldn't reach it");
@@ -1158,6 +1391,7 @@ function endMatch(){
   G.over=true; murmur(false); bgm(false); gpStop();
   const win=G.score[0]>G.score[1];
   const chapterEnd = win && G.mode==="story" && G.boss;
+  if(win) heckle("win",true);
   sfx(chapterEnd?"chapter_win":(win?"win":"lose"));
   if(win){ sfx(chapterEnd?"crowd_big":"applause"); if(chapterEnd) setTimeout(()=>sfx("applause",-2),600); }
   setTimeout(()=>showResult(win),900);
@@ -1222,6 +1456,7 @@ function draw(){
   // HUD in screen pixels, so it hugs the phone's edges whatever its shape.
   ctx.setTransform(dpr,0,0,dpr,0,0);
   drawHud(vw,vh);
+  drawHeckle(vw,vh);
 }
 
 function oppTex(){
@@ -1279,14 +1514,19 @@ function drawTrail(){
   }
 }
 
+// Timing colours (same windows as action()): red = too early/late, orange = weak, yellow = good, green = perfect.
+const RING_COL={red:"255,59,59",orange:"255,146,32",yellow:"255,214,40",green:"46,230,106"};
+function ringCol(tTo){ const a=Math.abs(tTo);
+  if(a<=CFG.perfect) return "green"; if(a<=CFG.weak) return "yellow";
+  if(tTo>CFG.early || tTo<-CFG.late) return "red"; return "orange"; }
 function drawRing(){
   if(!incomingToYou() || G.tapped) return;
   const tTo=-offReal(); if(tTo>0.8 || tTo<-CFG.late) return;
-  const c=toS(G.plan.contact), r0=33, perfect=Math.abs(tTo)<=CFG.perfect;
-  ctx.lineWidth=6;
-  ctx.beginPath(); ctx.arc(c[0],c[1],r0,0,Math.PI*2); ctx.strokeStyle=perfect?"rgba(198,255,61,.95)":"rgba(198,255,61,.55)"; ctx.stroke();
-  if(tTo>0){ctx.beginPath();ctx.arc(c[0],c[1],r0+180*clamp(tTo/0.8,0,1),0,Math.PI*2);ctx.strokeStyle="rgba(255,255,255,.6)";ctx.stroke();}
-  if(perfect){ctx.beginPath();ctx.arc(c[0],c[1],r0,0,Math.PI*2);ctx.fillStyle="rgba(198,255,61,.3)";ctx.fill();}
+  const c=toS(G.plan.contact), r0=33, k=ringCol(tTo), col=RING_COL[k], perfect=k==="green";
+  const ring=(r,w,a)=>{ ctx.beginPath(); ctx.arc(c[0],c[1],r,0,Math.PI*2); ctx.lineWidth=w+3; ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.stroke(); ctx.lineWidth=w; ctx.strokeStyle="rgba("+col+","+a+")"; ctx.stroke(); };
+  ring(r0,6,tTo>0?0.6:0.95);                                   // target ring
+  if(tTo>0) ring(r0+180*clamp(tTo/0.8,0,1),6,0.95);            // shrinking ring, coloured by when you'd hit now
+  ctx.beginPath();ctx.arc(c[0],c[1],r0-3,0,Math.PI*2);ctx.fillStyle="rgba("+col+","+(perfect?.65:.45)+")";ctx.fill(); // filled with the current colour
 }
 
 function drawShuttle(p,v){
@@ -1462,7 +1702,7 @@ window.addEventListener("keydown",e=>{
 
 // ============================================================ Screens
 const $=id=>document.getElementById(id);
-const LAYERS=["menu","map","pre","panelV","pause","result","intro","pick","shock","ending"];
+const LAYERS=["menu","map","pre","panelV","pause","result","intro","pick","shock","ending","settings","howto","privacy","credits"];
 let current="menu";
 function show(id){
   current=id;
@@ -1471,7 +1711,7 @@ function show(id){
   $("pauseBtn").hidden = id!==null||tut;
   $("tutSkip").hidden = !tut;
   if(id!==null && id!=="pause") bgm(false);
-  if(id==="menu"){ G=null; murmur(false); refreshMenu(); }
+  if(id==="menu"){ G=null; murmur(false); refreshMenu(); navStack=[]; }
 }
 function toast(msg,ms=2200){ const t=document.createElement("div"); t.id="toast"; t.textContent=msg; $("stage").appendChild(t); setTimeout(()=>t.remove(),ms); }
 
@@ -1481,17 +1721,133 @@ function seg(id,val,cb){const el=$(id);
   set(val); el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;set(b.dataset.v);cb(b.dataset.v);persist();});}
 seg("lvl",SAVE.level,v=>SAVE.level=+v);
 seg("ctl",SAVE.controls,v=>SAVE.controls=v);
-function refreshMenu(){
-  $("soundBtn").firstChild.textContent=SAVE.muted?"Sound: off":"Sound: on";
-  const ch=currentChapter();
-  $("storySub").textContent = isDone(ch) ? "All open chapters won · replay for stars" : `Chapter ${ch+1} · ${STORY[ch].title.replace(/^./,c=>c)}`;
-}
-$("soundBtn").onclick=()=>{ SAVE.muted=!SAVE.muted; persist(); refreshMenu(); if(SAVE.muted){ murmur(false); bgm(false); } };
 $("storyBtn").onclick=()=>{ if(firstTime(()=>startChapter(currentChapter()))) return; selected=currentChapter(); show("map"); renderMap(); };
 let RUN=null; // story run: {ch, st, replay}
 let lastGame=null;
 $("quickBtn").onclick=()=>{ if(firstTime(()=>openPick("quick"))) return; openPick("quick"); };
 $("surviveBtn").onclick=()=>{ if(firstTime(()=>openPick("survive"))) return; openPick("survive"); };
+// ---------------- Menu, settings and info screens (0.6.1)
+const GAME_VERSION="0.6.1";
+// Fill these in once the MajorBeast Games domain and email exist; empty = the matching buttons stay hidden.
+const LINKS={ privacy:"", email:"", playId:"com.majorbeast.gullybadminton" };
+const ANDROID=!!window.GBAndroid, NO_EXT=!!window.PokiSDK; // Poki: no links out of the game
+function openExt(url){ try{ if(ANDROID) GBAndroid.openUrl(url); else window.open(url,"_blank","noopener"); }catch(e){} }
+function buzz(ms){ if(SAVE.vibOff) return; try{ if(ANDROID) GBAndroid.vibrate(ms); else if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+function refreshMusic(){ bgm(wantBgm); }
+const NEWS=["Warden Sir took 14 shuttles today. Again.","Smash Uncle says his knee is fine. It is not fine.","Dadi found her glasses. They were on her head.",
+  "DJ Bunty's speaker blew a fuse at 2 AM. Neighbours cheer.","Lost shuttle found on a roof. Third one this week.","Local cat steals shuttle mid-rally. Point replayed.",
+  "Court fee goes up again. Nobody is surprised.","Kunicka Aunty spotted practising her evil laugh."];
+const PEEK=["This gully is MINE, beta!","Back for more losing?","Court fee is due, beta.","I'm watching you...","Hmph. Beginner."];
+const titleCase=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+(function bunting(){ const b=$("bunting"), cols=["#FF3D8B","#C6FF3D","#3DD6FF","#FFC83D","#7B3FE4"]; for(let i=0;i<22;i++){ const f=document.createElement("i"); f.style.background=cols[i%5]; b.appendChild(f); } })();
+function sndIcon(){ const on=!SAVE.sfxOff||!SAVE.musicOff, b=$("sndQuick");
+  b.setAttribute("aria-label",on?"Sound on":"Sound off"); b.style.background=on?"var(--lime)":"#cfc6e6";
+  b.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/>${on?'<path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M17 9l5 6M22 9l-5 6"/>'}</svg>`; }
+function refreshMenu(){
+  const [got,max]=totalStars(); $("mStars").textContent=`${got} / ${max}`;
+  const ch=currentChapter(), done=isDone(ch), n=nStages(ch), p=Math.min(prog(ch),n);
+  $("storySub").textContent = done ? "All chapters won · replay for stars" : `Chapter ${ch+1} · ${titleCase(STORY[ch].title)}`;
+  $("storyBar").style.width=(done?100:Math.round(p/n*100))+"%";
+  $("storyCount").textContent = done ? "★" : `${p} / ${n}`;
+  $("storyGo").textContent = done ? "▶ REPLAY" : (p>0||ch>0 ? "▶ CONTINUE" : "▶ PLAY");
+  $("mNews").textContent=pickOne(NEWS); $("mBubble").textContent=pickOne(PEEK);
+  $("mVer").textContent="v"+GAME_VERSION; sndIcon();
+}
+$("sndQuick").onclick=()=>{ const anyOn=!SAVE.sfxOff||!SAVE.musicOff; SAVE.sfxOff=SAVE.musicOff=anyOn; persist(); refreshMusic(); sndIcon(); if(!anyOn) sfx("click"); };
+
+// Screen stack for the sub-screens (settings, how to play, privacy, credits): Back returns to where you came from.
+const SUBS=["settings","howto","privacy","credits"];
+var navStack=[]; // var: show() may run before this line
+function openSub(id){ navStack.push(current); show(id); if(id==="settings") refreshSettings(); if(id==="privacy") refreshPrivacy(); if(id==="howto") renderHow(0); if(id==="credits") $("cVer").textContent="Version "+GAME_VERSION; }
+function goBack(){ const to=navStack.pop()||"menu";
+  if(to==="pause"){ show("pause"); refreshPause(); } else { show(to); if(to==="settings") refreshSettings(); } }
+$("setBtn").onclick=()=>openSub("settings");
+$("howBtn").onclick=()=>openSub("howto");
+for(const [b] of [["setBack"],["privBack"],["credBack"],["howBack"]]) $(b).onclick=goBack;
+
+// Settings
+function setTg(id,on){ $(id).setAttribute("aria-pressed",String(on)); }
+function setSeg(id,v){ for(const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed",String(x.dataset.v===String(v))); }
+function refreshSettings(){
+  setTg("tSfx",!SAVE.sfxOff); setTg("tMusic",!SAVE.musicOff); setTg("tVib",!SAVE.vibOff);
+  setSeg("lvl",SAVE.level); setSeg("ctl",SAVE.controls);
+  $("sMail").hidden=!(LINKS.email && !NO_EXT); $("sRate").hidden=!ANDROID; $("sVer").textContent=GAME_VERSION;
+}
+$("tSfx").onclick=()=>{ SAVE.sfxOff=!SAVE.sfxOff; persist(); refreshSettings(); sfx("click"); };
+$("tMusic").onclick=()=>{ SAVE.musicOff=!SAVE.musicOff; persist(); refreshSettings(); refreshMusic(); };
+$("tVib").onclick=()=>{ SAVE.vibOff=!SAVE.vibOff; persist(); refreshSettings(); buzz(40); };
+$("sHow").onclick=()=>openSub("howto");
+$("sTut").onclick=()=>{ navStack=[]; afterTutorial=()=>show("menu"); playIntro(); };
+$("sMail").onclick=()=>openExt("mailto:"+LINKS.email+"?subject="+encodeURIComponent("Gully Badminton "+GAME_VERSION));
+$("sRate").onclick=()=>openExt("market://details?id="+LINKS.playId);
+$("sPriv").onclick=()=>openSub("privacy");
+$("sCred").onclick=()=>openSub("credits");
+$("sReset").onclick=$("pReset").onclick=()=>askReset();
+
+// Privacy
+function refreshPrivacy(){
+  $("pAds").hidden=!PLAT.adChoices; $("pPol").hidden=!(LINKS.privacy && !NO_EXT);
+  $("pMail").hidden=!(LINKS.email && !NO_EXT); $("pMailAddr").textContent=LINKS.email;
+}
+$("pAdBtn").onclick=()=>{ if(PLAT.adChoices) PLAT.adChoices(); };
+$("pPolBtn").onclick=()=>openExt(LINKS.privacy);
+
+// Confirm dialog (sits over the current screen)
+let cfPrev=null, cfDo=null;
+function confirmBox(o){
+  $("cfT").textContent=o.title; $("cfT").className=o.red?"red":""; $("cfP").textContent=o.text||""; $("cfP").hidden=!o.text; $("cfQ").textContent=o.quote||"";
+  $("cfSafe").textContent=o.safe; $("cfDanger").textContent=o.danger; $("cfDanger").className="dno"+(o.red?" red":"");
+  cfDo=o.onDanger; cfPrev=current; current="confirm"; $("confirm").hidden=false; sfx("pop",-4);
+}
+function closeConfirm(){ $("confirm").hidden=true; current=cfPrev; }
+$("cfSafe").onclick=closeConfirm;
+$("cfDanger").onclick=()=>{ const f=cfDo; closeConfirm(); if(f) f(); };
+function askReset(){ confirmBox({ title:"WIPE EVERYTHING?", red:true, text:"All your stars and chapters will be deleted from this phone. This can't be undone.",
+  quote:'Kunicka: "Finally. My gully again!"', safe:"KEEP MY PROGRESS", danger:"Yes, delete everything", onDanger:resetAll }); }
+function resetAll(){
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  SAVE={prog:{}, stars:{}, level:1, controls:"swipe"}; persist();
+  navStack=[]; show("menu"); toast("Progress reset. Fresh start!");
+}
+function askExit(){ confirmBox({ title:"LEAVING THE GULLY?", quote:'Kunicka: "Running away already, beta?"', safe:"STAY & PLAY", danger:"Exit game",
+  onDanger:()=>{ try{ GBAndroid.exit(); }catch(e){} } }); }
+
+// How to play
+const RING_HTML=[["#FF3B3B","",""],["#FF9220","rgba(255,146,32,.45)","WEAK"],["#FFD628","rgba(255,214,40,.45)","GOOD"],["#2EE66A","rgba(46,230,106,.65)","PERFECT"]]
+  .map(([b,f,l],i)=>`<div><div style="border-color:${b};background:${f||"transparent"}"></div>${l||"TOO EARLY"}</div>`).join("");
+const HOW=[
+  ["RUN TO THE SHUTTLE","Drag anywhere on the screen to move. Get your player under the green spot before the shuttle lands.",
+   `<img src="a-0.6.1/char-dboy.png" alt="" style="height:min(220px,100%);max-height:220px"><div style="position:absolute;right:16%;top:34%;width:60px;height:60px;border-radius:50%;border:6px solid #2EE66A;background:rgba(46,230,106,.35)"></div>`],
+  ["SWIPE TO HIT","Each swipe is a different shot. Mix them up so your opponent never knows what is coming.",
+   `<div class="hgrid"><div class="hchip"><i>↑</i><b>SMASH</b>swipe up</div><div class="hchip"><i>↓</i><b>LOB</b>swipe down</div><div class="hchip"><i>↔</i><b>DRIVE</b>swipe sideways</div><div class="hchip"><i>●</i><b>DROP</b>just tap</div></div>`],
+  ["HIT WHEN IT IS GREEN","A ring shrinks around the shuttle. Its colour tells you what you will get if you hit right now.",`<div class="hrings">${RING_HTML}</div>`],
+  ["WATCH YOUR STAMINA","Smashes are strong but tiring. Too tired, and your smash comes out weak. Winning a point gives some back.",
+   `<div style="width:min(270px,100%);display:flex;flex-direction:column;gap:14px"><div style="background:#1B1230;border:3px solid #C6FF3D;border-radius:16px;padding:12px"><div style="font:400 13px/1 var(--display);color:#C6FF3D;margin-bottom:8px">STAMINA</div><div style="height:16px;border-radius:99px;background:#3b2d6e;overflow:hidden"><div style="width:38%;height:100%;background:#C6FF3D"></div></div></div><div style="display:flex;gap:10px"><div class="hchip" style="flex:1"><b>SMASH</b>uses a lot</div><div class="hchip" style="flex:1"><b>POINT</b>refills some</div></div></div>`],
+  ["BEAT THE SPECIALS","Every gully boss has a special move. Watch for their warning sign, then time your return.",
+   `<img src="a-0.6.1/kunicka-idle.png" alt="" style="height:min(230px,100%);max-height:230px"><div style="position:absolute;left:8%;top:12%;background:#FF3D8B;border:3px solid #1B1230;border-radius:12px;padding:6px 10px;font:400 14px/1 var(--display);transform:rotate(-6deg);box-shadow:0 4px 0 #1B1230">HARSH PUNISHMENT!</div>`]
+];
+let howI=0;
+function renderHow(i){ howI=Math.max(0,Math.min(HOW.length-1,i)); const [t,p,art]=HOW[howI];
+  $("howTitle").textContent=t; $("howText").textContent=p; $("howArt").innerHTML=art; $("howStep").textContent=`${howI+1} / ${HOW.length}`;
+  $("howDots").innerHTML=HOW.map((_,k)=>`<i class="${k===howI?"on":""}"></i>`).join("");
+  $("howNext").textContent = howI===HOW.length-1 ? "LET'S PLAY ▶" : "NEXT ▶"; $("howPrev").disabled = howI===0; }
+$("howNext").onclick=()=>{ if(howI===HOW.length-1) goBack(); else { renderHow(howI+1); sfx("page"); } };
+$("howPrev").onclick=()=>{ renderHow(howI-1); sfx("page"); };
+
+// Pause details
+function refreshPause(){
+  if(!G) return;
+  const tm=timed()?`<em>${Math.floor(Math.ceil(G.timeLeft)/60)}:${String(Math.ceil(G.timeLeft)%60).padStart(2,"0")}</em>`:"";
+  $("pScore").innerHTML=`<span class="po">${OPP().short}</span><b>${G.score[1]} : ${G.score[0]}</b><span class="py">YOU</span>${tm}`;
+  $("pTip").textContent=OPP().tellPlain||"Hit when the ring is green.";
+  setTg("pSfx",!SAVE.sfxOff); setTg("pMusic",!SAVE.musicOff);
+  $("pSfx").textContent="Sound "+(SAVE.sfxOff?"OFF":"ON"); $("pMusic").textContent="Music "+(SAVE.musicOff?"OFF":"ON");
+  $("quitBtn").textContent = RUN ? "Quit to map" : "Quit to menu";
+}
+$("pSfx").onclick=()=>{ SAVE.sfxOff=!SAVE.sfxOff; persist(); refreshPause(); sfx("click"); };
+$("pMusic").onclick=()=>{ SAVE.musicOff=!SAVE.musicOff; persist(); refreshPause(); refreshMusic(); };
+$("pSetBtn").onclick=()=>openSub("settings");
+
 
 // ---------------- Chapter map
 let selected=0;
@@ -1620,7 +1976,7 @@ function pause(on){
   if(!G || G.over) return;
   G.paused=on; murmur(!on); bgm(!on && G.phase===2 && G.finalBoss);
   if(on) gpStop(); else gpStart();
-  if(on){ current="pause"; $("pause").hidden=false; $("pauseBtn").hidden=true; }
+  if(on){ current="pause"; $("pause").hidden=false; $("pauseBtn").hidden=true; refreshPause(); }
   else { current=null; $("pause").hidden=true; $("pauseBtn").hidden=false; }
 }
 $("pauseBtn").onclick=()=>pause(true);
@@ -1630,7 +1986,9 @@ $("quitBtn").onclick=()=>{ $("pause").hidden=true; gpStop(); G=null; murmur(fals
 // Android app hooks: the phone's Back button, and leaving the app mid-match.
 window.GB_appPause=()=>{ if(G && !G.over && current===null) pause(true); };
 window.GB_back=()=>{
-  if(current==="menu") return false;                       // leave the app
+  if(current==="confirm"){ closeConfirm(); return true; }
+  if(SUBS.includes(current)){ goBack(); return true; }
+  if(current==="menu"){ if(ANDROID){ askExit(); return true; } return false; } // app: ask before leaving
   if(current===null){ if(G && !G.over) pause(true); return true; }
   if(current==="pause"){ pause(false); return true; }
   const b={map:"mapBack",pick:"pickBack",pre:"preBack"}[current];
@@ -1664,6 +2022,7 @@ function showResult(win){
   $("resStars").innerHTML=[0,1,2].map(i=>`<span class="${i<stars?"on":""}" style="animation-delay:${0.3+i*0.25}s">★</span>`).join("");
   $("resName").textContent=`"${matchTitle(win,margin)}"`;
   $("resSay").textContent = G&&G.finalBoss ? (win?"Yeh khatam nahi hua! Refund nahi milega… KABHI NAHI!":pickOne(TAUNT.loss)) : (win?op.sayWin:op.sayLose);
+  $("resHeckle").hidden = !(win && G.oppId!=="aunty" && !TUTOR());
   $("resImg").src=op.src; $("resImg").style.transform = win?"rotate(10deg)":"rotate(0deg)";
   const rows=[["Score",`${G.score[0]} : ${G.score[1]}`],["Perfect hits",G.perfects],["Longest rally",G.best],["Smashes won",G.smashes]];
   if(G.hpTries>0) rows.push([`${op.special.replace("!","").toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}s handled`,`${G.hpSurvived}/${G.hpTries}`]);
@@ -1746,7 +2105,7 @@ $("introGo").onclick=e=>{ e.stopPropagation(); startTutorial(); };
 $("introSkip").onclick=e=>{ e.stopPropagation(); startTutorial(); };
 $("intro").addEventListener("click",()=>{ if(!$("introGo").hidden) startTutorial(); });
 $("tutSkip").onclick=()=>{ if(G&&TUTOR()){ G.over=true; endTutorial(); } };
-$("howBtn").onclick=()=>{ afterTutorial=()=>show("menu"); playIntro(); };
+
 
 // Tutorial overlay: step dots, the move to make, and an animated hand showing it.
 function drawTutorial(vw,vh,botY){
@@ -1879,6 +2238,27 @@ const TAUNT={
   special:["Ab dekh Aunty ka kamaal!","Harsh Punishment aa rahi hai!","Sambhal ke, beta!"],
   loss:["₹50 per game, beta. Nikaal!","Tumse na ho payega, beta!","Gully meri thi, meri hi rahegi!","Jao, pehle Dadi se seekh ke aao!","Agli baar ₹100 lagenge, beta!"],
 };
+// Kunicka heckles from the sidelines in every match she isn't playing (her own match has her taunts).
+const HECKLE={ miss:["Missed! Hahaha","Hahaha! Missed!","Missed again? Hahaha"], luck:["Beginner's luck...","Lucky shot...","Fluke! Total fluke."], win:["Hmph. Fixed match."] };
+const HECKLE_P={miss:0.55,luck:0.35,win:1};
+function heckle(kind,force){
+  if(!G || G.oppId==="aunty" || TUTOR()) return;
+  if(!force && (G.time-(G.heckleT??-99)<7 || Math.random()>HECKLE_P[kind])) return;
+  G.heckle={t:pickOne(HECKLE[kind]),life:2.4,max:2.4}; G.heckleT=G.time; sfx("pop",-12,0.9);
+}
+function drawHeckle(vw,vh){
+  const k=G.heckle; if(!k) return;
+  const age=k.max-k.life, inn=Math.min(1,age/0.25), out=Math.min(1,k.life/0.3), e=1-Math.pow(1-Math.min(inn,out),3);
+  const r=22, cx=-r*2+(14+r+r*2)*e, cy=Math.round(vh*0.36);
+  ctx.save(); ctx.globalAlpha=Math.min(1,e*1.4);
+  face(IMG.auntyIdle,cx,cy,r,PINK,760);
+  ctx.font="700 14px Fredoka, system-ui, sans-serif";
+  const w=Math.min(vw-cx-r-24,ctx.measureText(k.t).width+24), bx=cx+r+10, by=cy-17;
+  rr(bx,by,w,34,14,"#fff",INK,3);
+  ctx.beginPath(); ctx.moveTo(bx+1,by+11); ctx.lineTo(bx-8,by+20); ctx.lineTo(bx+1,by+23); ctx.closePath(); ctx.fillStyle="#fff"; ctx.fill();
+  txt(k.t,bx+w/2,by+22,14,INK,"Fredoka",false,"700 ");
+  ctx.restore();
+}
 function taunt(t,force){
   if(!force && G.time-G.tauntT<4) return;
   G.taunt={t,life:2.6}; G.tauntT=G.time;
@@ -2039,7 +2419,7 @@ function drawTwoThumb(vw,vh,botY){
   const letters=(id,txt,start,step)=>{ $(id).innerHTML=[...txt].map((c,i)=>`<span style="--r:${[-6,4,-3,5,-4,3][i%6]}deg;animation-delay:${(start+i*step).toFixed(2)}s">${c}</span>`).join(""); };
   letters("spW1","MAJOR",0.7,0.06); letters("spW2","BEAST",0.95,0.07);
   initAudio();
-  const snd=(k,at,db,rate=1,i)=>setTimeout(()=>{ if(gone||SAVE.muted||!AC||AC.state!=="running"||!BUF[k]) return; const L=BUF[k].filter(Boolean); if(!L.length) return;
+  const snd=(k,at,db,rate=1,i)=>setTimeout(()=>{ if(gone||SAVE.sfxOff||!AC||AC.state!=="running"||!BUF[k]) return; const L=BUF[k].filter(Boolean); if(!L.length) return;
     const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=L[i===undefined?0:i%L.length]; s.playbackRate.value=rate; g.gain.value=Math.pow(10,db/20); s.connect(g).connect(AC.destination); s.start(); },at*1000);
   const fonts=document.fonts?document.fonts.load('40px "Bungee"').catch(()=>{}):null;
   let gone=false;
