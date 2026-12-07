@@ -6,8 +6,8 @@
 <style>
 /* Layout: one full-screen canvas (the court) with the HUD drawn on it; menu, chapter map, pre-match,
    story panels and result are full-screen layers over it. One dark arcade look from the owner's art pack. */
-@font-face{font-family:"Bungee";src:url("a/Bungee-Regular.ttf") format("truetype");font-display:block}
-@font-face{font-family:"Fredoka";src:url("a/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
+@font-face{font-family:"Bungee";src:url("a-0.5/Bungee-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Fredoka";src:url("a-0.5/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
 :root{
   --ink:#1B1230; --panel:#1a1230; --edge:#3b2d6e; --night:#2a1650; --violet:#5b2aa8;
   --pink:#FF3D8B; --lime:#C6FF3D; --blue:#3DD6FF; --purple:#7B3FE4; --yellow:#FFC83D; --gold:#F5A623; --teal:#14C6B5;
@@ -170,7 +170,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
 /* ---------- first-time story intro */
 #intro{background:var(--ink);cursor:pointer}
-#intro .bg{position:absolute;inset:0;background:url(a/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
+#intro .bg{position:absolute;inset:0;background:url(a-0.5/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
 #intro.b2 .bg,#intro.b3 .bg{filter:brightness(.4) saturate(2) hue-rotate(300deg)}
 #intro .hero{position:absolute;left:50%;bottom:28%;height:30%;max-height:300px;transform:translateX(-50%);transition:transform .5s,opacity .4s;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
 #intro.b1 .hero{animation:hop .55s ease-in-out infinite alternate}
@@ -238,7 +238,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #shock .dadi.blessed img{transform:scale(1.25) rotate(-8deg)}
 /* ---------- ending: Kunicka Airlines + the scout */
 #ending{background:var(--ink);overflow:hidden;cursor:pointer}
-#ending .bg{position:absolute;inset:0;background:url(a/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
+#ending .bg{position:absolute;inset:0;background:url(a-0.5/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
 #ending.e5 .bg,#ending.e6 .bg{filter:brightness(.12) saturate(.4)}
 #ending .ka{position:absolute;left:50%;bottom:30%;height:38%;max-height:360px;transform:translateX(-50%);transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .4s;filter:drop-shadow(0 0 20px rgba(255,61,139,.7))}
 #ending.e1 .ka{animation:stomp .28s ease-in-out infinite alternate}
@@ -290,10 +290,10 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- MENU -->
   <div class="layer scroll gutter" id="menu">
     <div class="wrap">
-      <img class="logo" src="a/logo.png" alt="Gully Badminton">
+      <img class="logo" src="a-0.5/logo.png" alt="Gully Badminton">
       <p class="tag">Kunicka Aunty took every court in the gully. Win them back.</p>
-      <button class="story-btn" id="storyBtn"><img src="a/char-dboy.png" alt=""><div><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span></div></button>
-      <button class="quick-btn" id="quickBtn" aria-label="Quick match: choose your opponent"><img src="a/btn-quick.png" alt=""></button>
+      <button class="story-btn" id="storyBtn"><img src="a-0.5/char-dboy.png" alt=""><div><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span></div></button>
+      <button class="quick-btn" id="quickBtn" aria-label="Quick match: choose your opponent"><img src="a-0.5/btn-quick.png" alt=""></button>
       <div class="row"><label>Level</label><div class="seg" id="lvl" role="group" aria-label="Quick match level">
         <button data-v="0" aria-pressed="false">Easy</button><button data-v="1" aria-pressed="true">Medium</button><button data-v="2" aria-pressed="false">Hard</button></div></div>
       <div class="row"><label>Controls</label><div class="seg" id="ctl" role="group" aria-label="Controls">
@@ -310,9 +310,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- FIRST-TIME STORY INTRO -->
   <div class="layer" id="intro" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a/court-colony.webp)"></span><span class="c" style="background-image:url(a/court-rooftop.webp)"></span><span class="c" style="background-image:url(a/court-wedding.webp)"></span><span class="c" style="background-image:url(a/court-hostel.webp)"></span><span class="c" style="background-image:url(a/court-winter.webp)"></span></div>
-    <img class="aunty" src="a/kunicka-idle.png" alt="Kunicka Aunty">
-    <img class="hero" src="a/char-dboy.png" alt="">
+    <div class="courts"><span class="c" style="background-image:url(a-0.5/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.5/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.5/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.5/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.5/court-winter.webp)"></span></div>
+    <img class="aunty" src="a-0.5/kunicka-idle.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.5/char-dboy.png" alt="">
     <div id="introCap"></div>
     <button class="big-btn" id="introGo" hidden>LEARN TO PLAY ▶</button>
     <button class="skip" id="introSkip">Skip ›</button>
@@ -331,9 +331,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- KUNICKA CHANGES THE RULES -->
   <div class="layer scroll gutter" id="shock" hidden>
     <div class="wrap">
-      <img class="ka" src="a/kunicka-windup.png" alt="Kunicka Aunty">
+      <img class="ka" src="a-0.5/kunicka-windup.png" alt="Kunicka Aunty">
       <h2>SHE CHANGED<br>THE RULES!</h2>
-      <div class="dadi" id="shockDadi"><img src="a/char-dadi.png" alt="Dadi"><p>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”<small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
+      <div class="dadi" id="shockDadi"><img src="a-0.5/char-dadi.png" alt="Dadi"><p>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”<small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
       <div class="thumbs">
         <div class="l"><b>YOU</b><em>👍</em>Drag anywhere to RUN to the ring</div>
         <div class="r"><b>YOUR PLAYER</b><em>🏸</em>Hits back by himself, in your story style</div>
@@ -347,7 +347,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- ENDING (after beating Kunicka) -->
   <div class="layer" id="ending" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a/court-colony.webp)"></span><span class="c" style="background-image:url(a/court-rooftop.webp)"></span><span class="c" style="background-image:url(a/court-wedding.webp)"></span><span class="c" style="background-image:url(a/court-hostel.webp)"></span><span class="c" style="background-image:url(a/court-winter.webp)"></span></div>
+    <div class="courts"><span class="c" style="background-image:url(a-0.5/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.5/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.5/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.5/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.5/court-winter.webp)"></span></div>
     <div class="trail"></div>
     <svg class="plane" viewBox="0 0 400 160" aria-label="Kunicka Airlines plane">
       <path d="M60 70 L150 10 L185 10 L150 70 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
@@ -358,8 +358,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <text x="200" y="110" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="19" fill="#fff" stroke="#1B1230" stroke-width="1">KUNICKA AIRLINES</text>
       <path d="M120 112 L210 150 L245 150 L195 112 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
     </svg>
-    <img class="ka" src="a/kunicka-windup.png" alt="Kunicka Aunty">
-    <img class="hero" src="a/char-dboy.png" alt="">
+    <img class="ka" src="a-0.5/kunicka-windup.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.5/char-dboy.png" alt="">
     <svg class="scout" viewBox="0 0 200 400" aria-label="A mysterious National Team scout">
       <defs><filter id="rim"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#C6FF3D" flood-opacity=".9"/></filter></defs>
       <g filter="url(#rim)" fill="#0b0716">
@@ -410,8 +410,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- PRE-MATCH -->
   <div class="layer" id="pre" hidden>
     <div class="split">
-      <img class="oppimg" id="preOpp" src="a/char-uncle.png" alt="">
-      <img class="youimg" src="a/char-dboy.png" alt="">
+      <img class="oppimg" id="preOpp" src="a-0.5/char-uncle.png" alt="">
+      <img class="youimg" src="a-0.5/char-dboy.png" alt="">
       <div class="oppname" id="preName">SMASH UNCLE</div>
       <div class="stagename" id="preStage">Chapter 1 · Match 1 of 3</div>
       <div class="vs">VS</div>
@@ -453,7 +453,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <div id="resMid">
         <div id="resBadge"><b id="resName">"GULLY KA SHER"</b><small>Your title for this match</small></div>
         <div id="resSay"></div>
-        <img id="resImg" src="a/char-uncle.png" alt="">
+        <img id="resImg" src="a-0.5/char-uncle.png" alt="">
       </div>
       <div class="statcard" id="resStats"></div>
       <div id="hintBox" hidden><button class="btn" id="hintBtn">🎬 Watch an ad · get a hint<small>how to beat Kunicka</small></button><p id="hintText" hidden></p></div>
@@ -464,6 +464,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   </div>
 </div>
 
+<script>window.GB_PLATFORM={freeHints:true};</script>
 <script>
 "use strict";
 const CFG = {
@@ -591,35 +592,35 @@ const BOSS = { buntyWarn: 1.0, buntyWobble: 1.5, buntySpeed: 1.25, buntyPose: 1.
 
 // ============================================================ Opponents, courts, story (same as scripts/story.gd)
 const OPPS = {
-  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a/kunicka-idle.png", feet:[300,760], body:700,
+  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a-0.5/kunicka-idle.png", feet:[300,760], body:700,
     tell:"Her HARSH PUNISHMENT comes after a 1-second wind-up, swerves once at 1.6× speed and is worth 2 points. Hit it with perfect timing and she runs out of breath.",
     tellPlain:"Aunty hits deep and smart. Watch the label above her head: it shows her next shot.",
     sayWin:"This is not over! No refunds… EVER!", sayLose:"₹50 per game, beta. Pay up!" },
-  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a/char-uncle.png", feet:[300,730], body:680,
+  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a-0.5/char-uncle.png", feet:[300,730], body:680,
     tell:"Uncle smashes every high ball. Keep it low with drops and drives. After his JUMPING SMASH he is frozen for a second: put the return away.",
     tellPlain:"Uncle smashes every high ball. Keep it low: use drops and drives.",
     sayWin:"Arre! My knees were not ready!", sayLose:"Go home, beta. Uncle is still king." },
-  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a/char-dadi.png", feet:[300,730], body:680,
+  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a-0.5/char-dadi.png", feet:[300,730], body:680,
     tell:"Dadi's BLESSING DROP dies just over the net, so move up early. Your return floats up high: be ready for her smash next.",
     tellPlain:"Dadi never misses a soft shot. Make her run with drives into the corners.",
     sayWin:"Shabash, beta! Now find my glasses.", sayLose:"Dadi has played since 1962." },
 };
-OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a/bunty-idle.png", feet:[300,760], body:700,
+OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a-0.5/bunty-idle.png", feet:[300,760], body:700,
   tex:{idle:"buntyIdle", windup:"buntyWindup", smash:"buntySmash"},
   tell:"\"HAATH UPAR!\" = Bass Drop in 1 s. The shuttle wobbles: watch its SHADOW. Then he poses: hit a quick drop.",
   tellPlain:"Bunty hits to the beat. Keep the rally fast and low.",
   sayWin:"Volume kam karo… main haar gaya!", sayLose:"Request pe smash milega, beta!" };
-OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a/warden-idle.png", feet:[300,760], body:700,
+OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a-0.5/warden-idle.png", feet:[300,760], body:700,
   tex:{idle:"wardenIdle", windup:"wardenWindup", smash:"wardenSmash"},
   tell:"PRRRT! = Lights Out in 1 s. Follow the glowing shuttle. Then he checks his register: smash the far corner.",
   tellPlain:"Warden Sir plays by the rules: steady and deep. Make him run.",
   sayWin:"Theek hai, theek hai… par sirf 10:30 tak!", sayLose:"Raat ke 10 baje ke baad no badminton!" };
 const COURTS = {
-  colony:{img:"a/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
-  rooftop:{img:"a/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
-  wedding:{img:"a/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
-  hostel:{img:"a/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
-  winter:{img:"a/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
+  colony:{img:"a-0.5/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
+  rooftop:{img:"a-0.5/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
+  wedding:{img:"a-0.5/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
+  hostel:{img:"a-0.5/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
+  winter:{img:"a-0.5/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
 };
 // goal: k = rally | perfect | smash | special, n = how many. Stars: win, goal, win by 3+.
 const STORY = [
@@ -676,7 +677,7 @@ let AC=null, murmurSrc=null, wantMurmur=false; const BUF={};
 function unlockAudio(){
   if(AC){ if(AC.state==="suspended") AC.resume(); return; }
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
-  const load=(key,file)=>fetch("a/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
+  const load=(key,file)=>fetch("a-0.5/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
     .then(buf=>{ (BUF[key]=BUF[key]||[]).push(buf); if(key==="crowd_murmur") murmur(wantMurmur); if(key==="boss_bgm") bgm(wantBgm); }).catch(()=>{});
   for(const k in SND_VARIANTS) for(let i=0;i<SND_VARIANTS[k];i++) load(k,k+"_"+i);
   for(const f of SND_FILES) load(f,f);
@@ -689,7 +690,7 @@ function sfx(name,vol=0,pitch=1,jit=0.06){
   g.gain.value=Math.pow(10,((SND_VOL[name]??-6)+vol)/20);
   src.connect(g).connect(AC.destination); src.start();
 }
-// Kunicka round-2 music: fast, tense loop (a/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
+// Kunicka round-2 music: fast, tense loop (a-0.5/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
 let bgmSrc=null, wantBgm=false;
 function bgm(on){
   wantBgm=on;
@@ -712,11 +713,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("button")) sfx("click
 const IMG={};
 function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r();};i.onerror=()=>r();i.src=src;});}
 const assetsReady = Promise.all([
-  loadImg("buntyIdle","a/bunty-idle.png"), loadImg("buntyWindup","a/bunty-windup.png"), loadImg("buntySmash","a/bunty-smash.png"),
-  loadImg("wardenIdle","a/warden-idle.png"), loadImg("wardenWindup","a/warden-windup.png"), loadImg("wardenSmash","a/warden-smash.png"),
-  loadImg("dboy","a/char-dboy.png"), loadImg("uncle","a/char-uncle.png"), loadImg("dadi","a/char-dadi.png"),
-  loadImg("auntyIdle","a/kunicka-idle.png"), loadImg("auntyWindup","a/kunicka-windup.png"), loadImg("auntySmash","a/kunicka-smash.png"),
-  loadImg("shuttle","a/shuttle.png"),
+  loadImg("buntyIdle","a-0.5/bunty-idle.png"), loadImg("buntyWindup","a-0.5/bunty-windup-g.png"), loadImg("buntySmash","a-0.5/bunty-smash-g.png"), // -g = in-match copies without the baked-in words
+  loadImg("wardenIdle","a-0.5/warden-idle-g.png"), loadImg("wardenWindup","a-0.5/warden-windup-g.png"), loadImg("wardenSmash","a-0.5/warden-smash-g.png"),
+  loadImg("dboy","a-0.5/char-dboy.png"), loadImg("uncle","a-0.5/char-uncle.png"), loadImg("dadi","a-0.5/char-dadi.png"),
+  loadImg("auntyIdle","a-0.5/kunicka-idle.png"), loadImg("auntyWindup","a-0.5/kunicka-windup.png"), loadImg("auntySmash","a-0.5/kunicka-smash.png"),
+  loadImg("shuttle","a-0.5/shuttle.png"),
   ...Object.entries(COURTS).map(([k,c])=>loadImg("court_"+k,c.img)),
   document.fonts ? Promise.all([document.fonts.load('40px "Bungee"'),document.fonts.load('600 20px "Fredoka"')]).catch(()=>{}) : null,
 ]);
@@ -1058,7 +1059,9 @@ function land(){
   G.score[won===1?0:1]+=pts;
   G.server=won;
   if(won===1){sfx("crowd_cheer");sfx("point_won");} else {sfx("crowd_aww");sfx("point_lost");}
-  const reason={NET:"into the net",OUT:"out",MISSED:"landed in",WINNER:"landed in"}[why];
+  const reason = why==="NET" ? (won===1?"their shot hit the net":"your shot hit the net")
+    : why==="OUT" ? (won===1?"their shot went out":"your shot went out")
+    : (won===1?"clean winner · "+OPP().short.toLowerCase()+" couldn't reach it":"you couldn't reach it");
   if(punished){say("HARSH PUNISHMENT! +2",PINK,"Aunty +2 · your stamina is cracked for the next rally",true);sfx("gong",-2,0.8);}
   else say(won===1?"YOUR POINT!":OPP().short+"'S POINT",won===1?LIME:PINK,reason);
   if(G.sudden || (G.timeLeft<=0 && G.score[0]!==G.score[1])){endMatch();return;}
@@ -1428,7 +1431,7 @@ function renderMap(){
   for(let i=1;i<=cur;i++){const a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2; lit+=` C${a[0]},${my} ${b[0]},${my} ${b[0]},${b[1]}`;}
   let html=`<svg aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 22"/>
     <path d="${lit}" fill="none" stroke="#C6FF3D" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 22"/></svg>`;
-  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a/kunicka-idle.png" alt=""></span><span class="nm">KUNICKA HQ</span></button>`;
+  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a-0.5/kunicka-idle.png" alt=""></span><span class="nm">KUNICKA HQ</span></button>`;
   STORY.forEach((c,i)=>{
     const open=isOpen(i), done=isDone(i), n=matchStages(i).length;
     const cls=["node", open?"":"locked", i===cur&&open?"cur":"", i===selected?"sel":""].join(" ");
@@ -1440,7 +1443,7 @@ function renderMap(){
     html+=`<button class="${cls}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" data-ch="${i}" aria-label="Chapter ${i+1}, ${c.title}">
       ${chip}<span class="disc" style="background-image:url(${COURTS[c.court].img})"></span><span class="nm">${c.title}</span><span class="st">${st}</span></button>`;
   });
-  html+=`<img class="avatar" src="a/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
+  html+=`<img class="avatar" src="a-0.5/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
   path.innerHTML=html;
   updateMapInfo();
   // Bring the current chapter into view.
@@ -1498,7 +1501,7 @@ function chapterWon(ch){
 // ---------------- Story panel
 function showPanel(img){
   show("panelV");
-  const el=$("panelImg"); el.classList.remove("in"); el.src=`a/${img}.webp`; void el.offsetWidth; el.classList.add("in");
+  const el=$("panelImg"); el.classList.remove("in"); el.src=`a-0.5/${img}.webp`; void el.offsetWidth; el.classList.add("in");
   sfx("page"); panelReadyAt=performance.now()+450;
 }
 let panelReadyAt=0;
