@@ -108,7 +108,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #pre .youimg{position:absolute;left:-4%;bottom:-2%;height:46%;max-height:380px;filter:drop-shadow(0 8px 0 rgba(27,18,48,.35))}
 #pre .oppname{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:68px;font:400 clamp(24px,8vw,34px)/1 var(--display);color:var(--fg);
   -webkit-text-stroke:2px var(--ink);text-shadow:0 4px 0 var(--ink);text-align:right;max-width:70%}
-#pre .stagename{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:108px;font:600 13px/1.2 var(--body);background:var(--ink);padding:5px 9px;border-radius:9px;max-width:70%}
+#pre .stagename{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:var(--stage-top,108px);font:600 13px/1.2 var(--body);background:var(--ink);padding:5px 9px;border-radius:9px;max-width:70%}
 #pre .vs{position:absolute;z-index:2;left:44%;top:46%;transform:translate(-50%,-50%) rotate(-8deg);font:400 clamp(64px,22vw,96px)/1 var(--display);color:var(--yellow);
   -webkit-text-stroke:4px var(--ink);text-shadow:0 7px 0 var(--ink);animation:slam .5s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes slam{from{transform:translate(-50%,-50%) rotate(-8deg) scale(2.2);opacity:0}}
@@ -168,6 +168,115 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .resbtns .sqbig:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
 .linkish{border:0;background:none;font:600 14px/1 var(--body);color:var(--fg);text-decoration:underline;cursor:pointer;padding:6px;align-self:center}
 
+/* ---------- first-time story intro */
+#intro{background:var(--ink);cursor:pointer}
+#intro .bg{position:absolute;inset:0;background:url(a/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
+#intro.b2 .bg,#intro.b3 .bg{filter:brightness(.4) saturate(2) hue-rotate(300deg)}
+#intro .hero{position:absolute;left:50%;bottom:28%;height:30%;max-height:300px;transform:translateX(-50%);transition:transform .5s,opacity .4s;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+#intro.b1 .hero{animation:hop .55s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translate(-50%,-12px)}}
+#intro.b2 .hero,#intro.b3 .hero{transform:translateX(-220%);opacity:0}
+#intro.b4 .hero{transform:translateX(-50%) scale(1.2);opacity:1}
+#intro .aunty{position:absolute;left:50%;top:12%;transform-origin:top center;height:46%;max-height:440px;transform:translate(-50%,-160%);opacity:0;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .2s;filter:drop-shadow(0 0 24px rgba(255,61,139,.8))}
+#intro.b2 .aunty{transform:translate(-50%,0);opacity:1}
+#intro.b3 .aunty{transform:translate(-50%,-18%) scale(.42);opacity:1}
+#intro .courts{position:absolute;left:0;right:0;top:36%;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-inline:24px;opacity:0;transition:opacity .3s;pointer-events:none}
+#intro.b3 .courts{opacity:1}
+#intro .c{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);background-size:cover;background-position:center 45%;position:relative}
+#intro .c.taken{box-shadow:inset 0 0 0 60px rgba(255,61,139,.5)}
+#intro .c.taken::after{content:"KUNICKA";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);background:var(--pink);border:3px solid var(--ink);border-radius:8px;padding:4px 5px;font:400 11px/1 var(--display);color:#fff;animation:stamp .3s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0}}
+#introCap{position:absolute;left:0;right:0;bottom:calc(5% + 84px);text-align:center;font:400 clamp(19px,5.6vw,25px)/1.2 var(--display);color:#fff;
+  -webkit-text-stroke:1.5px var(--ink);text-shadow:0 3px 0 var(--ink);padding-inline:20px;text-wrap:balance;animation:pop .4s cubic-bezier(.34,1.56,.64,1) both}
+#introGo{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:5%;width:auto}
+.skip{position:absolute;top:12px;right:max(12px,env(safe-area-inset-right,0px));z-index:7;border:3px solid var(--ink);border-radius:12px;background:rgba(27,18,48,.8);
+  color:#fff;font:700 14px/1 var(--body);padding:10px 14px;cursor:pointer}
+/* ---------- opponent picker */
+#pick .wrap{display:flex;flex-direction:column;gap:12px;padding-bottom:12px;max-width:520px;margin:0 auto;width:100%}
+#pick h2{font:400 22px/1 var(--display);margin:0;color:#fff}
+#pick .sub{margin:0;font:600 15px/1.3 var(--body);color:rgba(255,255,255,.85)}
+.oc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:4px solid var(--ink);border-radius:20px;padding:10px 14px 10px 10px;
+  background:var(--night);color:#fff;cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.oc:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.oc .ph{width:82px;height:82px;border-radius:16px;background:#3b2d6e;flex:none;overflow:hidden;display:grid;place-items:end center}
+.oc .ph img{height:78px;width:auto;display:block}
+.oc b{display:block;font:400 18px/1.1 var(--display)}
+.oc span{display:block;font:600 13px/1.3 var(--body);opacity:.85;margin-top:3px}
+.oc i{display:inline-block;font-style:normal;font:700 11px/1 var(--body);padding:4px 7px;border-radius:8px;border:2px solid var(--ink);margin-top:6px;background:var(--lime);color:var(--ink)}
+.oc.locked{cursor:default;background:#211a3d;box-shadow:0 6px 0 var(--ink)}
+.oc.locked:active{transform:none}
+.oc.locked .ph img{filter:brightness(0) opacity(.75)}
+.oc.locked i{background:#4a3d78;color:#fff}
+.oc.boss{background:linear-gradient(135deg,#4a1238,#211a3d)}
+.oc.boss i{background:var(--pink);color:#fff}
+/* ---------- Kunicka: the rules change */
+#shock{background:radial-gradient(circle at 50% 30%,#7a1747,var(--ink) 70%);animation:shockIn .5s ease-out}
+@keyframes shockIn{0%{filter:brightness(3)}30%{transform:translateX(-10px)}50%{transform:translateX(9px)}70%{transform:translateX(-5px)}100%{transform:none}}
+#shock .wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0 10px;max-width:520px;margin:0 auto;width:100%;min-height:100%}
+#shock .ka{height:min(30vh,250px);filter:drop-shadow(0 0 24px rgba(255,61,139,.9))}
+#shock h2{margin:0;text-align:center;font:400 clamp(28px,9vw,40px)/1.05 var(--display);color:var(--pink);-webkit-text-stroke:2px var(--ink);text-shadow:0 4px 0 var(--ink)}
+#shock .dadi{display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;padding:8px 12px 8px 6px;width:100%}
+#shock .dadi img{height:64px;flex:none}
+#shock .dadi p{margin:0;font:700 15px/1.25 var(--body)}
+#shock .dadi small{display:block;font:600 12px/1.3 var(--body);opacity:.7;margin-top:3px}
+#shock .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+#shock .thumbs div{border:4px solid var(--ink);border-radius:18px;padding:10px;text-align:center;font:700 14px/1.25 var(--body);color:var(--ink)}
+#shock .thumbs .l{background:var(--blue)} #shock .thumbs .r{background:var(--lime)}
+#shock .thumbs b{display:block;font:400 15px/1 var(--display);margin-bottom:6px}
+#shock .thumbs em{display:block;font-style:normal;font-size:30px;line-height:1.1}
+#shock .warn{margin:0;font:600 13px/1.3 var(--body);color:rgba(255,255,255,.85);text-align:center}
+#shock .big-btn{margin-top:auto}
+/* ---------- hint for an ad (after losing to Kunicka) */
+#hintBox{display:flex;flex-direction:column;gap:8px;margin:2px 0 8px}
+#hintBtn{background:linear-gradient(135deg,#FFD84D,#F5A623);color:var(--ink);font-size:15px;padding:10px 12px}
+#hintBtn small{display:block;font:600 11px/1.2 var(--body);margin-top:3px;opacity:.8}
+#hintText{margin:0;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 12px;font:700 14px/1.3 var(--body)}
+#hintText b{display:block;font:400 12px/1 var(--display);color:var(--pink);margin-bottom:5px}
+#fakeAd{position:absolute;inset:0;z-index:40;background:#000;color:#fff;display:grid;place-items:center;text-align:center;font:700 18px/1.4 var(--body)}
+#shock .dadi img{cursor:pointer;transition:transform .2s}
+#shock .dadi.blessed{background:var(--lime)}
+#shock .dadi.blessed img{transform:scale(1.25) rotate(-8deg)}
+/* ---------- ending: Kunicka Airlines + the scout */
+#ending{background:var(--ink);overflow:hidden;cursor:pointer}
+#ending .bg{position:absolute;inset:0;background:url(a/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
+#ending.e5 .bg,#ending.e6 .bg{filter:brightness(.12) saturate(.4)}
+#ending .ka{position:absolute;left:50%;bottom:30%;height:38%;max-height:360px;transform:translateX(-50%);transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .4s;filter:drop-shadow(0 0 20px rgba(255,61,139,.7))}
+#ending.e1 .ka{animation:stomp .28s ease-in-out infinite alternate}
+@keyframes stomp{from{transform:translateX(-52%) rotate(-4deg)}to{transform:translateX(-48%) translateY(-10px) rotate(4deg)}}
+#ending.e2 .ka{transform:translate(-30%,-55%) scale(.55)}
+#ending.e3 .ka,#ending.e4 .ka,#ending.e5 .ka,#ending.e6 .ka{opacity:0;transform:translate(-30%,-80%) scale(.3)}
+#ending .plane{position:absolute;width:min(78vw,380px);left:110%;top:24%;transition:left 1.2s cubic-bezier(.2,.8,.3,1),top 1.6s ease-in,transform 1.6s ease-in}
+#ending.e2 .plane{left:22%}
+#ending.e3 .plane{left:-90%;top:-30%;transform:rotate(-18deg) scale(.6)}
+#ending.e4 .plane,#ending.e5 .plane,#ending.e6 .plane{left:-120%;top:-40%;transition:none}
+#ending .trail{position:absolute;left:30%;top:34%;width:70%;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.8),rgba(255,255,255,0));transform:rotate(-26deg);transform-origin:left;opacity:0;transition:opacity .5s .4s}
+#ending.e3 .trail{opacity:1}
+#ending.e4 .trail,#ending.e5 .trail,#ending.e6 .trail{opacity:0;transition:opacity 1s}
+#ending .courts{position:absolute;left:0;right:0;top:20%;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding-inline:24px;opacity:0;transition:opacity .4s}
+#ending.e4 .courts{opacity:1}
+#ending .c{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);background-size:cover;background-position:center 45%;position:relative;box-shadow:0 0 0 4px var(--lime)}
+#ending .c::after{content:"KUNICKA";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);background:var(--pink);border:3px solid var(--ink);border-radius:8px;padding:4px 5px;font:400 11px/1 var(--display);color:#fff}
+#ending.e4 .c::after{animation:unstamp .6s ease-in both}
+#ending.e4 .c:nth-child(2)::after{animation-delay:.25s}#ending.e4 .c:nth-child(3)::after{animation-delay:.5s}
+#ending.e4 .c:nth-child(4)::after{animation-delay:.75s}#ending.e4 .c:nth-child(5)::after{animation-delay:1s}
+@keyframes unstamp{to{transform:translate(-50%,220%) rotate(40deg);opacity:0}}
+#ending .hero{position:absolute;left:50%;bottom:24%;height:30%;max-height:290px;transform:translateX(-50%);opacity:0;transition:opacity .4s}
+#ending.e4 .hero{opacity:1;animation:hop .4s ease-in-out infinite alternate}
+#ending .scout{position:absolute;left:50%;bottom:27%;height:42%;max-height:400px;transform:translateX(120%);opacity:0;transition:transform 1.4s ease-out,opacity .8s}
+#ending.e5 .scout,#ending.e6 .scout{transform:translateX(-50%);opacity:1}
+#ending .bubble{position:absolute;left:50%;top:9%;transform:translateX(-50%);max-width:86%;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:18px;padding:10px 14px;
+  font:700 17px/1.25 var(--body);text-align:center;opacity:0;transition:opacity .2s}
+#ending .bubble.on{opacity:1;animation:pop .35s cubic-bezier(.34,1.56,.64,1) both}
+#endCap{position:absolute;left:0;right:0;bottom:calc(5% + 80px);text-align:center;font:400 clamp(18px,5.4vw,24px)/1.2 var(--display);color:#fff;
+  -webkit-text-stroke:1.5px var(--ink);text-shadow:0 3px 0 var(--ink);padding-inline:20px;text-wrap:balance;animation:pop .4s cubic-bezier(.34,1.56,.64,1) both}
+#ending .tbc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:rgba(10,6,22,.82);opacity:0;pointer-events:none;transition:opacity .8s}
+#ending.e6 .tbc{opacity:1;pointer-events:auto}
+#ending .tbc h2{margin:0;font:400 clamp(30px,10vw,46px)/1.05 var(--display);color:var(--yellow);-webkit-text-stroke:2px var(--ink);text-shadow:0 4px 0 var(--ink)}
+#ending .tbc p{margin:0;font:700 16px/1.4 var(--body);color:#fff;max-width:420px}
+#ending .tbc .q{font:400 18px/1.3 var(--display);color:var(--lime)}
+#ending .tbc .big-btn{max-width:420px;margin-top:10px}
+#ending .skip{z-index:8}
+#ending.e6 .skip{display:none}
 #toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:30;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:18px;
   padding:14px 18px;font:400 22px/1.1 var(--display);text-align:center;box-shadow:0 6px 0 var(--ink);max-width:86%;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -176,6 +285,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 <div id="stage">
   <canvas id="c"></canvas>
   <button id="pauseBtn" class="sq" aria-label="Pause" hidden>❚❚</button>
+  <button id="tutSkip" class="skip" hidden>Skip tutorial ›</button>
 
   <!-- MENU -->
   <div class="layer scroll gutter" id="menu">
@@ -183,17 +293,103 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <img class="logo" src="a/logo.png" alt="Gully Badminton">
       <p class="tag">Kunicka Aunty took every court in the gully. Win them back.</p>
       <button class="story-btn" id="storyBtn"><img src="a/char-dboy.png" alt=""><div><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span></div></button>
-      <button class="quick-btn" id="quickBtn" aria-label="Quick match against Kunicka Aunty"><img src="a/btn-quick.png" alt=""></button>
-      <div class="row"><label>Aunty</label><div class="seg" id="lvl" role="group" aria-label="Quick match level">
+      <button class="quick-btn" id="quickBtn" aria-label="Quick match: choose your opponent"><img src="a/btn-quick.png" alt=""></button>
+      <div class="row"><label>Level</label><div class="seg" id="lvl" role="group" aria-label="Quick match level">
         <button data-v="0" aria-pressed="false">Easy</button><button data-v="1" aria-pressed="true">Medium</button><button data-v="2" aria-pressed="false">Hard</button></div></div>
       <div class="row"><label>Controls</label><div class="seg" id="ctl" role="group" aria-label="Controls">
         <button data-v="swipe" aria-pressed="true">Swipe</button><button data-v="tap" aria-pressed="false">Tap only</button></div></div>
       <div class="duo">
-        <button class="btn pink" id="surviveBtn">Survive Aunty<small>Harsh Punishment every rally</small></button>
+        <button class="btn pink" id="surviveBtn">Practice<small>Beaten opponents · no timer</small></button>
         <button class="btn ghost" id="soundBtn">Sound: on<small>tap to switch</small></button>
       </div>
+      <button class="linkish" id="howBtn">How to play</button>
       <div class="sig">Made with <span>❤</span> by MajorBeast</div>
     </div>
+  </div>
+
+  <!-- FIRST-TIME STORY INTRO -->
+  <div class="layer" id="intro" hidden>
+    <div class="bg"></div>
+    <div class="courts"><span class="c" style="background-image:url(a/court-colony.webp)"></span><span class="c" style="background-image:url(a/court-rooftop.webp)"></span><span class="c" style="background-image:url(a/court-wedding.webp)"></span><span class="c" style="background-image:url(a/court-hostel.webp)"></span><span class="c" style="background-image:url(a/court-winter.webp)"></span></div>
+    <img class="aunty" src="a/kunicka-idle.png" alt="Kunicka Aunty">
+    <img class="hero" src="a/char-dboy.png" alt="">
+    <div id="introCap"></div>
+    <button class="big-btn" id="introGo" hidden>LEARN TO PLAY ▶</button>
+    <button class="skip" id="introSkip">Skip ›</button>
+  </div>
+
+  <!-- OPPONENT PICKER (Quick match / Practice) -->
+  <div class="layer scroll gutter" id="pick" hidden>
+    <div class="wrap">
+      <div class="topbar"><button class="sq" id="pickBack" aria-label="Back to menu">←</button><h2 id="pickTitle">QUICK MATCH</h2></div>
+      <p class="sub" id="pickSub">Choose your opponent</p>
+      <div id="pickList" style="display:flex;flex-direction:column;gap:14px"></div>
+      <div class="sig">Made with <span>❤</span> by MajorBeast</div>
+    </div>
+  </div>
+
+  <!-- KUNICKA CHANGES THE RULES -->
+  <div class="layer scroll gutter" id="shock" hidden>
+    <div class="wrap">
+      <img class="ka" src="a/kunicka-windup.png" alt="Kunicka Aunty">
+      <h2>SHE CHANGED<br>THE RULES!</h2>
+      <div class="dadi" id="shockDadi"><img src="a/char-dadi.png" alt="Dadi"><p>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”<small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
+      <div class="thumbs">
+        <div class="l"><b>YOU</b><em>👍</em>Drag anywhere to RUN to the ring</div>
+        <div class="r"><b>YOUR PLAYER</b><em>🏸</em>Hits back by himself, in your story style</div>
+      </div>
+      <p class="warn">No more auto-run. Get under the shuttle and he does the rest.<br>Dadi is watching too… if she peeks in, tap her fast.</p>
+      <button class="big-btn" id="shockGo">I'M READY ▶</button>
+      <div class="sig">Made with <span>❤</span> by MajorBeast</div>
+    </div>
+  </div>
+
+  <!-- ENDING (after beating Kunicka) -->
+  <div class="layer" id="ending" hidden>
+    <div class="bg"></div>
+    <div class="courts"><span class="c" style="background-image:url(a/court-colony.webp)"></span><span class="c" style="background-image:url(a/court-rooftop.webp)"></span><span class="c" style="background-image:url(a/court-wedding.webp)"></span><span class="c" style="background-image:url(a/court-hostel.webp)"></span><span class="c" style="background-image:url(a/court-winter.webp)"></span></div>
+    <div class="trail"></div>
+    <svg class="plane" viewBox="0 0 400 160" aria-label="Kunicka Airlines plane">
+      <path d="M60 70 L150 10 L185 10 L150 70 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M300 62 L345 18 L372 18 L352 66 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M20 88 Q20 58 70 58 L330 58 Q385 58 385 88 Q385 118 330 118 L70 118 Q20 118 20 88 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="6"/>
+      <path d="M22 88 Q22 66 52 62 L52 88 Z" fill="#3DD6FF" stroke="#1B1230" stroke-width="4"/>
+      <g fill="#FFF3B0" stroke="#1B1230" stroke-width="3"><circle cx="90" cy="78" r="7"/><circle cx="115" cy="78" r="7"/><circle cx="140" cy="78" r="7"/><circle cx="165" cy="78" r="7"/><circle cx="190" cy="78" r="7"/><circle cx="215" cy="78" r="7"/><circle cx="240" cy="78" r="7"/><circle cx="265" cy="78" r="7"/></g>
+      <text x="200" y="110" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="19" fill="#fff" stroke="#1B1230" stroke-width="1">KUNICKA AIRLINES</text>
+      <path d="M120 112 L210 150 L245 150 L195 112 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
+    </svg>
+    <img class="ka" src="a/kunicka-windup.png" alt="Kunicka Aunty">
+    <img class="hero" src="a/char-dboy.png" alt="">
+    <svg class="scout" viewBox="0 0 200 400" aria-label="A mysterious National Team scout">
+      <defs><filter id="rim"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#C6FF3D" flood-opacity=".9"/></filter></defs>
+      <g filter="url(#rim)" fill="#0b0716">
+        <rect x="74" y="300" width="22" height="92" rx="10"/><rect x="104" y="300" width="22" height="92" rx="10"/>
+        <path d="M60 392 L96 392 L96 380 L66 380 Z"/><path d="M104 392 L142 392 L136 380 L104 380 Z"/>
+        <path d="M46 168 Q50 136 100 132 Q150 136 154 168 L146 306 L54 306 Z"/>
+        <path d="M46 170 Q34 200 30 262 Q30 272 40 272 L50 272 Q54 214 62 184 Z"/>
+        <path d="M154 170 Q170 196 176 236 L150 246 L140 186 Z"/>
+        <rect x="150" y="214" width="40" height="52" rx="6" transform="rotate(-8 170 240)"/>
+        <rect x="88" y="116" width="24" height="22" rx="6"/>
+        <circle cx="100" cy="92" r="30"/>
+        <path d="M68 84 Q68 50 100 48 Q132 50 132 84 Z"/>
+        <path d="M120 78 Q150 76 160 86 Q140 90 120 88 Z"/>
+      </g>
+      <path d="M86 134 Q100 176 114 134" fill="none" stroke="#C6FF3D" stroke-width="3"/>
+      <rect x="94" y="172" width="13" height="9" rx="3" fill="#C6FF3D"/>
+      <text x="100" y="226" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="17" fill="#C6FF3D">NATIONAL</text>
+      <text x="100" y="248" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="17" fill="#C6FF3D">TEAM</text>
+      <text x="100" y="106" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="36" fill="#C6FF3D">?</text>
+    </svg>
+    <div class="bubble" id="endBubble"></div>
+    <div id="endCap"></div>
+    <div class="tbc">
+      <h2>TO BE<br>CONTINUED…</h2>
+      <p class="q">Who is he? What's the offer?</p>
+      <p>Find out in the next update. Stay tuned!</p>
+      <button class="big-btn" id="endMenu">BACK TO MENU</button>
+      <div class="sig">Made with <span>❤</span> by MajorBeast</div>
+    </div>
+    <button class="skip" id="endSkip">Skip ›</button>
   </div>
 
   <!-- CHAPTER MAP -->
@@ -249,7 +445,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   </div>
 
   <!-- RESULT -->
-  <div class="layer" id="result" hidden>
+  <div class="layer scroll" id="result" hidden>
     <div class="burst"></div><div class="glow"></div>
     <div class="wrap gutter">
       <h1 id="resTitle">GULLY WON!</h1>
@@ -260,6 +456,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
         <img id="resImg" src="a/char-uncle.png" alt="">
       </div>
       <div class="statcard" id="resStats"></div>
+      <div id="hintBox" hidden><button class="btn" id="hintBtn">🎬 Watch an ad · get a hint<small>how to beat Kunicka</small></button><p id="hintText" hidden></p></div>
       <div class="resbtns"><button class="sqbig" id="retryBtn" aria-label="Play this match again">↻</button><button class="big-btn" id="nextBtn">NEXT MATCH ▶</button></div>
       <button class="linkish" id="resMenu">Back to map</button>
       <div class="sig">Made with <span>❤</span> by MajorBeast</div>
@@ -379,7 +576,9 @@ function makePlan(from,vel,zig){
 
 
 // Platform hooks: a store build (Poki) sets window.GB_PLATFORM before this script. Plain web: nothing happens.
-const PLAT = Object.assign({ loaded(){}, start(){}, stop(){}, ad(){ return Promise.resolve(); } }, window.GB_PLATFORM||{});
+const PLAT = Object.assign({ loaded(){}, start(){}, stop(){}, ad(){ return Promise.resolve(); },
+  // Rewarded ad: resolves true when the player watched it. Preview: a 2-second stand-in.
+  reward(){ return new Promise(r=>{ const d=document.createElement("div"); d.id="fakeAd"; d.innerHTML="📺<br>Ad plays here<br><small>(preview only)</small>"; document.getElementById("stage").appendChild(d); setTimeout(()=>{ d.remove(); r(true); },2000); }); } }, window.GB_PLATFORM||{});
 let inGameplay=false;
 function gpStart(){ if(!inGameplay){ inGameplay=true; PLAT.start(); } }
 function gpStop(){ if(inGameplay){ inGameplay=false; PLAT.stop(); } }
@@ -388,7 +587,7 @@ let adPlaying=false;
 window.GB_AUDIO={ off(){ adPlaying=true; if(AC) AC.suspend(); }, on(){ adPlaying=false; if(AC) AC.resume(); } };
 
 // Boss specials (same numbers as config/game_config.tres).
-const BOSS = { uncleWarn: 0.6, uncleSpeed: 1.4, uncleFreeze: 0.6, dadiWarn: 0.5, dadiDepth: 0.6, dadiAngle: 10 };
+const BOSS = { buntyWarn: 1.0, buntyWobble: 1.5, buntySpeed: 1.25, buntyPose: 1.0, wardenWarn: 1.0, wardenDark: 1.0, wardenSpeed: 1.2, wardenCheck: 1.0, uncleWarn: 0.6, uncleSpeed: 1.4, uncleFreeze: 0.6, dadiWarn: 0.5, dadiDepth: 0.6, dadiAngle: 10 };
 
 // ============================================================ Opponents, courts, story (same as scripts/story.gd)
 const OPPS = {
@@ -405,6 +604,16 @@ const OPPS = {
     tellPlain:"Dadi never misses a soft shot. Make her run with drives into the corners.",
     sayWin:"Shabash, beta! Now find my glasses.", sayLose:"Dadi has played since 1962." },
 };
+OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a/bunty-idle.png", feet:[300,760], body:700,
+  tex:{idle:"buntyIdle", windup:"buntyWindup", smash:"buntySmash"},
+  tell:"\"HAATH UPAR!\" = Bass Drop in 1 s. The shuttle wobbles: watch its SHADOW. Then he poses: hit a quick drop.",
+  tellPlain:"Bunty hits to the beat. Keep the rally fast and low.",
+  sayWin:"Volume kam karo… main haar gaya!", sayLose:"Request pe smash milega, beta!" };
+OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a/warden-idle.png", feet:[300,760], body:700,
+  tex:{idle:"wardenIdle", windup:"wardenWindup", smash:"wardenSmash"},
+  tell:"PRRRT! = Lights Out in 1 s. Follow the glowing shuttle. Then he checks his register: smash the far corner.",
+  tellPlain:"Warden Sir plays by the rules: steady and deep. Make him run.",
+  sayWin:"Theek hai, theek hai… par sirf 10:30 tak!", sayLose:"Raat ke 10 baje ke baad no badminton!" };
 const COURTS = {
   colony:{img:"a/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
   rooftop:{img:"a/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
@@ -426,9 +635,21 @@ const STORY = [
     {kind:"match", opp:"dadi", level:1, secs:60, goal:{k:"rally", n:8, t:"Reach an 8-hit rally"}},
     {kind:"match", opp:"dadi", level:2, secs:90, boss:true, goal:{k:"special", n:1, t:"Return a Blessing Drop"}},
     {kind:"panel", img:"panel-06"} ]},
-  { title:"WEDDING LAWN", court:"wedding", boss:"", stages:[] },
-  { title:"HOSTEL", court:"hostel", boss:"", stages:[] },
-  { title:"WINTER PARK", court:"winter", boss:"aunty", stages:[] },
+  { title:"WEDDING LAWN", court:"wedding", boss:"bunty", stages:[
+    {kind:"panel", img:"panel-07"}, {kind:"panel", img:"panel-08"},
+    {kind:"match", opp:"bunty", level:0, secs:60, goal:{k:"rally", n:6, t:"Reach a 6-hit rally"}},
+    {kind:"match", opp:"bunty", level:1, secs:60, goal:{k:"perfect", n:4, t:"Hit 4 perfect shots"}},
+    {kind:"match", opp:"bunty", level:1, secs:90, boss:true, goal:{k:"special", n:1, t:"Return a Bass Drop"}},
+    {kind:"panel", img:"panel-09"} ]},
+  { title:"HOSTEL", court:"hostel", boss:"warden", stages:[
+    {kind:"panel", img:"panel-10"},
+    {kind:"match", opp:"warden", level:0, secs:60, goal:{k:"smash", n:3, t:"Hit 3 clean smashes"}},
+    {kind:"match", opp:"warden", level:1, secs:60, goal:{k:"rally", n:10, t:"Reach a 10-hit rally"}},
+    {kind:"match", opp:"warden", level:2, secs:90, boss:true, goal:{k:"special", n:1, t:"Return a Lights Out shot"}},
+    {kind:"panel", img:"panel-11"} ]},
+  { title:"WINTER PARK", court:"winter", boss:"aunty", stages:[
+    {kind:"panel", img:"panel-12"}, {kind:"panel", img:"panel-13"},
+    {kind:"match", opp:"aunty", level:1, secs:120, boss:true, finalBoss:true, goal:{k:"special", n:1, t:"Survive a Harsh Punishment"}} ]},
 ];
 const QUICK_GOAL = {k:"special", n:1, t:"Survive a Harsh Punishment (perfect timing)"};
 
@@ -440,21 +661,23 @@ function persist(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }c
 const prog=ch=>SAVE.prog[ch]||0;
 const nStages=ch=>STORY[ch].stages.length;
 const isDone=ch=>nStages(ch)>0 && prog(ch)>=nStages(ch);
-function isOpen(ch){ if(!nStages(ch)) return false; for(let i=0;i<ch;i++) if(!isDone(i)) return false; return true; }
+// TESTING ONLY (owner request, 7 Dec): every chapter and every boss is open. Set to false before launch.
+const TEST_UNLOCK_ALL=true;
+function isOpen(ch){ if(!nStages(ch)) return false; if(TEST_UNLOCK_ALL) return true; for(let i=0;i<ch;i++) if(!isDone(i)) return false; return true; }
 function matchStages(ch){ const out=[]; STORY[ch].stages.forEach((s,i)=>{ if(s.kind==="match") out.push(i); }); return out; }
 function chStars(ch){ return matchStages(ch).reduce((a,i)=>a+(SAVE.stars[ch+"-"+i]||0),0); }
 function totalStars(){ let got=0,max=0; STORY.forEach((c,ch)=>{ got+=chStars(ch); max+=matchStages(ch).length*3; }); return [got,max]; }
 
 // ============================================================ Sound (Web Audio; starts on the first tap)
 const SND_VARIANTS={hit:5, smash:3, soft:3};
-const SND_FILES=["net","land","gong","click","back","pop","point_won","point_lost","miss","page","whoosh","crowd_cheer","crowd_aww","crowd_murmur","win","lose","chapter_win"];
+const SND_FILES=["net","land","gong","click","back","pop","point_won","point_lost","miss","page","whoosh","crowd_cheer","crowd_aww","crowd_murmur","win","lose","chapter_win","boss_bgm"];
 const SND_VOL={hit:-2,smash:0,soft:-4,net:-3,land:-8,gong:-4,click:-6,back:-6,pop:-12,point_won:-8,point_lost:-9,miss:-10,page:-6,whoosh:-9,crowd_cheer:-7,crowd_aww:-9,win:-3,lose:-4,chapter_win:-2};
 let AC=null, murmurSrc=null, wantMurmur=false; const BUF={};
 function unlockAudio(){
   if(AC){ if(AC.state==="suspended") AC.resume(); return; }
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
   const load=(key,file)=>fetch("a/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
-    .then(buf=>{ (BUF[key]=BUF[key]||[]).push(buf); if(key==="crowd_murmur") murmur(wantMurmur); }).catch(()=>{});
+    .then(buf=>{ (BUF[key]=BUF[key]||[]).push(buf); if(key==="crowd_murmur") murmur(wantMurmur); if(key==="boss_bgm") bgm(wantBgm); }).catch(()=>{});
   for(const k in SND_VARIANTS) for(let i=0;i<SND_VARIANTS[k];i++) load(k,k+"_"+i);
   for(const f of SND_FILES) load(f,f);
 }
@@ -465,6 +688,15 @@ function sfx(name,vol=0,pitch=1,jit=0.06){
   src.playbackRate.value=pitch*rand(1-jit,1+jit);
   g.gain.value=Math.pow(10,((SND_VOL[name]??-6)+vol)/20);
   src.connect(g).connect(AC.destination); src.start();
+}
+// Kunicka round-2 music: fast, tense loop (a/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
+let bgmSrc=null, wantBgm=false;
+function bgm(on){
+  wantBgm=on;
+  if(on && !SAVE.muted && AC && BUF.boss_bgm && !bgmSrc){
+    const g=AC.createGain(); g.gain.value=Math.pow(10,-13/20);
+    bgmSrc=AC.createBufferSource(); bgmSrc.buffer=BUF.boss_bgm[0]; bgmSrc.loop=true; bgmSrc.connect(g).connect(AC.destination); bgmSrc.start();
+  } else if((!on||SAVE.muted) && bgmSrc){ try{bgmSrc.stop();}catch(e){} bgmSrc=null; }
 }
 function murmur(on){
   wantMurmur=on;
@@ -480,6 +712,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("button")) sfx("click
 const IMG={};
 function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r();};i.onerror=()=>r();i.src=src;});}
 const assetsReady = Promise.all([
+  loadImg("buntyIdle","a/bunty-idle.png"), loadImg("buntyWindup","a/bunty-windup.png"), loadImg("buntySmash","a/bunty-smash.png"),
+  loadImg("wardenIdle","a/warden-idle.png"), loadImg("wardenWindup","a/warden-windup.png"), loadImg("wardenSmash","a/warden-smash.png"),
   loadImg("dboy","a/char-dboy.png"), loadImg("uncle","a/char-uncle.png"), loadImg("dadi","a/char-dadi.png"),
   loadImg("auntyIdle","a/kunicka-idle.png"), loadImg("auntyWindup","a/kunicka-windup.png"), loadImg("auntySmash","a/kunicka-smash.png"),
   loadImg("shuttle","a/shuttle.png"),
@@ -494,7 +728,7 @@ const auto = location.hash==="#autotest";
 // o: {mode:"story"|"quick"|"survive", opp, level, secs, specials, boss, court, goal, stageName}
 function newGame(o){
   G = {
-    ...o, oppId: o.opp, controls: SAVE.controls, px: COURTS[o.court].px,
+    ...o, oppId: o.opp, controls: o.twoThumb?"twothumb":SAVE.controls, px: COURTS[o.court].px, stick:null, stickUI:null, wobble:0, dark:0, phase:1, lostRow:0, kTaps:[], phone:0, phoneUsed:false, uncleOn:0, uncleUsed:false, uncleBoost:false, oppSkip:false, taunt:null, tauntT:-9, blessed:false, dadiOn:0, dadiN:0, dadiNext:0, dadiPos:null,
     sp:[0,-4.5,1], sv:[0,0,0], flying:false, atNet:false, steps:0, acc:0, fscale:1, zig:-1,
     lastHitter:0, plan:{}, tapped:false, hot:false, hpFlight:false, special:"", trail:[],
     you:[...YOU_HOME], opp:[...OPP_HOME], youPrev:[...YOU_HOME], oppPrev:[...OPP_HOME], swing:[0,0],
@@ -508,10 +742,11 @@ function newGame(o){
   readyServe();
 }
 const OPP=()=>OPPS[G.oppId];
-const timed=()=>G.mode!=="survive";
+const timed=()=>G.mode==="story"||G.mode==="quick";
+const TUTOR=()=>G.mode==="tutorial";
 
 function say(big,col,small,isBig,at){G.sticker=big;G.stickerCol=col;G.stickerT=0;G.stickerBig=!!isBig;G.stickerAt=at||null;if(small!==undefined)G.info=small;}
-function readyServe(){G.waitingServe=true;G.serveT=CFG.serveTimeout;say("TAP TO SERVE","#ffffff");}
+function readyServe(){G.waitingServe=true;G.serveT=TUTOR()?1e9:CFG.serveTimeout;if(!TUTOR()) say("TAP TO SERVE","#ffffff");}
 
 function serve(){
   G.waitingServe=false;
@@ -545,9 +780,11 @@ function specialAvailable(){
 }
 
 function planOpponent(){
+  if(G.oppSkip){ G.oppSkip=false; return; }
+  if(TUTOR()){ if(!G.tutEnd) G.oppTry={go:true,atStep:Math.max(1,G.plan.ideal-8),off:-8*G.plan.dt,hp:false,shot:LOB}; return; }
   const c=G.plan.contact, L=G.level;
   if(!G.plan.in && Math.random()<CFG.ai.leaveOut[L]) return;
-  if((c[2]>=1.8 || G.oppId==="dadi") && specialAvailable()){ G.oppTry={go:true,atStep:Math.max(1,G.plan.ideal),off:0,hp:true,shot:-1}; return; }
+  if((c[2]>=1.8 || G.oppId==="dadi") && specialAvailable()){ G.oppTry={go:true,atStep:Math.max(1,G.plan.ideal),off:0,hp:true,shot:-1}; if(G.finalBoss && G.phase===2){ const tHit=G.plan.ideal*G.plan.dt/G.fscale; G.dadiAt=G.time+Math.max(0,tHit+HP.warn-2); } return; }
   let want=Math.random()<.6?LOB:DROP;
   if(c[2]>=CFG.ai.smashMinH[L] && Math.random()<CFG.ai.smash[L]) want=SMASH;
   const off=aimOffset(want)+randn()*CFG.ai.err[L];
@@ -558,6 +795,7 @@ function planOpponent(){
 function oppHit(){
   G.swing[1]=1;
   const t=G.oppTry, off=t.off;
+  if(TUTOR()){ hit(-1,LOB,rand(-0.15,0.15),"good"); return; }
   if(off<-CFG.early||off>CFG.late){say(OPP().short+" MISSED!",LIME);sfx("whoosh",-4,0.9);return;}
   const c=G.plan.contact;
   if(d2(c,[G.opp[0]+RACKET[0],G.opp[1]+RACKET[1]])>CFG.reach){say("TOO FAST FOR "+OPP().short+"!",LIME);return;}
@@ -567,8 +805,18 @@ function oppHit(){
 
 // ---------------------------------------------------------------- Specials
 function startSpecial(){
+  if(G.finalBoss) taunt(pickOne(TAUNT.special),true);
   G.meter=0; G.hpUsed++; G.hpTries++; G.hpThisRally=true;
   const yrx=G.you[0]+RACKET[0], away=Math.abs(yrx)>0.01?-Math.sign(yrx):1;
+  if(G.oppId==="bunty" || G.oppId==="warden"){
+    const dj=G.oppId==="bunty";
+    G.hpWarn=G.warnTotal=dj?BOSS.buntyWarn:BOSS.wardenWarn; G.shake=dj?0.4:0.15;
+    say(dj?"HAATH UPAR!":"PRRRT!",OPP().color,dj?"Bass Drop in 1 second · watch the shadow":"Lights Out in 1 second · follow the glow",true);
+    if(dj) sfx("gong",-4,0.6); else { sfx("click",6,2.2); setTimeout(()=>sfx("click",6,2.4),140); }
+    const target=[away*1.6, dj?4.8:5.4];
+    G.hpShot={vel:solve(G.sp,target,dj?-6:-2).vel,zig:-1,speed:dj?BOSS.buntySpeed:BOSS.wardenSpeed};
+    return;
+  }
   if(G.oppId!=="aunty"){
     const uncle=G.oppId==="uncle";
     G.hpWarn=G.warnTotal=uncle?BOSS.uncleWarn:BOSS.dadiWarn; G.shake=uncle?0.6:0.3;
@@ -598,6 +846,9 @@ function launchSpecial(){
   launch(G.sp,G.hpShot.vel,-1,G.hpShot.speed,G.hpShot.zig);
   G.special=G.oppId;
   if(G.oppId==="aunty"){ G.hpFlight=true; G.shake=0.8; G.hitPause=0.06; G.poseT=0.6; G.hot=true; sfx("smash",3,0.85); G.info="Harsh Punishment · 1.6× speed"; }
+  if(G.oppId==="bunty"||G.oppId==="warden") G.sticker=null;
+  if(G.oppId==="bunty"){ G.wobble=BOSS.buntyWobble; G.shake=0.9; G.hitPause=0.05; G.frozen=BOSS.buntyPose+0.4; G.hot=true; sfx("smash",4,0.6); sfx("gong",0,0.5); G.info="Bass Drop · watch the shadow"; }
+  else if(G.oppId==="warden"){ G.dark=BOSS.wardenDark; G.frozen=BOSS.wardenCheck+0.4; G.hot=false; sfx("smash",0,0.9); sfx("whoosh",2,0.7); G.info="Lights Out · follow the glow"; }
   else if(G.oppId==="uncle"){ G.shake=0.6; G.hitPause=0.05; G.frozen=BOSS.uncleFreeze+0.4; G.hot=true; sfx("smash",2,0.9); G.info="Jumping Smash · 1.4× speed"; }
   else { G.hot=false; sfx("soft",0,1.2); G.info="Blessing Drop · it lands short"; }
 }
@@ -605,6 +856,13 @@ function launchSpecial(){
 // ---------------------------------------------------------------- Your input
 function action(g){
   if(!G || G.over || G.paused) return;
+  if(TUTOR()){
+    if(G.waitingServe){ serve(); G.tut=Math.max(G.tut,1); G.tutOk=0.7; return; }
+    if(!G.tutFreeze) return; // moves only count at the frozen moment
+    if(gestureKind(g)!==TUT[G.tut].need){ G.tutWrong=0.7; sfx("miss"); return; }
+    G.tutFreeze=false;
+    if(G.tut>=TUT.length-1) G.tutEnd=true; // last move: Uncle lets this one go
+  }
   if(G.waitingServe){serve();return;}
   if(G.hpWarn>0) return;
   G.swing[0]=1;
@@ -617,7 +875,7 @@ function action(g){
   if(off<-CFG.early){say("TOO EARLY",PINK,msTxt);sfx("miss");return;}
   if(off>CFG.late){say("TOO LATE",PINK,msTxt);sfx("miss");return;}
   const c=G.plan.contact;
-  if(d2(c,[G.you[0]+RACKET[0],G.you[1]+RACKET[1]])>CFG.reach){say("TOO FAR",PINK,"couldn't reach it");sfx("miss");return;}
+  if(d2(c,[G.you[0]+RACKET[0],G.you[1]+RACKET[1]])>(G.controls==="twothumb"?AUTO_REACH:CFG.reach)){say("TOO FAR",PINK,"couldn't reach it");sfx("miss");return;}
 
   let shot, aimX=null, note="";
   let q=Math.abs(off)<=CFG.perfect?"perfect":(Math.abs(off)>CFG.weak?"weak":"good");
@@ -630,12 +888,19 @@ function action(g){
     else {shot=DRIVE; aimX=Math.sign(g.dx)*0.85;}
   }
   if(shot===SMASH && c[2]<1.7){shot=DRIVE; note="too low to smash";}
+  const uncleHit=G.uncleBoost;
+  if(uncleHit){ G.uncleBoost=false; G.oppSkip=true; shot=c[2]>=1.2?SMASH:DRIVE; q="perfect"; }
   const cost=SHOTS[shot].cost;
   if(shot===SMASH && G.stamina<cost){q="weak"; note="too tired to smash";}
   G.stamina=clamp(G.stamina-cost,0,G.stMax);
   const was=G.special;
   hit(1,shot,aimX,q,off,note,was==="dadi");
+  if(uncleHit){ say("UNCLE'S JUMPING SMASH!",PINK,"Kunicka can't touch this one",true); sfx("crowd_cheer"); }
+  if(G.mode==="story"){ SAVE.style=SAVE.style||{}; SAVE.style[shot]=(SAVE.style[shot]||0)+1; }
+  if(TUTOR()){ G.tut++; G.tutOk=0.7; if(G.tut>=TUT.length) G.tutEnd=true; }
   if(was==="dadi"){ G.hpSurvived++; say("POPPED UP!",PINK,"Dadi's Blessing Drop · your return floats up"); }
+  else if(was==="bunty"){ G.hpSurvived++; say("READ THE SHADOW!",LIME,"Bunty is posing for the crowd · hit a quick drop"); sfx("crowd_cheer",-4); }
+  else if(was==="warden"){ G.hpSurvived++; say("FOLLOWED THE GLOW!",LIME,"Warden Sir is checking his register · smash the far corner"); sfx("crowd_cheer",-4); }
   else if(was==="uncle"){ G.hpSurvived++; say("STOPPED IT!",LIME,"Uncle is frozen after his Jumping Smash"); sfx("crowd_cheer",-4); }
   else if(was==="aunty"){
     if(Math.abs(off)<=CFG.perfect && q!=="weak"){G.tired=HP.tiredFor;G.hpSurvived++;say("SURVIVED!",LIME,"Aunty is out of breath for 3 s",true);sfx("crowd_cheer");}
@@ -688,7 +953,14 @@ function hit(hitter,shot,aimX,q,off=0,note="",pop=false){
 function update(dt){
   G.time+=dt; G.stickerT+=dt; G.shake=Math.max(0,G.shake-dt*2.2); G.poseT=Math.max(0,(G.poseT||0)-dt); G.hintT=Math.max(0,G.hintT-dt*0.25);
   if(G.over) return;
+  if(G.tutFreeze){ G.tutT+=dt; return; }
   if(G.hpWarn>0){ G.hpWarn-=dt; G.shake=Math.max(G.shake,0.35); if(G.hpWarn<=0) launchSpecial(); return; }
+  if(G.taunt){ G.taunt.life-=dt; if(G.taunt.life<=0) G.taunt=null; }
+  if(G.phase===2) dadiTick(dt);
+  if(G.wobble>0) G.wobble-=dt; if(G.dark>0) G.dark-=dt;
+  if(G.wobble>0) G.shake=Math.max(G.shake,0.25);
+  if(G.phone>0){ G.phone-=dt; G.frozen=Math.max(G.frozen,0.05); }
+  if(G.uncleOn>0) G.uncleOn-=dt;
   if(G.hitPause>0){ G.hitPause-=dt; return; }
   if(timed() && !G.sudden && G.timeLeft>0){
     G.timeLeft-=dt;
@@ -699,7 +971,7 @@ function update(dt){
   G.stamina=Math.min(G.stMax,G.stamina+ST.regen*dt);
   if(G.flying){
     G.acc+=dt*G.fscale; const sdt=1/CFG.hz;
-    while(G.acc>=sdt && G.flying && G.hpWarn<=0){G.acc-=sdt;stepLive(sdt);}
+    while(G.acc>=sdt && G.flying && G.hpWarn<=0){ if(tutCatch()) break; G.acc-=sdt;stepLive(sdt); autoSwing(); }
     G.trail.push([...G.sp]); while(G.trail.length>16) G.trail.shift();
     autoplay();
   } else {
@@ -740,12 +1012,24 @@ function move(dt){
   }
   if(G.hpWarn>0) return;
   const tiredYou=G.stamina<ST.tired?ST.tiredSpeed:1;
-  G.you=moveToward(G.you,tYou,CFG.playerSpeed*tiredYou*G.fscale*dt);
+  if(G.controls==="twothumb"){
+    // Kunicka's rules: no auto-run. Left thumb (or WASD) steers; only the serve walk-up is automatic.
+    const st=G.stick||keyStick();
+    if(st){ const sp=CFG.playerSpeed*TWO_THUMB_SPEED*tiredYou*G.fscale*dt;
+      G.you=[clamp(G.you[0]+st[0]*sp,-CFG.halfW-0.4,CFG.halfW+0.4), clamp(G.you[1]+st[1]*sp,0.9,CFG.halfL+0.5)]; }
+    else if(!G.flying) G.you=moveToward(G.you,tYou,CFG.playerSpeed*tiredYou*dt);
+  } else G.you=moveToward(G.you,tYou,CFG.playerSpeed*tiredYou*G.fscale*dt);
   if(G.frozen<=0) G.opp=moveToward(G.opp,tOpp,oppSpeed*dt);
 }
 
 function land(){
-  G.flying=false;
+  G.flying=false; G.oppSkip=false;
+  if(TUTOR()){
+    if(!G.atNet) sfx("land");
+    if(G.tutEnd){ say("YOU'RE READY!",LIME,"",true); sfx("crowd_cheer"); sfx("win"); G.over=true; setTimeout(endTutorial,1700); }
+    else { G.rally=0; G.server=1; setTimeout(()=>{ if(G&&TUTOR()&&!G.flying) readyServe(); },700); }
+    return;
+  }
   const side=G.sp[1]>0?1:-1;
   const inside=Math.abs(G.sp[0])<=CFG.halfW+.02 && Math.abs(G.sp[1])<=CFG.halfL+.02;
   let why, won;
@@ -765,6 +1049,11 @@ function land(){
     else if(why!=="MISSED") say(why+"!",PINK);
     G.server=1; G.serveT=1.1; return;
   }
+  if(G.blessed && G.hpThisRally && won===-1){
+    G.blessed=false; G.server=1; G.serveT=CFG.pointPause;
+    say("BLESSED!",LIME,"Dadi blocked the Harsh Punishment · no point",true); sfx("crowd_cheer");
+    taunt("Dadi?! Yeh toh cheating hai!",true); return;
+  }
   const pts=punished?HP.points:1;
   G.score[won===1?0:1]+=pts;
   G.server=won;
@@ -775,10 +1064,16 @@ function land(){
   if(G.sudden || (G.timeLeft<=0 && G.score[0]!==G.score[1])){endMatch();return;}
   if(G.timeLeft<=0){G.sudden=true;say("SUDDEN DEATH",YELLOW,"tied: next point wins");}
   G.serveT=CFG.pointPause;
+  if(G.finalBoss){
+    if(G.phase===1 && (G.score[0]-G.score[1]>=2 || G.timeLeft<=60)) { rulesChange(); return; }
+    G.lostRow = won===-1 ? G.lostRow+1 : 0;
+    if(G.phase===2 && G.lostRow>=2 && !G.uncleUsed && chStars(0)>=9){ uncleArrives(); return; }
+    if(Math.random()<0.65) taunt(pickOne(won===1?TAUNT.youScore:TAUNT.sheScores));
+  }
 }
 
 function endMatch(){
-  G.over=true; murmur(false); gpStop();
+  G.over=true; murmur(false); bgm(false); gpStop();
   const win=G.score[0]>G.score[1];
   const chapterEnd = win && G.mode==="story" && G.boss;
   sfx(chapterEnd?"chapter_win":(win?"win":"lose"));
@@ -818,11 +1113,22 @@ function draw(){
 
   drawPlayer(G.opp,G.oppPrev,-1,false);
   if(G.flying) drawShadow();
+  if(G.wobble>0){ const k=(G.time*3)%1; for(const sx of [-1,1]){ const c=toS([sx*(CFG.halfW+0.7),-0.2,0]);
+    ctx.beginPath(); ctx.arc(c[0],c[1],40+90*k,0,Math.PI*2); ctx.lineWidth=8; ctx.strokeStyle="rgba(61,214,255,"+(0.8*(1-k))+")"; ctx.stroke(); } }
+  if(G.controls==="twothumb") drawRunRing();
   drawPlayer(G.you,G.youPrev,1,false);
+  if(G.finalBoss){ drawDadi(); drawUncle(); drawTaunt(); }
   drawTrail(); drawRing();
   if(G.flying) drawShuttle(G.sp,G.sv);
   else if(G.waitingServe) drawShuttle([G.you[0]+RACKET[0],G.you[1],CFG.serveHeight],[0,-1,0]);
   drawTell();
+  if(G.dark>0){
+    const a=Math.min(1,G.dark*6,(BOSS.wardenDark-G.dark)*12+0.3);
+    ctx.fillStyle="rgba(4,2,12,"+(0.94*a)+")"; ctx.fillRect(-50,-50,ART_W+100,ART_H+100);
+    if(G.flying){ const p=toS(G.sp); const gr=ctx.createRadialGradient(p[0],p[1],4,p[0],p[1],120);
+      gr.addColorStop(0,"rgba(255,246,176,.55)"); gr.addColorStop(1,"rgba(255,246,176,0)"); ctx.fillStyle=gr; ctx.fillRect(p[0]-120,p[1]-120,240,240);
+      drawShuttle(G.sp,G.sv); }
+  }
   if(G.hpWarn>0){
     const k=1-G.hpWarn/G.warnTotal;
     ctx.fillStyle=`rgba(40,0,20,${0.5+0.15*Math.sin(G.time*30)})`; ctx.fillRect(-50,-50,ART_W+100,ART_H+100);
@@ -836,6 +1142,8 @@ function draw(){
 }
 
 function oppTex(){
+  const T=OPP().tex;
+  if(T){ if(G.hpWarn>0) return IMG[T.windup]; if(G.poseT>0||G.frozen>0) return IMG[T.smash]; return IMG[T.idle]; }
   if(G.oppId!=="aunty") return IMG[OPP().img];
   if(G.hpWarn>0) return IMG.auntyWindup;
   if(G.poseT>0) return IMG.auntySmash;
@@ -865,7 +1173,9 @@ function drawPlayer(pos,prev,side,glow,k2=0){
     rr(g[0]-w/2,g[1]+18,w,34,17,OPP().color,INK,4); txt(tag,g[0],g[1]+42,18,OPP().color===LIME?INK:"#fff","Fredoka",false,"600 ");
     ctx.restore();
     if(G.tired>0){rr(g[0]-110,g[1]+58,220,34,17,YELLOW,INK,4);txt("OUT OF BREATH "+Math.ceil(G.tired),g[0],g[1]+82,18,INK,"Fredoka",false,"700 ");}
-    if(G.frozen>0 && G.hpWarn<=0){rr(g[0]-70,g[1]+58,140,34,17,BLUE,INK,4);txt("FROZEN!",g[0],g[1]+82,18,INK,"Fredoka",false,"700 ");}
+    if(G.phone>0){rr(g[0]-130,g[1]+58,260,34,17,YELLOW,INK,4);txt("📱 KITTY PARTY CALL "+Math.ceil(G.phone),g[0],g[1]+82,18,INK,"Fredoka",false,"700 ");}
+    else if(G.frozen>0 && G.hpWarn<=0){ const ft=G.oppId==="bunty"?"POSING FOR THE CROWD":(G.oppId==="warden"?"CHECKING HIS REGISTER":"FROZEN!"), fw=ft.length*11+30;
+      rr(g[0]-fw/2,g[1]+58,fw,34,17,BLUE,INK,4);txt(ft,g[0],g[1]+82,18,INK,"Fredoka",false,"700 ");}
   }
 }
 
@@ -901,7 +1211,9 @@ function drawShuttle(p,v){
   const a=toS(p), b=toS([p[0]+v[0]*.02,p[1]+v[1]*.02,p[2]+v[2]*.02]);
   let dx=b[0]-a[0], dy=b[1]-a[1]; if(Math.hypot(dx,dy)<0.5){dx=0;dy=1;}
   const size=(G.special||G.hpWarn>0)?130:96, sc=size/256;
-  ctx.save(); ctx.translate(a[0],a[1]); ctx.rotate(Math.atan2(dy,dx)-Math.PI/3); ctx.scale(sc,sc);
+  if(G.wobble>0){ a[0]+=Math.sin(G.time*31)*38*Math.min(1,G.wobble); a[1]+=Math.cos(G.time*23)*30*Math.min(1,G.wobble); }
+  ctx.save(); ctx.translate(a[0],a[1]);
+  if(G.dark>0){ ctx.shadowColor="#FFF6B0"; ctx.shadowBlur=60; } ctx.rotate(Math.atan2(dy,dx)-Math.PI/3); ctx.scale(sc,sc);
   ctx.drawImage(IMG.shuttle,-140,-150); ctx.restore();
 }
 
@@ -967,7 +1279,7 @@ function drawHud(vw,vh){
   } else {
     txt(LEVELS[G.level].toUpperCase()+" · NO SPECIAL",nameX,topY+42,11,"rgba(255,255,255,.7)","Fredoka",false,"700 ","left");
   }
-  if(G.mode!=="survive") txt(String(G.score[1]),scoreX,topY+38,26,"#fff","Bungee",false,"","right");
+  if(timed()) txt(String(G.score[1]),scoreX,topY+38,26,"#fff","Bungee",false,"","right");
   // pause button sits at the bar's right end (HTML button, placed in layoutPause)
 
   // ---- Timer + rally (under the top bar)
@@ -995,13 +1307,15 @@ function drawHud(vw,vh){
   if(f>0.01) rr(nameX,botY+31,Math.max(10,bw*f),10,5,col,null,0);
   const stWord=G.stamina<ST.tired?"TIRED: smashes go weak":(G.stMax<ST.max?"STAMINA · CRACKED":"STAMINA");
   txt(stWord,nameX,botY+barH-4,10,G.stamina<ST.tired||G.stMax<ST.max?PINK:"rgba(255,255,255,.7)","Fredoka",false,"700 ","left");
-  if(G.mode!=="survive") txt(String(G.score[0]),vw-m-14,botY+38,26,LIME,"Bungee",false,"","right");
+  if(timed()) txt(String(G.score[0]),vw-m-14,botY+38,26,LIME,"Bungee",false,"","right");
   txt("Made with ❤ by MajorBeast",vw/2,vh-m+1,11,"rgba(255,255,255,.85)","Fredoka",true,"600 ");
 
   // ---- Info + gesture hint just above your bar
   if(G.info) txt(G.info,vw/2,botY-12,14,"rgba(255,255,255,.95)","Fredoka",true,"600 ");
   // Touch zone hint for the first rallies: swipe anywhere in the bottom half.
-  if(G.hintT>0 && !G.over){
+  if(TUTOR()){ drawTutorial(vw,vh,botY); return; }
+  if(G.controls==="twothumb") drawTwoThumb(vw,vh,botY);
+  else if(G.hintT>0 && !G.over){
     const a=Math.min(1,G.hintT), zy=Math.round(vh*0.56);
     ctx.save(); ctx.globalAlpha=a; ctx.setLineDash([8,7]); ctx.lineWidth=2; ctx.strokeStyle=LIME;
     ctx.beginPath(); ctx.moveTo(m,zy); ctx.lineTo(vw-m,zy); ctx.stroke(); ctx.setLineDash([]);
@@ -1022,16 +1336,41 @@ function drawFinger(){
   for(let i=1;i<finger.length;i++){const a=finger[i-1],b=finger[i],f=1-(now-b.t)/250;
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(255,255,255,${.7*f})`;ctx.lineWidth=7*f+2;ctx.stroke();}
 }
-cv.addEventListener("pointerdown",e=>{e.preventDefault();P={x:e.clientX,y:e.clientY,done:false};const r=cv.getBoundingClientRect();finger.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});});
-cv.addEventListener("pointermove",e=>{
-  if(!P) return; const r=cv.getBoundingClientRect(); finger.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});
-  if(P.done) return; const dx=e.clientX-P.x, dy=e.clientY-P.y;
-  if(Math.hypot(dx,dy)>=34){P.done=true;action({type:"swipe",dx,dy});}
+const PTRS=new Map(), STICK_R=55;
+cv.addEventListener("pointerdown",e=>{
+  e.preventDefault(); const r=cv.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+  if(G && G.finalBoss && !G.over && kunickaTapped(e)) return;
+  if(G && G.dadiOn>0 && G.dadiPos){ const a=toArt(e.clientX,e.clientY); if(Math.hypot(a[0]-G.dadiPos[0],a[1]-G.dadiPos[1])<120){ catchDadi(); return; } }
+  if(G && G.controls==="twothumb"){
+    PTRS.set(e.pointerId,{stick:true,x:e.clientX,y:e.clientY,moved:0}); G.stickUI={ox:x,oy:y,kx:x,ky:y}; return;
+  }
+  PTRS.set(e.pointerId,{x:e.clientX,y:e.clientY,done:false}); finger.push({x,y,t:performance.now()});
 });
-const endPointer=e=>{if(P && !P.done && e.type==="pointerup"){const a=toArt(e.clientX,e.clientY);action({type:"tap",lateral:lateralFromArtX(a[0])});}P=null;};
+cv.addEventListener("pointermove",e=>{
+  const p=PTRS.get(e.pointerId); if(!p) return; const r=cv.getBoundingClientRect();
+  const dx=e.clientX-p.x, dy=e.clientY-p.y, d=Math.hypot(dx,dy);
+  if(p.stick){
+    p.moved=Math.max(p.moved,d); if(!G) return;
+    const k=Math.min(1,d/STICK_R); G.stick=d<8?null:[dx/d*k,dy/d*k];
+    if(G.stickUI){ G.stickUI.kx=G.stickUI.ox+(d?dx/d:0)*Math.min(d,STICK_R); G.stickUI.ky=G.stickUI.oy+(d?dy/d:0)*Math.min(d,STICK_R); }
+    return;
+  }
+  finger.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});
+  if(p.done) return;
+  if(d>=34){p.done=true;action({type:"swipe",dx,dy});}
+});
+const endPointer=e=>{
+  const p=PTRS.get(e.pointerId); PTRS.delete(e.pointerId); if(!p) return;
+  if(p.stick){ if(G){ G.stick=null; G.stickUI=null; if(p.moved<12 && e.type==="pointerup" && G.waitingServe) action({type:"tap",lateral:0}); } return; }
+  if(!p.done && e.type==="pointerup"){const a=toArt(e.clientX,e.clientY);action({type:"tap",lateral:lateralFromArtX(a[0])});}
+};
 cv.addEventListener("pointerup",endPointer); cv.addEventListener("pointercancel",endPointer);
+const KEYS=new Set();
+window.addEventListener("keyup",e=>KEYS.delete(e.key.toLowerCase()));
+function keyStick(){ const K=k=>KEYS.has(k)?1:0, x=K("d")+K("arrowright")-K("a")-K("arrowleft"), y=K("s")+K("arrowdown")-K("w")-K("arrowup"); if(!x&&!y) return null; const l=Math.hypot(x,y); return [x/l,y/l]; }
 window.addEventListener("keydown",e=>{
   if(!G||current!==null) return;
+  if(("wasd".includes(e.key.toLowerCase()) && e.key.length===1) || (G.controls==="twothumb" && e.key.startsWith("Arrow"))){ e.preventDefault(); KEYS.add(e.key.toLowerCase()); return; }
   const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
   if(m){e.preventDefault();unlockAudio();action({type:"swipe",dx:m[0],dy:m[1]});}
   else if(e.key===" "){e.preventDefault();unlockAudio();action({type:"tap",lateral:0});}
@@ -1040,12 +1379,15 @@ window.addEventListener("keydown",e=>{
 
 // ============================================================ Screens
 const $=id=>document.getElementById(id);
-const LAYERS=["menu","map","pre","panelV","pause","result"];
+const LAYERS=["menu","map","pre","panelV","pause","result","intro","pick","shock","ending"];
 let current="menu";
 function show(id){
   current=id;
   for(const k of LAYERS) $(k).hidden = k!==id && !(k==="pause" && id==="pause");
-  $("pauseBtn").hidden = id!==null;
+  const tut=id===null&&!!G&&TUTOR();
+  $("pauseBtn").hidden = id!==null||tut;
+  $("tutSkip").hidden = !tut;
+  if(id!==null && id!=="pause") bgm(false);
   if(id==="menu"){ G=null; murmur(false); refreshMenu(); }
 }
 function toast(msg,ms=2200){ const t=document.createElement("div"); t.id="toast"; t.textContent=msg; $("stage").appendChild(t); setTimeout(()=>t.remove(),ms); }
@@ -1061,12 +1403,12 @@ function refreshMenu(){
   const ch=currentChapter();
   $("storySub").textContent = isDone(ch) ? "All open chapters won · replay for stars" : `Chapter ${ch+1} · ${STORY[ch].title.replace(/^./,c=>c)}`;
 }
-$("soundBtn").onclick=()=>{ SAVE.muted=!SAVE.muted; persist(); refreshMenu(); if(SAVE.muted) murmur(false); };
-$("storyBtn").onclick=()=>{ selected=currentChapter(); show("map"); renderMap(); };
+$("soundBtn").onclick=()=>{ SAVE.muted=!SAVE.muted; persist(); refreshMenu(); if(SAVE.muted){ murmur(false); bgm(false); } };
+$("storyBtn").onclick=()=>{ if(firstTime(()=>startChapter(currentChapter()))) return; selected=currentChapter(); show("map"); renderMap(); };
 let RUN=null; // story run: {ch, st, replay}
 let lastGame=null;
-$("quickBtn").onclick=()=>{ RUN=null; showPre({mode:"quick",opp:"aunty",level:SAVE.level,secs:90,specials:true,boss:false,court:"rooftop",goal:QUICK_GOAL,stageName:"Quick match · "+LEVELS[SAVE.level]}); };
-$("surviveBtn").onclick=()=>{ RUN=null; showPre({mode:"survive",opp:"aunty",level:1,secs:0,specials:true,boss:false,court:"rooftop",goal:{k:"special",n:3,t:"Survive 3 Harsh Punishments"},stageName:"Practice · every rally"}); };
+$("quickBtn").onclick=()=>{ if(firstTime(()=>openPick("quick"))) return; openPick("quick"); };
+$("surviveBtn").onclick=()=>{ if(firstTime(()=>openPick("survive"))) return; openPick("survive"); };
 
 // ---------------- Chapter map
 let selected=0;
@@ -1119,7 +1461,7 @@ function updateMapInfo(){
 }
 $("path").addEventListener("click",e=>{
   const b=e.target.closest(".node"); if(!b) return;
-  if(b.dataset.hq){ $("mapInfo").textContent="Kunicka Aunty waits at the top. Win back every gully to face her."; return; }
+  if(b.dataset.hq){ $("mapInfo").textContent="Kunicka Aunty's HQ. Win back every gully, then beat her at Winter Park."; return; }
   selected=+b.dataset.ch; renderMap();
 });
 $("mapBack").onclick=()=>show("menu");
@@ -1139,8 +1481,8 @@ function runStage(){
   const s=STORY[ch].stages[st];
   if(s.kind==="panel"){ showPanel(s.img); return; }
   const [k,n]=matchNo(ch,st);
-  showPre({mode:"story",opp:s.opp,level:s.level,secs:s.secs,specials:!!s.boss,boss:!!s.boss,court:STORY[ch].court,goal:s.goal,
-    stageName:`Chapter ${ch+1} · ${s.boss?"BOSS MATCH":"Match "+k+" of "+n} · ${LEVELS[s.level]}`});
+  showPre({mode:"story",opp:s.opp,level:s.level,secs:s.secs,specials:!!s.boss,boss:!!s.boss,finalBoss:!!s.finalBoss,court:STORY[ch].court,goal:s.goal,
+    stageName: s.finalBoss ? "FINAL BOSS" : `Chapter ${ch+1} · ${s.boss?"BOSS MATCH":"Match "+k+" of "+n} · ${LEVELS[s.level]}`});
 }
 function advance(){
   RUN.st++;
@@ -1165,16 +1507,20 @@ $("panelV").addEventListener("click",()=>{ if(performance.now()<panelReadyAt) re
 // ---------------- Pre-match
 let pendingGame=null;
 function showPre(o){
+  if(o.twoThumb && !o.shockSeen){ showShock(o); return; }
   pendingGame=o; const op=OPPS[o.opp];
   $("preOpp").src=op.src; $("preName").textContent=op.tag;
   $("preStage").textContent=o.stageName;
+  requestAnimationFrame(()=>{ const n=$("preName"); $("pre").style.setProperty("--stage-top",(n.offsetTop+n.offsetHeight+8)+"px"); });
   $("preTell").textContent = o.specials ? op.tell : op.tellPlain;
   $("preGoal").textContent = o.goal.t;
-  $("preGest").innerHTML = SAVE.controls==="tap"
+  $("preGest").innerHTML = o.twoThumb
+    ? `<div><i>👍</i>Drag: run</div><div><i>⭕</i>Get in the ring</div><div><i>🏸</i>Auto-hit</div><div><i>🟢</i>Green = in reach</div>`
+    : SAVE.controls==="tap"
     ? `<div><i>👆</i>Early = Lob</div><div><i>👆</i>On time = Smash</div><div><i>👆</i>Late = Drop</div><div><i>🟢</i>Hit on green</div>`
     : `<div><i>⬆️</i>Smash</div><div><i>👆</i>Drop</div><div><i>⬇️</i>Lob</div><div><i>↔️</i>Drive / aim</div>`;
   $("startBtn").textContent = o.boss ? "START BOSS MATCH" : "START";
-  $("preBack").onclick=()=>{ if(RUN){ selected=RUN.ch; RUN=null; show("map"); renderMap(); } else show("menu"); };
+  $("preBack").onclick=()=>{ if(RUN){ selected=RUN.ch; RUN=null; show("map"); renderMap(); } else if(pickMode) openPick(pickMode); else show("menu"); };
   show("pre");
 }
 // Every match starts here: the store may show an ad break first, then the match begins.
@@ -1189,7 +1535,7 @@ $("startBtn").onclick=()=>beginMatch(pendingGame);
 function layoutPause(){ const b=$("pauseBtn"); b.style.top="17px"; b.style.right="17px"; }
 function pause(on){
   if(!G || G.over) return;
-  G.paused=on; murmur(!on);
+  G.paused=on; murmur(!on); bgm(!on && G.phase===2 && G.finalBoss);
   if(on) gpStop(); else gpStart();
   if(on){ current="pause"; $("pause").hidden=false; $("pauseBtn").hidden=true; }
   else { current=null; $("pause").hidden=true; $("pauseBtn").hidden=false; }
@@ -1198,6 +1544,17 @@ $("pauseBtn").onclick=()=>pause(true);
 $("resumeBtn").onclick=()=>pause(false);
 $("restartBtn").onclick=()=>{ $("pause").hidden=true; gpStop(); beginMatch(lastGame); };
 $("quitBtn").onclick=()=>{ $("pause").hidden=true; gpStop(); G=null; murmur(false); if(RUN){ selected=RUN.ch; RUN=null; show("map"); renderMap(); } else show("menu"); };
+// Android app hooks: the phone's Back button, and leaving the app mid-match.
+window.GB_appPause=()=>{ if(G && !G.over && current===null) pause(true); };
+window.GB_back=()=>{
+  if(current==="menu") return false;                       // leave the app
+  if(current===null){ if(G && !G.over) pause(true); return true; }
+  if(current==="pause"){ pause(false); return true; }
+  const b={map:"mapBack",pick:"pickBack",pre:"preBack"}[current];
+  if(b){ $(b).click(); return true; }
+  if(current==="result"){ show("menu"); return true; }
+  return true;                                             // story panels, intro, rules change, ending: ignore
+};
 document.addEventListener("visibilitychange",()=>{ if(document.hidden && G && !G.over && current===null) pause(true); });
 
 // ---------------- Result
@@ -1223,14 +1580,24 @@ function showResult(win){
   $("resTitle").textContent = win ? (G.mode==="story"&&G.boss?"GULLY WON!":"YOU WIN!") : `${op.short} WINS!`;
   $("resStars").innerHTML=[0,1,2].map(i=>`<span class="${i<stars?"on":""}" style="animation-delay:${0.3+i*0.25}s">★</span>`).join("");
   $("resName").textContent=`"${matchTitle(win,margin)}"`;
-  $("resSay").textContent = win?op.sayWin:op.sayLose;
+  $("resSay").textContent = G&&G.finalBoss ? (win?"Yeh khatam nahi hua! Refund nahi milega… KABHI NAHI!":pickOne(TAUNT.loss)) : (win?op.sayWin:op.sayLose);
   $("resImg").src=op.src; $("resImg").style.transform = win?"rotate(10deg)":"rotate(0deg)";
   const rows=[["Score",`${G.score[0]} : ${G.score[1]}`],["Perfect hits",G.perfects],["Longest rally",G.best],["Smashes won",G.smashes]];
   if(G.hpTries>0) rows.push([`${op.special.replace("!","").toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase())}s handled`,`${G.hpSurvived}/${G.hpTries}`]);
   let h=rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
   h+=`<div><span>Goal: ${G.goal.t}</span><b class="${met?"ok":"no"}">${met?"✓":"✗"}</b></div>`;
   $("resStats").innerHTML=h;
+  $("hintBox").hidden = !(G.finalBoss && !win); $("hintText").hidden=true; $("hintBtn").disabled=false;
   const next=$("nextBtn"), menu=$("resMenu");
+  clearTimeout(endingTimer);
+  if(G.finalBoss && win){
+    if(RUN && G.mode==="story" && !RUN.replay){ SAVE.prog[RUN.ch]=nStages(RUN.ch); persist(); }
+    next.textContent="WHAT HAPPENS NEXT? ▶"; menu.textContent="Menu";
+    next.onclick=()=>{ clearTimeout(endingTimer); playEnding(); };
+    endingTimer=setTimeout(()=>{ if(current==="result") playEnding(); },5000);
+    show("result"); return;
+  }
+  next.onclick=nextDefault;
   if(G.mode==="story"){
     next.textContent = win ? "NEXT ▶" : "TRY AGAIN";
     menu.textContent="Back to map";
@@ -1243,6 +1610,343 @@ $("nextBtn").onclick=()=>{
 };
 $("retryBtn").onclick=()=>beginMatch(lastGame);
 $("resMenu").onclick=()=>{ const wasStory=G&&G.mode==="story"; G=null; if(wasStory&&RUN){ selected=RUN.ch; RUN=null; show("map"); renderMap(); } else show("menu"); };
+
+// ============================================================ First-time story intro + tutorial
+// New players: a 10-second animated story (Kunicka takes every court), then a 15-second playable lesson,
+// one move per step: the shuttle freezes at the perfect moment and waits for the right gesture.
+const TUT=[
+  {need:"serve", big:"TAP", small:"to serve"},
+  {need:"smash", big:"SWIPE UP", small:"SMASH · your hardest hit"},
+  {need:"lob",   big:"SWIPE DOWN", small:"LOB · high and deep"},
+  {need:"drive", big:"SWIPE ← OR →", small:"DRIVE · fast and flat"},
+  {need:"drop",  big:"TAP", small:"DROP · just over the net"},
+];
+function gestureKind(g){
+  if(g.type==="tap") return "drop";
+  if(g.dy<0 && Math.abs(g.dy)>Math.abs(g.dx)*0.7) return "smash";
+  if(g.dy>0 && Math.abs(g.dy)>Math.abs(g.dx)*0.7) return "lob";
+  return "drive";
+}
+function tutCatch(){
+  if(!TUTOR() || G.tutEnd || G.tutFreeze || G.tapped || !incomingToYou()) return false;
+  if(offReal()<-0.02) return false;
+  G.tutFreeze=true; G.tutT=0; sfx("pop",4); return true;
+}
+let afterTutorial=null, introTimers=[];
+// True when this player hasn't seen the tutorial yet: plays it, then runs next().
+function firstTime(next){ if(SAVE.tutDone) return false; afterTutorial=next; playIntro(); return true; }
+function cap(t){ const c=$("introCap"); c.textContent=t; c.style.animation="none"; void c.offsetWidth; c.style.animation=""; }
+function playIntro(){
+  introTimers.forEach(clearTimeout); introTimers=[];
+  const L=$("intro"); show("intro"); L.className="layer b1"; $("introGo").hidden=true;
+  L.querySelectorAll(".c").forEach(c=>c.classList.remove("taken"));
+  const at=(ms,f)=>introTimers.push(setTimeout(f,ms));
+  cap("Every evening, the gully courts belonged to us.");
+  at(2600,()=>{ L.className="layer b2"; cap("Then Kunicka Aunty showed up. “₹50 per game, beta!”"); sfx("gong"); });
+  at(5300,()=>{ L.className="layer b3"; cap("One by one, she took every court in the gully."); });
+  L.querySelectorAll(".c").forEach((c,i)=>at(5800+i*450,()=>{ c.classList.add("taken"); sfx("pop",6,1+i*0.08); }));
+  at(8700,()=>{ L.className="layer b4"; cap("Only YOU can win them back!"); $("introGo").hidden=false; sfx("crowd_cheer"); });
+}
+function startTutorial(){
+  introTimers.forEach(clearTimeout); introTimers=[];
+  lastGame={mode:"tutorial",opp:"uncle",level:0,secs:0,specials:false,boss:false,court:"colony",goal:{k:"rally",n:0,t:""},stageName:"Tutorial"};
+  newGame(lastGame); G.controls="swipe"; G.tut=0; G.tutFreeze=false; G.tutEnd=false; G.tutT=0; G.tutOk=0; G.tutWrong=0; G.hintT=0;
+  show(null); layoutPause(); gpStart();
+}
+function endTutorial(){
+  if(!G || !TUTOR()) return;
+  SAVE.tutDone=true; persist(); gpStop(); G=null; murmur(false);
+  $("tutSkip").hidden=true;
+  const next=afterTutorial||(()=>show("menu")); afterTutorial=null; next();
+}
+$("introGo").onclick=e=>{ e.stopPropagation(); startTutorial(); };
+$("introSkip").onclick=e=>{ e.stopPropagation(); startTutorial(); };
+$("intro").addEventListener("click",()=>{ if(!$("introGo").hidden) startTutorial(); });
+$("tutSkip").onclick=()=>{ if(G&&TUTOR()){ G.over=true; endTutorial(); } };
+$("howBtn").onclick=()=>{ afterTutorial=()=>show("menu"); playIntro(); };
+
+// Tutorial overlay: step dots, the move to make, and an animated hand showing it.
+function drawTutorial(vw,vh,botY){
+  G.tutOk=Math.max(0,G.tutOk-1/60); G.tutWrong=Math.max(0,G.tutWrong-1/60);
+  const step=Math.min(G.tut,TUT.length-1), T=TUT[step];
+  const n=TUT.length, dw=22, gx=vw/2-(n*dw)/2, dy=82;
+  txt("LEARN TO PLAY",vw/2,dy-8,12,"#fff","Bungee",true);
+  for(let i=0;i<n;i++){
+    ctx.beginPath(); ctx.arc(gx+i*dw+dw/2,dy+8,6,0,Math.PI*2);
+    ctx.fillStyle=i<G.tut?LIME:(i===step?YELLOW:"rgba(255,255,255,.3)"); ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle=INK; ctx.stroke();
+  }
+  if(G.tutOk>0 && G.tut>1) txt("NICE!",vw/2,vh*0.56,26,LIME,"Bungee",true);
+  const waiting=G.waitingServe||G.tutFreeze;
+  if(!waiting || G.tutEnd) return;
+  if(G.tutFreeze){ ctx.fillStyle="rgba(27,18,48,.35)"; ctx.fillRect(0,0,vw,vh); }
+  // Box sits between Uncle and the net, so your player, the shuttle and the ring stay visible.
+  const cy=vh*0.38, shake=G.tutWrong>0?Math.sin(G.time*60)*6:0;
+  rr(18,cy-46,vw-36,78,18,"rgba(27,18,48,.88)",INK,3);
+  txt(G.tutWrong>0?"TRY: "+T.big:T.big,vw/2+shake,cy-8,Math.min(34,vw/12),G.tutWrong>0?PINK:YELLOW,"Bungee",true);
+  txt(T.small,vw/2,cy+20,15,"#fff","Fredoka",true,"700 ");
+  if(step===1 && G.tutFreeze) txt("Time is frozen. In matches, hit when the ring is green.",vw/2,cy+48,11,"rgba(255,255,255,.9)","Fredoka",true,"600 ");
+  // Animated hand showing the move.
+  const t=(G.time*1.4)%1, hx=G.you[0]<0?vw*0.76:vw*0.24, hy=vh*0.74;
+  let dx=0, dyy=0;
+  if(T.need==="smash") dyy=-70*t;
+  else if(T.need==="lob") dyy=70*t;
+  else if(T.need==="drive") dx=(Math.floor(G.time*1.4)%2?-1:1)*80*t;
+  if(T.need==="serve"||T.need==="drop"){
+    const r=14+20*t; ctx.beginPath(); ctx.arc(hx,hy,r,0,Math.PI*2);
+    ctx.strokeStyle="rgba(198,255,61,"+(1-t)+")"; ctx.lineWidth=4; ctx.stroke();
+  } else {
+    ctx.save(); ctx.lineCap="round"; ctx.strokeStyle="rgba(198,255,61,.85)"; ctx.lineWidth=8;
+    ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(hx+dx,hy+dyy); ctx.stroke(); ctx.restore();
+  }
+  ctx.font="40px system-ui, sans-serif"; ctx.textAlign="center"; ctx.fillStyle="#fff"; ctx.fillText("👆",hx+dx+6,hy+dyy+30);
+}
+
+// ============================================================ Opponent picker + Kunicka's two thumbs
+// Quick match and Practice only offer opponents already beaten as a story boss.
+// Kunicka is the final boss: never in the picker, only at the end of the story, and she changes the rules.
+const TWO_THUMB_SPEED=1.35;
+let pickMode=null;
+function bossStage(ch){ return STORY[ch].stages.findIndex(st=>st.boss); }
+function beaten(opp){
+  if(TEST_UNLOCK_ALL && opp!=="aunty") return true;
+  for(let ch=0;ch<STORY.length;ch++){
+    if(STORY[ch].boss!==opp) continue;
+    const i=bossStage(ch); if(i<0) return false;
+    return prog(ch)>i || (SAVE.stars[ch+"-"+i]||0)>0;
+  }
+  return false;
+}
+function homeCourt(opp){ const c=STORY.find(x=>x.boss===opp); return c?c.court:"rooftop"; }
+const PICK_INFO={
+  uncle:{ch:0, quick:"Stop a Jumping Smash", practice:"Stop 3 Jumping Smashes"},
+  dadi:{ch:1, quick:"Return a Blessing Drop", practice:"Return 3 Blessing Drops"},
+  bunty:{ch:2, quick:"Return a Bass Drop", practice:"Return 3 Bass Drops"},
+  warden:{ch:3, quick:"Return a Lights Out shot", practice:"Return 3 Lights Out shots"},
+};
+function openPick(mode){
+  pickMode=mode; RUN=null;
+  $("pickTitle").textContent = mode==="quick" ? "QUICK MATCH" : "PRACTICE";
+  $("pickSub").textContent = mode==="quick" ? "90 seconds · choose your opponent" : "No timer · their special comes every rally";
+  const L=$("pickList"); L.innerHTML="";
+  for(const id of ["uncle","dadi","bunty","warden"]){
+    const op=OPPS[id], ok=beaten(id), info=PICK_INFO[id], b=document.createElement("button");
+    b.className="oc"+(ok?"":" locked");
+    b.innerHTML=`<span class="ph"><img src="${op.src}" alt=""></span><span><b>${ok?op.tag:"???"}</b><span>${ok?(mode==="quick"?"Goal: "+info.quick:info.practice):"Beat this boss in Story · Chapter "+(info.ch+1)}</span><i>${ok?"PLAY ▶":"🔒 LOCKED"}</i></span>`;
+    b.onclick=()=>{ if(!ok){ toast("Beat this boss in Story Mode first"); return; } startPick(id); };
+    L.appendChild(b);
+  }
+  const k=document.createElement("button"); k.className="oc locked boss";
+  k.innerHTML=`<span class="ph"><img src="${OPPS.aunty.src}" alt=""></span><span><b>KUNICKA AUNTY</b><span>Final boss. Only in Story, Chapter 5. She never wins fair…</span><i>🔒 FINAL BOSS</i></span>`;
+  k.onclick=()=>toast("Kunicka only plays in Story, Chapter 5");
+  L.appendChild(k);
+  if(!beaten("uncle")){
+    const go=document.createElement("button"); go.className="big-btn"; go.innerHTML="PLAY STORY ▶<small>beat Smash Uncle to unlock him here</small>";
+    go.onclick=()=>$("storyBtn").onclick(); L.appendChild(go);
+  }
+  show("pick");
+}
+function startPick(id){
+  const info=PICK_INFO[id];
+  if(pickMode==="quick") showPre({mode:"quick",opp:id,level:SAVE.level,secs:90,specials:true,boss:false,court:homeCourt(id),goal:{k:"special",n:1,t:info.quick},stageName:"Quick match · "+LEVELS[SAVE.level]});
+  else showPre({mode:"survive",opp:id,level:1,secs:0,specials:true,boss:false,court:homeCourt(id),goal:{k:"special",n:3,t:info.practice},stageName:"Practice · special every rally"});
+}
+$("pickBack").onclick=()=>{ pickMode=null; show("menu"); };
+
+// TEMPORARY preview button (owner request): until Chapter 5 exists, try the final-boss fight from the menu.
+function tryKunicka(){ RUN=null; pickMode=null; showPre({mode:"quick",opp:"aunty",level:1,secs:120,specials:true,boss:true,court:"winter",finalBoss:true,goal:{k:"special",n:1,t:"Survive a Harsh Punishment"},stageName:"FINAL BOSS"}); }
+// ---- Kunicka fight: the auto-hitter
+const AUTO_REACH=2.0;
+function styleGesture(c){
+  // Pick a shot the way this player plays in Story (default mix when there's no history yet).
+  const st=SAVE.style||{}, w={[SMASH]:(st[SMASH]||0)+3,[LOB]:(st[LOB]||0)+2,[DRIVE]:(st[DRIVE]||0)+2,[DROP]:(st[DROP]||0)+2};
+  if(c[2]<1.7) w[SMASH]=0;
+  let r=Math.random()*(w[SMASH]+w[LOB]+w[DRIVE]+w[DROP]), shot=DROP;
+  for(const k of [SMASH,LOB,DRIVE,DROP]){ if(r<w[k]){ shot=k; break; } r-=w[k]; }
+  const away=G.opp[0]>0?-1:1, dx=away*(0.3+Math.random()*0.5);
+  if(shot===SMASH) return {type:"swipe",dx,dy:-1};
+  if(shot===LOB) return {type:"swipe",dx,dy:1};
+  if(shot===DRIVE) return {type:"swipe",dx:away,dy:0};
+  return {type:"tap",lateral:away*0.7};
+}
+function autoSwing(){
+  if(!G || G.controls!=="twothumb" || G.over || !incomingToYou() || G.tapped) return;
+  if(offReal()<0) return;                     // swing on the perfect moment, or as soon as he gets there
+  const c=G.plan.contact;
+  if(d2(c,[G.you[0]+RACKET[0],G.you[1]+RACKET[1]])>AUTO_REACH) return;
+  action(styleGesture(c));
+}
+// Where to run: a ring on the ground under the hit point, green once you're close enough.
+function drawRunRing(){
+  if(!incomingToYou() || G.tapped) return;
+  const c=G.plan.contact, p=toS([c[0]-RACKET[0],c[1],0]);
+  const ok=d2(c,[G.you[0]+RACKET[0],G.you[1]+RACKET[1]])<=AUTO_REACH;
+  const pulse=1+0.12*Math.sin(G.time*14);
+  ctx.save(); ctx.translate(p[0],p[1]); ctx.scale(1,0.5);
+  ctx.beginPath(); ctx.arc(0,0,58*pulse,0,Math.PI*2);
+  ctx.fillStyle=ok?"rgba(198,255,61,.35)":"rgba(255,200,61,.28)"; ctx.fill();
+  ctx.lineWidth=10; ctx.strokeStyle=INK; ctx.stroke(); ctx.lineWidth=6; ctx.strokeStyle=ok?LIME:YELLOW; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0,0,10,0,Math.PI*2); ctx.fillStyle=ok?LIME:YELLOW; ctx.fill();
+  ctx.restore();
+}
+// ---- Final boss: taunts, the mid-match rule change, Dadi's Blessing
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const TAUNT={
+  sheScores:["Beta, tumse na ho payega!","Point mera, court mera!","Itna slow? Ghar jao, beta!","Chal, ₹50 nikaal!","Aunty se panga? Galat kiya!","Yeh gully meri hai, beta!"],
+  youScore:["Arre! Yeh toh fluke tha!","Hmph! Abhi toh shuru hua hai.","Dekh lungi tujhe!","Kismat se jeeta, beta.","Zyada mat ud, beta!"],
+  special:["Ab dekh Aunty ka kamaal!","Harsh Punishment aa rahi hai!","Sambhal ke, beta!"],
+  loss:["₹50 per game, beta. Nikaal!","Tumse na ho payega, beta!","Gully meri thi, meri hi rahegi!","Jao, pehle Dadi se seekh ke aao!","Agli baar ₹100 lagenge, beta!"],
+};
+function taunt(t,force){
+  if(!force && G.time-G.tauntT<4) return;
+  G.taunt={t,life:2.6}; G.tauntT=G.time;
+}
+function drawTaunt(){
+  if(!G.taunt) return;
+  const g=toS([G.opp[0],G.opp[1],0]), a=Math.min(1,G.taunt.life*3);
+  // Phones crop the court sides: keep the bubble inside what is actually on screen.
+  const visL=-VIEW.ox/VIEW.s+14, visR=(VIEW.vw-VIEW.ox)/VIEW.s-14;
+  let fs=34; ctx.save(); ctx.globalAlpha=a; ctx.font="700 "+fs+"px Fredoka, system-ui, sans-serif";
+  let w=ctx.measureText(G.taunt.t).width+44;
+  if(w>visR-visL){ fs=Math.floor(fs*(visR-visL)/w); w=visR-visL; }
+  const hgt=fs*1.8;
+  const right=g[0]<(visL+visR)/2, hx=g[0]+(right?95:-95), y=g[1]-CHAR_H*0.95;
+  const x=clamp(right?hx+w/2:hx-w/2,visL+w/2,visR-w/2);
+  rr(x-w/2,y,w,hgt,24,"#fff",INK,5);
+  const ex=right?x-w/2:x+w/2, d=right?-1:1;
+  ctx.beginPath(); ctx.moveTo(ex+2*d,y+20); ctx.lineTo(ex+2*d,y+46); ctx.lineTo(ex+26*d,y+52); ctx.closePath(); ctx.fillStyle="#fff"; ctx.fill();
+  txt(G.taunt.t,x,y+hgt*0.68,fs,INK,"Fredoka",false,"700 ");
+  ctx.restore();
+}
+function rulesChange(){
+  G.phase=2; G.serveT=99;
+  taunt("Rules mere, court mera!",true); sfx("gong",0,0.7);
+  setTimeout(()=>{
+    if(!G || G.over) return;
+    G.paused=true; murmur(false); gpStop();
+    show("shock"); const L=$("shock"); L.style.animation="none"; void L.offsetWidth; L.style.animation="";
+    sfx("crowd_aww",-4);
+    $("shockDadi").classList.remove("blessed");
+    $("shockDadi").onclick=()=>{ if(G.blessed) return; G.blessed=true; $("shockDadi").classList.add("blessed"); sfx("pop",4); sfx("crowd_cheer",-4); toast("🙏 Dadi's secret blessing!"); };
+    $("shockGo").onclick=()=>{
+      G.controls="twothumb"; G.hpUsed=0; G.meter=HP.fill*0.5; G.hintT=5; G.timeLeft=Math.max(G.timeLeft,60);
+      G.dadiNext=G.time+6+Math.random()*6; G.serveT=CFG.pointPause; G.paused=false;
+      show(null); layoutPause(); murmur(true); bgm(true); gpStart();
+      taunt("Ab bhaag, beta, bhaag!",true);
+    };
+  },1400);
+}
+// Dadi peeks in from the side for ~1 s at random moments (max 3 per match). Tap her in time: blessing.
+function dadiTick(dt){
+  if(G.dadiOn>0) G.dadiOn-=dt;
+  if(G.dadiAt && G.time>=G.dadiAt){ G.dadiAt=0; dadiPeek(); } // exactly 2 s before the punishment flies
+}
+// Kunicka has just decided on a Harsh Punishment (she swings at the shuttle you sent, then winds up):
+// Dadi peeks in now, about 2 s before the punishment flies. ~1 s to catch her.
+function dadiPeek(){
+  if(G.blessed || G.over) return;
+  const side=Math.random()<0.5?-1:1, p=toS([side*(CFG.halfW+0.85),1+Math.random()*4.5,0]);
+  G.dadiPos=[p[0],p[1]-70]; G.dadiSide=side; G.dadiOn=1.05; G.dadiN++;
+}
+function catchDadi(){
+  G.blessed=true; G.dadiOn=0;
+  say("DADI'S BLESSING!",LIME,"her next Harsh Punishment can't score",true); sfx("pop",4); sfx("crowd_cheer",-2);
+  taunt("Dadi?! Tum yahan kya kar rahi ho?!",true);
+}
+function drawDadi(){
+  if(!(G.dadiOn>0) || !G.dadiPos || !IMG.dadi) return;
+  const t=1.05-G.dadiOn, slide=Math.min(1,t*6)*Math.min(1,G.dadiOn*6); // quick peek in, quick out
+  const k=150/680, x=G.dadiPos[0]+G.dadiSide*(1-slide)*90, y=G.dadiPos[1];
+  ctx.save(); ctx.globalAlpha=slide; ctx.translate(x,y+70); ctx.rotate(G.dadiSide*-0.25*slide); ctx.scale(k,k);
+  ctx.drawImage(IMG.dadi,-300,-730); ctx.restore();
+  if(slide>0.6){ ctx.save(); ctx.globalAlpha=0.5+0.5*Math.sin(G.time*30); txt("✨",x+G.dadiSide*-50,y-60,30,"#fff","Fredoka",false,""); ctx.restore(); }
+}
+// ---- Easter eggs + hints
+function kunickaTapped(e){
+  if(G.phoneUsed) return false;
+  const a=toArt(e.clientX,e.clientY), g=toS([G.opp[0],G.opp[1],0]);
+  if(Math.abs(a[0]-g[0])>110 || a[1]>g[1]+20 || a[1]<g[1]-CHAR_H*1.1) return false;
+  const now=G.time; G.kTaps=G.kTaps.filter(t=>now-t<2); G.kTaps.push(now);
+  if(G.kTaps.length>=5){
+    G.phoneUsed=true; G.phone=4; G.kTaps=[];
+    taunt("Haan ji? Kitty party mein aa rahi hoon!",true); sfx("pop",6,1.6);
+    say("KITTY PARTY CALL!",YELLOW,"Kunicka is on the phone for 4 s · attack!",true);
+  }
+  return G.controls==="twothumb"; // round 2: the tap was for her, don't start running
+}
+function uncleArrives(){
+  G.uncleUsed=true; G.uncleOn=2.6; G.uncleBoost=true; G.lostRow=0;
+  say("UNCLE IS HERE!",PINK,"your next hit is his Jumping Smash",true); sfx("gong",-4,1.3); sfx("crowd_cheer",-2);
+  taunt("Yeh Uncle kahan se aa gaya?!",true);
+}
+function drawUncle(){
+  if(!(G.uncleOn>0) || !IMG.uncle) return;
+  const t=2.6-G.uncleOn, slide=Math.min(1,t*4)*Math.min(1,G.uncleOn*4);
+  const visL=-VIEW.ox/VIEW.s, p=toS([0,2.5,0]), x=visL+20+slide*120, y=p[1]+60;
+  const k=200/680, hop=-Math.abs(Math.sin(G.time*12))*30;
+  ctx.save(); ctx.globalAlpha=slide; ctx.translate(x,y+hop); ctx.scale(k,k); ctx.drawImage(IMG.uncle,-300,-730); ctx.restore();
+}
+const HINTS=[
+  ["THE BIG ONE","Hit her Harsh Punishment when the ring is green. She runs out of breath for 3 seconds: smash her then."],
+  ["RULE CHANGE","She changes the rules when you lead by 2. Stay just 1 point ahead, and round 2 only starts with 60 seconds left."],
+  ["ROUND 2","After every hit, run back to the middle. Most points are lost from a corner."],
+  ["DADI","In round 2, Dadi peeks in from the court side 2 seconds before every Harsh Punishment, for just 1 second. Tap her: Kunicka scores nothing from that rally."],
+  ["SECRET 1","When Kunicka changes the rules, look at Dadi on that screen. Tap her picture…"],
+  ["SECRET 2","Kunicka can't ignore her phone. Tap HER 5 times quickly, any time in the match."],
+  ["SECRET 3","Win all 9 stars in Colony Lane. In round 2, an old friend might come to help after you lose 2 points in a row."],
+];
+if(PLAT.freeHints){ PLAT.reward=()=>Promise.resolve(true); $("hintBtn").firstChild.textContent="💡 Get a hint"; }
+$("hintBtn").onclick=()=>{
+  const b=$("hintBtn"); b.disabled=true;
+  PLAT.reward().then(ok=>{
+    if(!ok){ b.disabled=false; toast("No ad right now. Try again soon."); return; }
+    const i=(SAVE.hintIdx||0)%HINTS.length; SAVE.hintIdx=i+1; persist();
+    const t=$("hintText"); t.innerHTML="<b>HINT "+(i+1)+"/"+HINTS.length+" · "+HINTS[i][0]+"</b>"+HINTS[i][1]; t.hidden=false; t.scrollIntoView({block:"center",behavior:"smooth"});
+    b.disabled=false; b.firstChild.textContent=PLAT.freeHints?"💡 Next hint":"🎬 Another ad · next hint";
+  }).catch(()=>{ b.disabled=false; });
+};
+// ---- Ending
+let endingTimer=0, endTimers=[];
+const nextDefault=$("nextBtn").onclick;
+function endBubble(t){ const b=$("endBubble"); b.classList.remove("on"); b.textContent=t; if(t){ void b.offsetWidth; b.classList.add("on"); } }
+function endCap(t){ const c=$("endCap"); c.textContent=t; c.style.animation="none"; void c.offsetWidth; c.style.animation=""; }
+function playEnding(){
+  endTimers.forEach(clearTimeout); endTimers=[];
+  const L=$("ending"); show("ending"); L.className="layer e1"; murmur(false);
+  const at=(ms,f)=>endTimers.push(setTimeout(f,ms));
+  endBubble("NAHI! Main nahi haari! Yeh match fixed tha!"); endCap("Kunicka Aunty never accepts a loss…"); sfx("gong",0,0.8);
+  at(3200,()=>{ L.className="layer e2"; endBubble("Main wapas aaungi!"); endCap("…so she called KUNICKA AIRLINES!"); sfx("whoosh",4,0.6); });
+  at(5600,()=>{ L.className="layer e3"; endBubble(""); endCap("…and flew off to another state! ✈️"); sfx("whoosh",4,0.4); });
+  at(8200,()=>{ L.className="layer e4"; endCap("The gully courts are free again!"); sfx("chapter_win"); sfx("crowd_cheer"); });
+  at(11600,()=>{ L.className="layer e5"; endCap("But someone was watching you play… from the NATIONAL TEAM."); sfx("gong",-6,1.4); });
+  at(15000,()=>{ endCap("And he has an offer for you."); });
+  at(17600,()=>{ L.className="layer e6"; endCap(""); sfx("win"); SAVE.endingSeen=true; persist(); });
+}
+function endingSkip(){ endTimers.forEach(clearTimeout); endTimers=[]; const L=$("ending"); L.className="layer e6"; endBubble(""); endCap(""); SAVE.endingSeen=true; persist(); }
+$("endSkip").onclick=e=>{ e.stopPropagation(); endingSkip(); };
+$("endMenu").onclick=e=>{ e.stopPropagation(); endTimers.forEach(clearTimeout); G=null; RUN=null; show("menu"); };
+function showShock(o){
+  show("shock"); const L=$("shock"); L.style.animation="none"; void L.offsetWidth; L.style.animation="";
+  sfx("gong",0,0.7); sfx("crowd_aww",-4);
+  $("shockGo").onclick=()=>showPre({...o,shockSeen:true});
+}
+
+// Two-thumb HUD: the stick under the left thumb, and zone labels for the first seconds.
+function drawTwoThumb(vw,vh,botY){
+  const u=G.stickUI;
+  if(u){
+    ctx.beginPath(); ctx.arc(u.ox,u.oy,STICK_R,0,Math.PI*2); ctx.fillStyle="rgba(61,214,255,.18)"; ctx.fill();
+    ctx.lineWidth=3; ctx.strokeStyle="rgba(61,214,255,.8)"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(u.kx,u.ky,24,0,Math.PI*2); ctx.fillStyle=BLUE; ctx.fill(); ctx.strokeStyle=INK; ctx.stroke();
+  }
+  if(G.blessed){ rr(14,botY-80,236,34,17,INK,LIME,3); txt("🙏 DADI'S BLESSING ACTIVE",132,botY-57,15,LIME,"Fredoka",false,"700 "); }
+  if(!(G.hintT>0 && !G.over)) return;
+  const a=Math.min(1,G.hintT), y=Math.round(vh*0.70);
+  ctx.save(); ctx.globalAlpha=a;
+  txt("DRAG ANYWHERE TO RUN",vw/2,y,16,BLUE,"Bungee",true);
+  txt("get into the ring · your player hits back by himself",vw/2,y+22,13,"#fff","Fredoka",true,"700 ");
+  ctx.restore();
+}
 
 // ============================================================ Boot
 let last=performance.now();
@@ -1258,6 +1962,8 @@ assetsReady.then(()=>{
   if(auto){ lastGame={mode:"quick",opp:"aunty",level:1,secs:90,specials:true,boss:false,court:"rooftop",goal:QUICK_GOAL,stageName:""}; newGame(lastGame); show(null); layoutPause(); }
   else if(h==="#result-view"||h==="#lose-view"){ window.__result(h==="#result-view"); }
   else if(h==="#map-view"){ show("map"); renderMap(); }
+  else if(h==="#kunicka") tryKunicka();
+  else if(h==="#ending") playEnding();
   else if(h==="#boss-view"){ RUN={ch:0,st:5,replay:true}; runStage(); }
   else if(h==="#play-view"){ RUN={ch:0,st:5,replay:true}; lastGame={mode:"story",opp:"uncle",level:1,secs:90,specials:true,boss:true,court:"colony",goal:STORY[0].stages[5].goal,stageName:""};
     window.__auto=true; newGame(lastGame); G.rally=7; show(null); layoutPause(); }
