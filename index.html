@@ -2,12 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gully Badminton 0.4.1</title>
+<title>Gully Badminton</title>
+<link rel="icon" href="a-0.6.1/icon.png">
 <style>
 /* Layout: one full-screen canvas (the court) with the HUD drawn on it; menu, chapter map, pre-match,
    story panels and result are full-screen layers over it. One dark arcade look from the owner's art pack. */
-@font-face{font-family:"Bungee";src:url("a-0.5/Bungee-Regular.ttf") format("truetype");font-display:block}
-@font-face{font-family:"Fredoka";src:url("a-0.5/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
+@font-face{font-family:"Bungee";src:url("a-0.6.1/Bungee-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Fredoka";src:url("a-0.6.1/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
 :root{
   --ink:#1B1230; --panel:#1a1230; --edge:#3b2d6e; --night:#2a1650; --violet:#5b2aa8;
   --pink:#FF3D8B; --lime:#C6FF3D; --blue:#3DD6FF; --purple:#7B3FE4; --yellow:#FFC83D; --gold:#F5A623; --teal:#14C6B5;
@@ -170,7 +171,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
 /* ---------- first-time story intro */
 #intro{background:var(--ink);cursor:pointer}
-#intro .bg{position:absolute;inset:0;background:url(a-0.5/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
+#intro .bg{position:absolute;inset:0;background:url(a-0.6.1/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
 #intro.b2 .bg,#intro.b3 .bg{filter:brightness(.4) saturate(2) hue-rotate(300deg)}
 #intro .hero{position:absolute;left:50%;bottom:28%;height:30%;max-height:300px;transform:translateX(-50%);transition:transform .5s,opacity .4s;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
 #intro.b1 .hero{animation:hop .55s ease-in-out infinite alternate}
@@ -238,7 +239,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #shock .dadi.blessed img{transform:scale(1.25) rotate(-8deg)}
 /* ---------- ending: Kunicka Airlines + the scout */
 #ending{background:var(--ink);overflow:hidden;cursor:pointer}
-#ending .bg{position:absolute;inset:0;background:url(a-0.5/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
+#ending .bg{position:absolute;inset:0;background:url(a-0.6.1/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
 #ending.e5 .bg,#ending.e6 .bg{filter:brightness(.12) saturate(.4)}
 #ending .ka{position:absolute;left:50%;bottom:30%;height:38%;max-height:360px;transform:translateX(-50%);transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .4s;filter:drop-shadow(0 0 20px rgba(255,61,139,.7))}
 #ending.e1 .ka{animation:stomp .28s ease-in-out infinite alternate}
@@ -277,12 +278,76 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #ending .tbc .big-btn{max-width:420px;margin-top:10px}
 #ending .skip{z-index:8}
 #ending.e6 .skip{display:none}
+/* MajorBeast Games splash: ~3 s while the game loads; tap skips once loaded */
+#splash{position:absolute;inset:0;z-index:60;background:var(--ink);overflow:hidden;cursor:pointer}
+#splash *{animation-fill-mode:both}
+#splash .rays{position:absolute;left:50%;top:44%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;will-change:transform;border-radius:50%;background:var(--night) center/100% 100% no-repeat;opacity:0}
+#splash .sbox{position:absolute;top:0;bottom:0;left:50%;width:min(100%,460px);transform:translateX(-50%);container-type:inline-size}
+#splash .glow{position:absolute;left:50%;top:44%;width:120cqw;height:120cqw;margin:-60cqw;border-radius:50%;background:radial-gradient(rgba(198,255,61,.35),transparent 62%);opacity:0}
+#splash .slash{position:absolute;left:12cqw;height:4.2cqw;width:84cqw;border-radius:9cqw;background:var(--lime);border:1.2cqw solid #000;transform-origin:0 50%;transform:rotate(-24deg) scaleX(0);box-shadow:0 1.4cqw 0 #000}
+#splash .s1{top:46%} #splash .s2{top:51%;left:16cqw;width:78cqw} #splash .s3{top:56%;left:21cqw;width:70cqw}
+#splash .shut{position:absolute;width:20cqw;left:0;top:0;opacity:0;will-change:transform}
+#splash .word{position:absolute;left:0;right:0;text-align:center;font-family:var(--display);line-height:.9;white-space:nowrap}
+#splash .word span{display:inline-block;-webkit-text-stroke:1.4cqw #000;paint-order:stroke fill;opacity:0}
+#splash .w1{top:30%;font-size:19cqw;color:var(--lime);text-shadow:0 1.6cqw 0 #000}
+#splash .w2{top:41.5%;font-size:23cqw;color:var(--yellow);text-shadow:0 1.8cqw 0 #000}
+#splash .tag{position:absolute;left:50%;top:57%;transform:translateX(-50%) rotate(-6deg);font:400 9cqw/1 var(--display);color:#fff;background:var(--pink);border:1.4cqw solid #000;border-radius:4cqw;padding:2.4cqw 5cqw 1.8cqw;box-shadow:0 1.6cqw 0 #000;letter-spacing:.06em;opacity:0}
+#splash .spark{position:absolute;width:7cqw;height:7cqw;background:var(--blue);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+#splash .k1{left:12cqw;top:28%} #splash .k2{left:80cqw;top:33%;background:var(--pink);width:9cqw;height:9cqw} #splash .k3{left:78cqw;top:62%;background:var(--lime)} #splash .k4{left:10cqw;top:60%;background:var(--yellow);width:5cqw;height:5cqw}
+#splash .load{position:absolute;left:14cqw;right:14cqw;bottom:13%;opacity:0}
+#splash .load .bar{height:3.4cqw;max-height:16px;border-radius:3cqw;border:1cqw solid #000;background:var(--night);overflow:hidden}
+#splash .load .bar i{display:block;height:100%;width:100%;background:repeating-linear-gradient(-45deg,var(--lime) 0 3cqw,#9be22a 3cqw 6cqw);transform-origin:0 50%;transform:scaleX(0)}
+#splash .load small{display:block;text-align:center;margin-top:2.4cqw;font:700 3.6cqw/1 var(--body);letter-spacing:.14em;color:#b9a9dc}
+#splash .sig{position:absolute;left:0;right:0;bottom:calc(4.5% + env(safe-area-inset-bottom,0px));text-align:center;font:500 3.8cqw/1 var(--body);color:#f4eefe;opacity:0}
+#splash .sig b{color:var(--pink);font-weight:700}
+#splash .wipe{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,var(--pink) 0 60px,var(--blue) 60px 120px,var(--lime) 120px 180px);transform:translateX(-140%)}
+#splash.play .rays{animation:sRays 3s linear}
+#splash.play .shut{animation:sFly .55s .15s cubic-bezier(.5,0,.7,1)}
+#splash.play .slash{animation:sSlash .22s ease-out}
+#splash.play .s1{animation-delay:.32s} #splash.play .s2{animation-delay:.4s} #splash.play .s3{animation-delay:.48s}
+#splash.play .sbox{animation:sShake .3s .62s linear}
+#splash.play .glow{animation:sGlow 1.2s .62s cubic-bezier(.2,.8,.2,1)}
+#splash.play .word span{animation:sDrop .42s cubic-bezier(.3,1.6,.5,1)}
+#splash.play .tag{animation:sStamp .32s 1.55s cubic-bezier(.3,1.7,.5,1)}
+#splash.play .spark{animation:sSpark .7s}
+#splash.play .k1{animation-delay:1.7s} #splash.play .k2{animation-delay:1.8s} #splash.play .k3{animation-delay:1.95s} #splash.play .k4{animation-delay:2.05s}
+#splash.play .load{animation:sFade .3s .2s}
+#splash.play .load .bar i{animation:sFill 2.4s .2s cubic-bezier(.4,0,.6,1)}
+#splash.play .sig{animation:sFade .4s 1.2s}
+#splash.play *{animation-fill-mode:both!important}
+#splash.out .wipe{animation:sWipe .45s cubic-bezier(.6,0,.4,1) both!important}
+@keyframes sRays{0%{opacity:0;transform:rotate(0)}14%{opacity:1}100%{opacity:1;transform:rotate(80deg)}}
+@keyframes sFade{from{opacity:0}to{opacity:1}}
+@keyframes sFly{0%{opacity:1;transform:translate(-30cqw,150cqw) rotate(30deg)}100%{opacity:1;transform:translate(110cqw,10cqw) rotate(62deg)}}
+@keyframes sSlash{from{transform:rotate(-24deg) scaleX(0)}to{transform:rotate(-24deg) scaleX(1)}}
+@keyframes sShake{0%,100%{transform:translateX(-50%)}20%{transform:translate(calc(-50% - 2.5cqw),1.5cqw)}40%{transform:translate(calc(-50% + 2cqw),-2cqw)}60%{transform:translate(calc(-50% - 1.5cqw),-1cqw)}80%{transform:translate(calc(-50% + 1cqw),1.2cqw)}}
+@keyframes sGlow{0%{opacity:0;transform:scale(.4)}25%{opacity:1}100%{opacity:.55;transform:scale(1)}}
+@keyframes sDrop{0%{opacity:0;transform:translateY(-60cqw) rotate(var(--r,0deg)) scale(1.3)}60%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+@keyframes sStamp{0%{opacity:0;transform:translateX(-50%) rotate(-30deg) scale(2.6)}100%{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(1)}}
+@keyframes sSpark{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.3) rotate(45deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
+@keyframes sFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sWipe{0%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+@media (prefers-reduced-motion:reduce){#splash.play .rays,#splash.play .sbox{animation:none}#splash .rays{opacity:1}}
 #toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:30;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:18px;
   padding:14px 18px;font:400 22px/1.1 var(--display);text-align:center;box-shadow:0 6px 0 var(--ink);max-width:86%;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <div id="stage">
+  <div id="splash" aria-label="MajorBeast Games">
+    <div class="rays"></div>
+    <div class="sbox">
+      <div class="glow"></div>
+      <div class="slash s1"></div><div class="slash s2"></div><div class="slash s3"></div>
+      <img class="shut" src="a-0.6.1/shuttle.png" alt="">
+      <div class="word w1" id="spW1"></div><div class="word w2" id="spW2"></div>
+      <div class="tag">GAMES</div>
+      <div class="spark k1"></div><div class="spark k2"></div><div class="spark k3"></div><div class="spark k4"></div>
+      <div class="load"><div class="bar"><i></i></div><small>LOADING THE GULLY…</small></div>
+      <div class="sig">Made with <b>❤</b> by MajorBeast</div>
+    </div>
+    <div class="wipe"></div>
+  </div>
   <canvas id="c"></canvas>
   <button id="pauseBtn" class="sq" aria-label="Pause" hidden>❚❚</button>
   <button id="tutSkip" class="skip" hidden>Skip tutorial ›</button>
@@ -290,10 +355,10 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- MENU -->
   <div class="layer scroll gutter" id="menu">
     <div class="wrap">
-      <img class="logo" src="a-0.5/logo.png" alt="Gully Badminton">
+      <img class="logo" src="a-0.6.1/logo.png" alt="Gully Badminton">
       <p class="tag">Kunicka Aunty took every court in the gully. Win them back.</p>
-      <button class="story-btn" id="storyBtn"><img src="a-0.5/char-dboy.png" alt=""><div><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span></div></button>
-      <button class="quick-btn" id="quickBtn" aria-label="Quick match: choose your opponent"><img src="a-0.5/btn-quick.png" alt=""></button>
+      <button class="story-btn" id="storyBtn"><img src="a-0.6.1/char-dboy.png" alt=""><div><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span></div></button>
+      <button class="quick-btn" id="quickBtn" aria-label="Quick match: choose your opponent"><img src="a-0.6.1/btn-quick.png" alt=""></button>
       <div class="row"><label>Level</label><div class="seg" id="lvl" role="group" aria-label="Quick match level">
         <button data-v="0" aria-pressed="false">Easy</button><button data-v="1" aria-pressed="true">Medium</button><button data-v="2" aria-pressed="false">Hard</button></div></div>
       <div class="row"><label>Controls</label><div class="seg" id="ctl" role="group" aria-label="Controls">
@@ -310,9 +375,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- FIRST-TIME STORY INTRO -->
   <div class="layer" id="intro" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a-0.5/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.5/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.5/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.5/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.5/court-winter.webp)"></span></div>
-    <img class="aunty" src="a-0.5/kunicka-idle.png" alt="Kunicka Aunty">
-    <img class="hero" src="a-0.5/char-dboy.png" alt="">
+    <div class="courts"><span class="c" style="background-image:url(a-0.6.1/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-winter.webp)"></span></div>
+    <img class="aunty" src="a-0.6.1/kunicka-idle.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.6.1/char-dboy.png" alt="">
     <div id="introCap"></div>
     <button class="big-btn" id="introGo" hidden>LEARN TO PLAY ▶</button>
     <button class="skip" id="introSkip">Skip ›</button>
@@ -331,9 +396,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- KUNICKA CHANGES THE RULES -->
   <div class="layer scroll gutter" id="shock" hidden>
     <div class="wrap">
-      <img class="ka" src="a-0.5/kunicka-windup.png" alt="Kunicka Aunty">
+      <img class="ka" src="a-0.6.1/kunicka-windup.png" alt="Kunicka Aunty">
       <h2>SHE CHANGED<br>THE RULES!</h2>
-      <div class="dadi" id="shockDadi"><img src="a-0.5/char-dadi.png" alt="Dadi"><p>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”<small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
+      <div class="dadi" id="shockDadi"><img src="a-0.6.1/char-dadi.png" alt="Dadi"><p>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”<small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
       <div class="thumbs">
         <div class="l"><b>YOU</b><em>👍</em>Drag anywhere to RUN to the ring</div>
         <div class="r"><b>YOUR PLAYER</b><em>🏸</em>Hits back by himself, in your story style</div>
@@ -347,7 +412,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- ENDING (after beating Kunicka) -->
   <div class="layer" id="ending" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a-0.5/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.5/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.5/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.5/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.5/court-winter.webp)"></span></div>
+    <div class="courts"><span class="c" style="background-image:url(a-0.6.1/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-winter.webp)"></span></div>
     <div class="trail"></div>
     <svg class="plane" viewBox="0 0 400 160" aria-label="Kunicka Airlines plane">
       <path d="M60 70 L150 10 L185 10 L150 70 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
@@ -358,8 +423,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <text x="200" y="110" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="19" fill="#fff" stroke="#1B1230" stroke-width="1">KUNICKA AIRLINES</text>
       <path d="M120 112 L210 150 L245 150 L195 112 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
     </svg>
-    <img class="ka" src="a-0.5/kunicka-windup.png" alt="Kunicka Aunty">
-    <img class="hero" src="a-0.5/char-dboy.png" alt="">
+    <img class="ka" src="a-0.6.1/kunicka-windup.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.6.1/char-dboy.png" alt="">
     <svg class="scout" viewBox="0 0 200 400" aria-label="A mysterious National Team scout">
       <defs><filter id="rim"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#C6FF3D" flood-opacity=".9"/></filter></defs>
       <g filter="url(#rim)" fill="#0b0716">
@@ -410,8 +475,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- PRE-MATCH -->
   <div class="layer" id="pre" hidden>
     <div class="split">
-      <img class="oppimg" id="preOpp" src="a-0.5/char-uncle.png" alt="">
-      <img class="youimg" src="a-0.5/char-dboy.png" alt="">
+      <img class="oppimg" id="preOpp" src="a-0.6.1/char-uncle.png" alt="">
+      <img class="youimg" src="a-0.6.1/char-dboy.png" alt="">
       <div class="oppname" id="preName">SMASH UNCLE</div>
       <div class="stagename" id="preStage">Chapter 1 · Match 1 of 3</div>
       <div class="vs">VS</div>
@@ -453,7 +518,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <div id="resMid">
         <div id="resBadge"><b id="resName">"GULLY KA SHER"</b><small>Your title for this match</small></div>
         <div id="resSay"></div>
-        <img id="resImg" src="a-0.5/char-uncle.png" alt="">
+        <img id="resImg" src="a-0.6.1/char-uncle.png" alt="">
       </div>
       <div class="statcard" id="resStats"></div>
       <div id="hintBox" hidden><button class="btn" id="hintBtn">🎬 Watch an ad · get a hint<small>how to beat Kunicka</small></button><p id="hintText" hidden></p></div>
@@ -592,35 +657,35 @@ const BOSS = { buntyWarn: 1.0, buntyWobble: 1.5, buntySpeed: 1.25, buntyPose: 1.
 
 // ============================================================ Opponents, courts, story (same as scripts/story.gd)
 const OPPS = {
-  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a-0.5/kunicka-idle.png", feet:[300,760], body:700,
+  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a-0.6.1/kunicka-idle.png", feet:[300,760], body:700,
     tell:"Her HARSH PUNISHMENT comes after a 1-second wind-up, swerves once at 1.6× speed and is worth 2 points. Hit it with perfect timing and she runs out of breath.",
     tellPlain:"Aunty hits deep and smart. Watch the label above her head: it shows her next shot.",
     sayWin:"This is not over! No refunds… EVER!", sayLose:"₹50 per game, beta. Pay up!" },
-  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a-0.5/char-uncle.png", feet:[300,730], body:680,
+  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a-0.6.1/char-uncle.png", feet:[300,730], body:680,
     tell:"Uncle smashes every high ball. Keep it low with drops and drives. After his JUMPING SMASH he is frozen for a second: put the return away.",
     tellPlain:"Uncle smashes every high ball. Keep it low: use drops and drives.",
     sayWin:"Arre! My knees were not ready!", sayLose:"Go home, beta. Uncle is still king." },
-  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a-0.5/char-dadi.png", feet:[300,730], body:680,
+  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a-0.6.1/char-dadi.png", feet:[300,730], body:680,
     tell:"Dadi's BLESSING DROP dies just over the net, so move up early. Your return floats up high: be ready for her smash next.",
     tellPlain:"Dadi never misses a soft shot. Make her run with drives into the corners.",
     sayWin:"Shabash, beta! Now find my glasses.", sayLose:"Dadi has played since 1962." },
 };
-OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a-0.5/bunty-idle.png", feet:[300,760], body:700,
+OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a-0.6.1/bunty-idle.png", feet:[300,760], body:700,
   tex:{idle:"buntyIdle", windup:"buntyWindup", smash:"buntySmash"},
   tell:"\"HAATH UPAR!\" = Bass Drop in 1 s. The shuttle wobbles: watch its SHADOW. Then he poses: hit a quick drop.",
   tellPlain:"Bunty hits to the beat. Keep the rally fast and low.",
   sayWin:"Volume kam karo… main haar gaya!", sayLose:"Request pe smash milega, beta!" };
-OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a-0.5/warden-idle.png", feet:[300,760], body:700,
+OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a-0.6.1/warden-idle-g.png", feet:[300,760], body:700,
   tex:{idle:"wardenIdle", windup:"wardenWindup", smash:"wardenSmash"},
   tell:"PRRRT! = Lights Out in 1 s. Follow the glowing shuttle. Then he checks his register: smash the far corner.",
   tellPlain:"Warden Sir plays by the rules: steady and deep. Make him run.",
   sayWin:"Theek hai, theek hai… par sirf 10:30 tak!", sayLose:"Raat ke 10 baje ke baad no badminton!" };
 const COURTS = {
-  colony:{img:"a-0.5/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
-  rooftop:{img:"a-0.5/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
-  wedding:{img:"a-0.5/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
-  hostel:{img:"a-0.5/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
-  winter:{img:"a-0.5/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
+  colony:{img:"a-0.6.1/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
+  rooftop:{img:"a-0.6.1/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
+  wedding:{img:"a-0.6.1/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
+  hostel:{img:"a-0.6.1/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
+  winter:{img:"a-0.6.1/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
 };
 // goal: k = rally | perfect | smash | special, n = how many. Stars: win, goal, win by 3+.
 const STORY = [
@@ -663,34 +728,36 @@ const prog=ch=>SAVE.prog[ch]||0;
 const nStages=ch=>STORY[ch].stages.length;
 const isDone=ch=>nStages(ch)>0 && prog(ch)>=nStages(ch);
 // TESTING ONLY (owner request, 7 Dec): every chapter and every boss is open. Set to false before launch.
-const TEST_UNLOCK_ALL=true;
+const TEST_UNLOCK_ALL=false;
 function isOpen(ch){ if(!nStages(ch)) return false; if(TEST_UNLOCK_ALL) return true; for(let i=0;i<ch;i++) if(!isDone(i)) return false; return true; }
 function matchStages(ch){ const out=[]; STORY[ch].stages.forEach((s,i)=>{ if(s.kind==="match") out.push(i); }); return out; }
 function chStars(ch){ return matchStages(ch).reduce((a,i)=>a+(SAVE.stars[ch+"-"+i]||0),0); }
 function totalStars(){ let got=0,max=0; STORY.forEach((c,ch)=>{ got+=chStars(ch); max+=matchStages(ch).length*3; }); return [got,max]; }
 
 // ============================================================ Sound (Web Audio; starts on the first tap)
-const SND_VARIANTS={hit:5, smash:3, soft:3};
-const SND_FILES=["net","land","gong","click","back","pop","point_won","point_lost","miss","page","whoosh","crowd_cheer","crowd_aww","crowd_murmur","win","lose","chapter_win","boss_bgm"];
-const SND_VOL={hit:-2,smash:0,soft:-4,net:-3,land:-8,gong:-4,click:-6,back:-6,pop:-12,point_won:-8,point_lost:-9,miss:-10,page:-6,whoosh:-9,crowd_cheer:-7,crowd_aww:-9,win:-3,lose:-4,chapter_win:-2};
+const SND_VARIANTS={hit:8, smash:3, soft:3, crowd_cheer:2, squeak:3, land:2, net:2}; // hit/soft: owner's real racket recordings; smash: racket crack, tennis pock, layered
+const SND_FILES=["whistle","whistle_end","airhorn","bassdrop","plane","gong","click","pop","point_won","point_lost","miss","page","whoosh","swing","crowd_big","applause","tick_0","tick_1","crowd_aww","crowd_murmur","win","lose","chapter_win","boss_bgm"];
+const SND_VOL={squeak:-12,whistle:-12,whistle_end:-13,airhorn:-14,bassdrop:-4,plane:-8,crowd_big:-3,applause:-4,tick_0:-5,tick_1:-5,swing:-8,hit:-2,smash:0,soft:-4,net:-3,land:-8,gong:-4,click:-6,back:-6,pop:-12,point_won:-8,point_lost:-9,miss:-10,page:-14,whoosh:-9,crowd_cheer:-5,crowd_aww:-11,win:-7.5,lose:-12,chapter_win:-5.5};
 let AC=null, murmurSrc=null, wantMurmur=false; const BUF={};
-function unlockAudio(){
-  if(AC){ if(AC.state==="suspended") AC.resume(); return; }
+function unlockAudio(){ initAudio(); if(AC && AC.state==="suspended") AC.resume(); }
+// Creates the audio engine and loads every sound. Browsers keep it silent until the first tap; the Android app may play at once (splash).
+function initAudio(){
+  if(AC) return;
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
-  const load=(key,file)=>fetch("a-0.5/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
-    .then(buf=>{ (BUF[key]=BUF[key]||[]).push(buf); if(key==="crowd_murmur") murmur(wantMurmur); if(key==="boss_bgm") bgm(wantBgm); }).catch(()=>{});
-  for(const k in SND_VARIANTS) for(let i=0;i<SND_VARIANTS[k];i++) load(k,k+"_"+i);
+  const load=(key,file,i)=>fetch("a-0.6.1/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
+    .then(buf=>{ const L=(BUF[key]=BUF[key]||[]); if(i===undefined) L.push(buf); else L[i]=buf; if(key==="crowd_murmur") murmur(wantMurmur); if(key==="boss_bgm") bgm(wantBgm); }).catch(()=>{});
+  for(const k in SND_VARIANTS) for(let i=0;i<SND_VARIANTS[k];i++) load(k,k+"_"+i,i); // fixed slots: splash picks exact versions
   for(const f of SND_FILES) load(f,f);
 }
 function sfx(name,vol=0,pitch=1,jit=0.06){
   if(SAVE.muted||adPlaying||!AC||!BUF[name]) return;
-  const list=BUF[name], src=AC.createBufferSource(), g=AC.createGain();
+  const list=BUF[name].filter(Boolean), src=AC.createBufferSource(), g=AC.createGain();
   src.buffer=list[Math.floor(Math.random()*list.length)];
   src.playbackRate.value=pitch*rand(1-jit,1+jit);
   g.gain.value=Math.pow(10,((SND_VOL[name]??-6)+vol)/20);
   src.connect(g).connect(AC.destination); src.start();
 }
-// Kunicka round-2 music: fast, tense loop (a-0.5/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
+// Kunicka round-2 music: fast, tense loop (a-0.6.1/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
 let bgmSrc=null, wantBgm=false;
 function bgm(on){
   wantBgm=on;
@@ -698,11 +765,13 @@ function bgm(on){
     const g=AC.createGain(); g.gain.value=Math.pow(10,-13/20);
     bgmSrc=AC.createBufferSource(); bgmSrc.buffer=BUF.boss_bgm[0]; bgmSrc.loop=true; bgmSrc.connect(g).connect(AC.destination); bgmSrc.start();
   } else if((!on||SAVE.muted) && bgmSrc){ try{bgmSrc.stop();}catch(e){} bgmSrc=null; }
+  murmur(wantMurmur); // the boss music takes over from the match music, and hands back when it stops
 }
+// Match music: lofi beat + soft crowd (a-0.6.1/snd/crowd_murmur.ogg, made by tools/make_match_bgm.js). Fades in.
 function murmur(on){
-  wantMurmur=on;
+  wantMurmur=on; if(bgmSrc) on=false;
   if(on && !SAVE.muted && AC && BUF.crowd_murmur && !murmurSrc){
-    const g=AC.createGain(); g.gain.value=Math.pow(10,-22/20);
+    const g=AC.createGain(); g.gain.setValueAtTime(0.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(Math.pow(10,-18/20),AC.currentTime+1.5);
     murmurSrc=AC.createBufferSource(); murmurSrc.buffer=BUF.crowd_murmur[0]; murmurSrc.loop=true; murmurSrc.connect(g).connect(AC.destination); murmurSrc.start();
   } else if((!on||SAVE.muted) && murmurSrc){ try{murmurSrc.stop();}catch(e){} murmurSrc=null; }
 }
@@ -713,11 +782,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("button")) sfx("click
 const IMG={};
 function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r();};i.onerror=()=>r();i.src=src;});}
 const assetsReady = Promise.all([
-  loadImg("buntyIdle","a-0.5/bunty-idle.png"), loadImg("buntyWindup","a-0.5/bunty-windup-g.png"), loadImg("buntySmash","a-0.5/bunty-smash-g.png"), // -g = in-match copies without the baked-in words
-  loadImg("wardenIdle","a-0.5/warden-idle-g.png"), loadImg("wardenWindup","a-0.5/warden-windup-g.png"), loadImg("wardenSmash","a-0.5/warden-smash-g.png"),
-  loadImg("dboy","a-0.5/char-dboy.png"), loadImg("uncle","a-0.5/char-uncle.png"), loadImg("dadi","a-0.5/char-dadi.png"),
-  loadImg("auntyIdle","a-0.5/kunicka-idle.png"), loadImg("auntyWindup","a-0.5/kunicka-windup.png"), loadImg("auntySmash","a-0.5/kunicka-smash.png"),
-  loadImg("shuttle","a-0.5/shuttle.png"),
+  loadImg("buntyIdle","a-0.6.1/bunty-idle.png"), loadImg("buntyWindup","a-0.6.1/bunty-windup-g.png"), loadImg("buntySmash","a-0.6.1/bunty-smash-g.png"), // -g = in-match copies without the baked-in words
+  loadImg("wardenIdle","a-0.6.1/warden-idle-g.png"), loadImg("wardenWindup","a-0.6.1/warden-windup-g.png"), loadImg("wardenSmash","a-0.6.1/warden-smash-g.png"),
+  loadImg("dboy","a-0.6.1/char-dboy.png"), loadImg("uncle","a-0.6.1/char-uncle.png"), loadImg("dadi","a-0.6.1/char-dadi.png"),
+  loadImg("auntyIdle","a-0.6.1/kunicka-idle.png"), loadImg("auntyWindup","a-0.6.1/kunicka-windup.png"), loadImg("auntySmash","a-0.6.1/kunicka-smash.png"),
+  loadImg("shuttle","a-0.6.1/shuttle.png"),
   ...Object.entries(COURTS).map(([k,c])=>loadImg("court_"+k,c.img)),
   document.fonts ? Promise.all([document.fonts.load('40px "Bungee"'),document.fonts.load('600 20px "Fredoka"')]).catch(()=>{}) : null,
 ]);
@@ -797,7 +866,7 @@ function oppHit(){
   G.swing[1]=1;
   const t=G.oppTry, off=t.off;
   if(TUTOR()){ hit(-1,LOB,rand(-0.15,0.15),"good"); return; }
-  if(off<-CFG.early||off>CFG.late){say(OPP().short+" MISSED!",LIME);sfx("whoosh",-4,0.9);return;}
+  if(off<-CFG.early||off>CFG.late){say(OPP().short+" MISSED!",LIME);sfx("swing",-2,0.9);return;}
   const c=G.plan.contact;
   if(d2(c,[G.opp[0]+RACKET[0],G.opp[1]+RACKET[1]])>CFG.reach){say("TOO FAST FOR "+OPP().short+"!",LIME);return;}
   if(t.hp){startSpecial();return;}
@@ -813,7 +882,7 @@ function startSpecial(){
     const dj=G.oppId==="bunty";
     G.hpWarn=G.warnTotal=dj?BOSS.buntyWarn:BOSS.wardenWarn; G.shake=dj?0.4:0.15;
     say(dj?"HAATH UPAR!":"PRRRT!",OPP().color,dj?"Bass Drop in 1 second · watch the shadow":"Lights Out in 1 second · follow the glow",true);
-    if(dj) sfx("gong",-4,0.6); else { sfx("click",6,2.2); setTimeout(()=>sfx("click",6,2.4),140); }
+    if(dj) sfx("airhorn"); else sfx("whistle");
     const target=[away*1.6, dj?4.8:5.4];
     G.hpShot={vel:solve(G.sp,target,dj?-6:-2).vel,zig:-1,speed:dj?BOSS.buntySpeed:BOSS.wardenSpeed};
     return;
@@ -848,7 +917,7 @@ function launchSpecial(){
   G.special=G.oppId;
   if(G.oppId==="aunty"){ G.hpFlight=true; G.shake=0.8; G.hitPause=0.06; G.poseT=0.6; G.hot=true; sfx("smash",3,0.85); G.info="Harsh Punishment · 1.6× speed"; }
   if(G.oppId==="bunty"||G.oppId==="warden") G.sticker=null;
-  if(G.oppId==="bunty"){ G.wobble=BOSS.buntyWobble; G.shake=0.9; G.hitPause=0.05; G.frozen=BOSS.buntyPose+0.4; G.hot=true; sfx("smash",4,0.6); sfx("gong",0,0.5); G.info="Bass Drop · watch the shadow"; }
+  if(G.oppId==="bunty"){ G.wobble=BOSS.buntyWobble; G.shake=0.9; G.hitPause=0.05; G.frozen=BOSS.buntyPose+0.4; G.hot=true; sfx("smash",2,0.8); sfx("bassdrop"); G.info="Bass Drop · watch the shadow"; }
   else if(G.oppId==="warden"){ G.dark=BOSS.wardenDark; G.frozen=BOSS.wardenCheck+0.4; G.hot=false; sfx("smash",0,0.9); sfx("whoosh",2,0.7); G.info="Lights Out · follow the glow"; }
   else if(G.oppId==="uncle"){ G.shake=0.6; G.hitPause=0.05; G.frozen=BOSS.uncleFreeze+0.4; G.hot=true; sfx("smash",2,0.9); G.info="Jumping Smash · 1.4× speed"; }
   else { G.hot=false; sfx("soft",0,1.2); G.info="Blessing Drop · it lands short"; }
@@ -867,14 +936,14 @@ function action(g){
   if(G.waitingServe){serve();return;}
   if(G.hpWarn>0) return;
   G.swing[0]=1;
-  if(g.type==="swipe") sfx("whoosh",0,1.1);
+  if(g.type==="swipe") sfx("swing",0,1.05);
   if(!incomingToYou() || G.tapped) return;
   const off=offReal();
   if(off<-CFG.ignoreEarly) return;
   G.tapped=true;
-  const ms=Math.round(off*1000), msTxt=(ms>0?"+":"")+ms+" ms";
-  if(off<-CFG.early){say("TOO EARLY",PINK,msTxt);sfx("miss");return;}
-  if(off>CFG.late){say("TOO LATE",PINK,msTxt);sfx("miss");return;}
+  const ms=Math.round(off*1000);
+  if(off<-CFG.early){say("TOO EARLY",PINK,"wait a moment longer");sfx("miss");return;}
+  if(off>CFG.late){say("TOO LATE",PINK,"swipe a little sooner");sfx("miss");return;}
   const c=G.plan.contact;
   if(d2(c,[G.you[0]+RACKET[0],G.you[1]+RACKET[1]])>(G.controls==="twothumb"?AUTO_REACH:CFG.reach)){say("TOO FAR",PINK,"couldn't reach it");sfx("miss");return;}
 
@@ -896,7 +965,7 @@ function action(g){
   G.stamina=clamp(G.stamina-cost,0,G.stMax);
   const was=G.special;
   hit(1,shot,aimX,q,off,note,was==="dadi");
-  if(uncleHit){ say("UNCLE'S JUMPING SMASH!",PINK,"Kunicka can't touch this one",true); sfx("crowd_cheer"); }
+  if(uncleHit){ say("UNCLE'S JUMPING SMASH!",PINK,"Kunicka can't touch this one",true); sfx("crowd_big"); }
   if(G.mode==="story"){ SAVE.style=SAVE.style||{}; SAVE.style[shot]=(SAVE.style[shot]||0)+1; }
   if(TUTOR()){ G.tut++; G.tutOk=0.7; if(G.tut>=TUT.length) G.tutEnd=true; }
   if(was==="dadi"){ G.hpSurvived++; say("POPPED UP!",PINK,"Dadi's Blessing Drop · your return floats up"); }
@@ -904,7 +973,7 @@ function action(g){
   else if(was==="warden"){ G.hpSurvived++; say("FOLLOWED THE GLOW!",LIME,"Warden Sir is checking his register · smash the far corner"); sfx("crowd_cheer",-4); }
   else if(was==="uncle"){ G.hpSurvived++; say("STOPPED IT!",LIME,"Uncle is frozen after his Jumping Smash"); sfx("crowd_cheer",-4); }
   else if(was==="aunty"){
-    if(Math.abs(off)<=CFG.perfect && q!=="weak"){G.tired=HP.tiredFor;G.hpSurvived++;say("SURVIVED!",LIME,"Aunty is out of breath for 3 s",true);sfx("crowd_cheer");}
+    if(Math.abs(off)<=CFG.perfect && q!=="weak"){G.tired=HP.tiredFor;G.hpSurvived++;say("SURVIVED!",LIME,"Aunty is out of breath for 3 s",true);sfx("crowd_big");}
     else {G.hpReturned++;say("JUST BARELY!",BLUE,"returned it · perfect timing makes her tired");}
   }
 }
@@ -940,7 +1009,7 @@ function hit(hitter,shot,aimX,q,off=0,note="",pop=false){
     if(q==="perfect") G.perfects++;
     if(shot===SMASH && q!=="weak") G.smashes++;
     const ms=Math.round(off*1000);
-    say(label,q==="perfect"?LIME:col,(note?note+" · ":"")+(ms>0?"+":"")+ms+" ms · "+kmh+" km/h",false,at);
+    say(label,q==="perfect"?LIME:col,(note?note+" · ":"")+kmh+" km/h",false,at);
     if(shot===SMASH && q==="perfect"){G.hitPause=0.07;G.shake=0.35;}
     if(G.rally>=3) G.hintT=0;
   } else {
@@ -964,8 +1033,9 @@ function update(dt){
   if(G.uncleOn>0) G.uncleOn-=dt;
   if(G.hitPause>0){ G.hitPause-=dt; return; }
   if(timed() && !G.sudden && G.timeLeft>0){
-    G.timeLeft-=dt;
-    if(G.timeLeft<=0){G.timeLeft=0; if(G.flying) say("LAST POINT!",YELLOW);}
+    const secBefore=Math.ceil(G.timeLeft); G.timeLeft-=dt; const secNow=Math.ceil(G.timeLeft);
+    if(secNow<secBefore && secNow>=1 && secNow<=5) sfx(secNow%2?"tick_0":"tick_1",(5-secNow)*1.2,1+(5-secNow)*0.05,0); // last 5 s: tick-tock, louder and higher
+    if(G.timeLeft<=0){G.timeLeft=0; sfx("whistle_end"); if(G.flying) say("LAST POINT!",YELLOW);}
   }
   if(G.tired>0) G.tired-=dt;
   if(G.frozen>0) G.frozen-=dt;
@@ -1021,13 +1091,22 @@ function move(dt){
     else if(!G.flying) G.you=moveToward(G.you,tYou,CFG.playerSpeed*tiredYou*dt);
   } else G.you=moveToward(G.you,tYou,CFG.playerSpeed*tiredYou*G.fscale*dt);
   if(G.frozen<=0) G.opp=moveToward(G.opp,tOpp,oppSpeed*dt);
+  // only the player chasing the shuttle squeaks
+  if(incomingToYou()) squeak("you",G.you,G.youPrev,dt,0,1,1.6); else if(G.flying && G.lastHitter===1) squeak("opp",G.opp,G.oppPrev,dt,-7,0.92,2.6);
+}
+// Sneaker squeak when a player cuts back hard or bursts into a long run (at most every "gap" seconds each).
+function squeak(who,pos,prev,dt,vol,pitch,gap){
+  if(dt<=0) return; const v=[(pos[0]-prev[0])/dt,(pos[1]-prev[1])/dt], sp=Math.hypot(v[0],v[1]), k="sq_"+who, o=G[k]||(G[k]={v:[0,0],t:1.5});
+  o.t-=dt; const ps=Math.hypot(o.v[0],o.v[1]);
+  if(o.t<=0 && sp>2 && ((ps<0.3 && G.flying) || (ps>0.3 && (v[0]*o.v[0]+v[1]*o.v[1])/(sp*ps)<-0.5))){ if(Math.random()<0.75) sfx("squeak",vol,pitch); o.t=gap; }
+  o.v=v;
 }
 
 function land(){
   G.flying=false; G.oppSkip=false;
   if(TUTOR()){
     if(!G.atNet) sfx("land");
-    if(G.tutEnd){ say("YOU'RE READY!",LIME,"",true); sfx("crowd_cheer"); sfx("win"); G.over=true; setTimeout(endTutorial,1700); }
+    if(G.tutEnd){ say("YOU'RE READY!",LIME,"",true); sfx("applause"); sfx("win"); G.over=true; setTimeout(endTutorial,1700); }
     else { G.rally=0; G.server=1; setTimeout(()=>{ if(G&&TUTOR()&&!G.flying) readyServe(); },700); }
     return;
   }
@@ -1052,7 +1131,7 @@ function land(){
   }
   if(G.blessed && G.hpThisRally && won===-1){
     G.blessed=false; G.server=1; G.serveT=CFG.pointPause;
-    say("BLESSED!",LIME,"Dadi blocked the Harsh Punishment · no point",true); sfx("crowd_cheer");
+    say("BLESSED!",LIME,"Dadi blocked the Harsh Punishment · no point",true); sfx("crowd_big");
     taunt("Dadi?! Yeh toh cheating hai!",true); return;
   }
   const pts=punished?HP.points:1;
@@ -1080,6 +1159,7 @@ function endMatch(){
   const win=G.score[0]>G.score[1];
   const chapterEnd = win && G.mode==="story" && G.boss;
   sfx(chapterEnd?"chapter_win":(win?"win":"lose"));
+  if(win){ sfx(chapterEnd?"crowd_big":"applause"); if(chapterEnd) setTimeout(()=>sfx("applause",-2),600); }
   setTimeout(()=>showResult(win),900);
 }
 
@@ -1431,7 +1511,7 @@ function renderMap(){
   for(let i=1;i<=cur;i++){const a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2; lit+=` C${a[0]},${my} ${b[0]},${my} ${b[0]},${b[1]}`;}
   let html=`<svg aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 22"/>
     <path d="${lit}" fill="none" stroke="#C6FF3D" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 22"/></svg>`;
-  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a-0.5/kunicka-idle.png" alt=""></span><span class="nm">KUNICKA HQ</span></button>`;
+  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a-0.6.1/kunicka-idle.png" alt=""></span><span class="nm">KUNICKA HQ</span></button>`;
   STORY.forEach((c,i)=>{
     const open=isOpen(i), done=isDone(i), n=matchStages(i).length;
     const cls=["node", open?"":"locked", i===cur&&open?"cur":"", i===selected?"sel":""].join(" ");
@@ -1443,7 +1523,7 @@ function renderMap(){
     html+=`<button class="${cls}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" data-ch="${i}" aria-label="Chapter ${i+1}, ${c.title}">
       ${chip}<span class="disc" style="background-image:url(${COURTS[c.court].img})"></span><span class="nm">${c.title}</span><span class="st">${st}</span></button>`;
   });
-  html+=`<img class="avatar" src="a-0.5/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
+  html+=`<img class="avatar" src="a-0.6.1/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
   path.innerHTML=html;
   updateMapInfo();
   // Bring the current chapter into view.
@@ -1501,7 +1581,7 @@ function chapterWon(ch){
 // ---------------- Story panel
 function showPanel(img){
   show("panelV");
-  const el=$("panelImg"); el.classList.remove("in"); el.src=`a-0.5/${img}.webp`; void el.offsetWidth; el.classList.add("in");
+  const el=$("panelImg"); el.classList.remove("in"); el.src=`a-0.6.1/${img}.webp`; void el.offsetWidth; el.classList.add("in");
   sfx("page"); panelReadyAt=performance.now()+450;
 }
 let panelReadyAt=0;
@@ -1648,7 +1728,7 @@ function playIntro(){
   at(2600,()=>{ L.className="layer b2"; cap("Then Kunicka Aunty showed up. “₹50 per game, beta!”"); sfx("gong"); });
   at(5300,()=>{ L.className="layer b3"; cap("One by one, she took every court in the gully."); });
   L.querySelectorAll(".c").forEach((c,i)=>at(5800+i*450,()=>{ c.classList.add("taken"); sfx("pop",6,1+i*0.08); }));
-  at(8700,()=>{ L.className="layer b4"; cap("Only YOU can win them back!"); $("introGo").hidden=false; sfx("crowd_cheer"); });
+  at(8700,()=>{ L.className="layer b4"; cap("Only YOU can win them back!"); $("introGo").hidden=false; sfx("crowd_big"); });
 }
 function startTutorial(){
   introTimers.forEach(clearTimeout); introTimers=[];
@@ -1757,7 +1837,6 @@ function startPick(id){
 $("pickBack").onclick=()=>{ pickMode=null; show("menu"); };
 
 // TEMPORARY preview button (owner request): until Chapter 5 exists, try the final-boss fight from the menu.
-function tryKunicka(){ RUN=null; pickMode=null; showPre({mode:"quick",opp:"aunty",level:1,secs:120,specials:true,boss:true,court:"winter",finalBoss:true,goal:{k:"special",n:1,t:"Survive a Harsh Punishment"},stageName:"FINAL BOSS"}); }
 // ---- Kunicka fight: the auto-hitter
 const AUTO_REACH=2.0;
 function styleGesture(c){
@@ -1918,9 +1997,9 @@ function playEnding(){
   const L=$("ending"); show("ending"); L.className="layer e1"; murmur(false);
   const at=(ms,f)=>endTimers.push(setTimeout(f,ms));
   endBubble("NAHI! Main nahi haari! Yeh match fixed tha!"); endCap("Kunicka Aunty never accepts a loss…"); sfx("gong",0,0.8);
-  at(3200,()=>{ L.className="layer e2"; endBubble("Main wapas aaungi!"); endCap("…so she called KUNICKA AIRLINES!"); sfx("whoosh",4,0.6); });
-  at(5600,()=>{ L.className="layer e3"; endBubble(""); endCap("…and flew off to another state! ✈️"); sfx("whoosh",4,0.4); });
-  at(8200,()=>{ L.className="layer e4"; endCap("The gully courts are free again!"); sfx("chapter_win"); sfx("crowd_cheer"); });
+  at(3200,()=>{ L.className="layer e2"; endBubble("Main wapas aaungi!"); endCap("…so she called KUNICKA AIRLINES!"); sfx("plane"); });
+  at(5600,()=>{ L.className="layer e3"; endBubble(""); endCap("…and flew off to another state! ✈️"); });
+  at(8200,()=>{ L.className="layer e4"; endCap("The gully courts are free again!"); sfx("chapter_win"); sfx("crowd_big"); sfx("applause",-2); });
   at(11600,()=>{ L.className="layer e5"; endCap("But someone was watching you play… from the NATIONAL TEAM."); sfx("gong",-6,1.4); });
   at(15000,()=>{ endCap("And he has an offer for you."); });
   at(17600,()=>{ L.className="layer e6"; endCap(""); sfx("win"); SAVE.endingSeen=true; persist(); });
@@ -1951,6 +2030,32 @@ function drawTwoThumb(vw,vh,botY){
   ctx.restore();
 }
 
+// ============================================================ Splash (MajorBeast Games)
+(function(){
+  const el=$("splash"); if(!el) return;
+  try{ const c=document.createElement("canvas"), n=512, x=c.getContext("2d"); c.width=c.height=n; x.fillStyle="#2a1650"; x.fillRect(0,0,n,n); x.fillStyle="#5b2aa8";
+    for(let i=0;i<36;i+=2){ x.beginPath(); x.moveTo(n/2,n/2); x.arc(n/2,n/2,n*0.75,i*Math.PI/18,(i+1)*Math.PI/18); x.closePath(); x.fill(); }
+    el.querySelector(".rays").style.backgroundImage="url("+c.toDataURL()+")"; }catch(e){}
+  const letters=(id,txt,start,step)=>{ $(id).innerHTML=[...txt].map((c,i)=>`<span style="--r:${[-6,4,-3,5,-4,3][i%6]}deg;animation-delay:${(start+i*step).toFixed(2)}s">${c}</span>`).join(""); };
+  letters("spW1","MAJOR",0.7,0.06); letters("spW2","BEAST",0.95,0.07);
+  initAudio();
+  const snd=(k,at,db,rate=1,i)=>setTimeout(()=>{ if(gone||SAVE.muted||!AC||AC.state!=="running"||!BUF[k]) return; const L=BUF[k].filter(Boolean); if(!L.length) return;
+    const s=AC.createBufferSource(), g=AC.createGain(); s.buffer=L[i===undefined?0:i%L.length]; s.playbackRate.value=rate; g.gain.value=Math.pow(10,db/20); s.connect(g).connect(AC.destination); s.start(); },at*1000);
+  const fonts=document.fonts?document.fonts.load('40px "Bungee"').catch(()=>{}):null;
+  let gone=false;
+  const leave=()=>{ if(gone) return; gone=true; el.classList.add("out"); setTimeout(()=>el.remove(),450); };
+  const painted=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); // start the clock once the first frame is on screen
+  Promise.race([fonts,new Promise(r=>setTimeout(r,400))]).then(painted).then(()=>{
+    el.classList.add("play");
+    snd("swing",0.12,-6); [0.32,0.4,0.48].forEach((a,i)=>snd("swing",a,-12,1.9+i*0.25));
+    snd("smash",0.6,-2,0.95,1); snd("smash",0.6,-5,1,2);
+    for(let i=0;i<10;i++) snd("hit",(i<5?0.7+i*0.06:0.95+(i-5)*0.07)+0.17,-9,1+i*0.07,i);
+    snd("smash",1.62,-4,0.75,0); snd("swing",2.6,-7,0.55);
+    Promise.all([assetsReady,new Promise(r=>setTimeout(r,2600))]).then(leave);
+  });
+  el.addEventListener("pointerdown",()=>{ assetsReady.then(leave); });
+})();
+
 // ============================================================ Boot
 let last=performance.now();
 function frame(now){
@@ -1961,15 +2066,7 @@ function frame(now){
 }
 assetsReady.then(()=>{
   refreshMenu(); PLAT.loaded();
-  const h=location.hash;
   if(auto){ lastGame={mode:"quick",opp:"aunty",level:1,secs:90,specials:true,boss:false,court:"rooftop",goal:QUICK_GOAL,stageName:""}; newGame(lastGame); show(null); layoutPause(); }
-  else if(h==="#result-view"||h==="#lose-view"){ window.__result(h==="#result-view"); }
-  else if(h==="#map-view"){ show("map"); renderMap(); }
-  else if(h==="#kunicka") tryKunicka();
-  else if(h==="#ending") playEnding();
-  else if(h==="#boss-view"){ RUN={ch:0,st:5,replay:true}; runStage(); }
-  else if(h==="#play-view"){ RUN={ch:0,st:5,replay:true}; lastGame={mode:"story",opp:"uncle",level:1,secs:90,specials:true,boss:true,court:"colony",goal:STORY[0].stages[5].goal,stageName:""};
-    window.__auto=true; newGame(lastGame); G.rally=7; show(null); layoutPause(); }
   requestAnimationFrame(frame);
 });
 window.__G=()=>G;
