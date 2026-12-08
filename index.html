@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gully Badminton</title>
-<link rel="icon" href="a-0.6.2/icon.png">
+<link rel="icon" href="a-0.6.3/icon.png">
 <style>
 /* Layout: one full-screen canvas (the court) with the HUD drawn on it; menu, chapter map, pre-match,
    story panels and result are full-screen layers over it. One dark arcade look from the owner's art pack. */
-@font-face{font-family:"Bungee";src:url("a-0.6.2/Bungee-Regular.ttf") format("truetype");font-display:block}
-@font-face{font-family:"Fredoka";src:url("a-0.6.2/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
+@font-face{font-family:"Bungee";src:url("a-0.6.3/Bungee-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Fredoka";src:url("a-0.6.3/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
 :root{
   --ink:#1B1230; --panel:#1a1230; --edge:#3b2d6e; --night:#2a1650; --violet:#5b2aa8;
   --pink:#FF3D8B; --lime:#C6FF3D; --blue:#3DD6FF; --purple:#7B3FE4; --yellow:#FFC83D; --gold:#F5A623; --teal:#14C6B5;
@@ -177,7 +177,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
 /* ---------- first-time story intro */
 #intro{background:var(--ink);cursor:pointer}
-#intro .bg{position:absolute;inset:0;background:url(a-0.6.2/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
+#intro .bg{position:absolute;inset:0;background:url(a-0.6.3/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
 #intro.b2 .bg,#intro.b3 .bg{filter:brightness(.4) saturate(2) hue-rotate(300deg)}
 #intro .hero{position:absolute;left:50%;bottom:28%;height:30%;max-height:300px;transform:translateX(-50%);transition:transform .5s,opacity .4s;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
 #intro.b1 .hero{animation:hop .55s ease-in-out infinite alternate}
@@ -245,7 +245,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #shock .dadi.blessed img{transform:scale(1.25) rotate(-8deg)}
 /* ---------- ending: Kunicka Airlines + the scout */
 #ending{background:var(--ink);overflow:hidden;cursor:pointer}
-#ending .bg{position:absolute;inset:0;background:url(a-0.6.2/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
+#ending .bg{position:absolute;inset:0;background:url(a-0.6.3/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
 #ending.e5 .bg,#ending.e6 .bg{filter:brightness(.12) saturate(.4)}
 #ending .ka{position:absolute;left:50%;bottom:30%;height:38%;max-height:360px;transform:translateX(-50%);transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .4s;filter:drop-shadow(0 0 20px rgba(255,61,139,.7))}
 #ending.e1 .ka{animation:stomp .28s ease-in-out infinite alternate}
@@ -334,7 +334,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 @keyframes sFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sWipe{0%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
 @media (prefers-reduced-motion:reduce){#splash.play .rays,#splash.play .sbox{animation:none}#splash .rays{opacity:1}}
-#toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:30;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:18px;
+#toast{position:absolute;left:50%;top:40%;width:max-content;max-width:min(84%,340px);box-sizing:border-box;text-align:center;transform:translate(-50%,-50%);z-index:30;background:var(--lime);color:var(--ink);border:4px solid var(--ink);border-radius:18px;
   padding:14px 18px;font:400 22px/1.1 var(--display);text-align:center;box-shadow:0 6px 0 var(--ink);max-width:86%;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ---- 0.6.1 menu + settings screens ---- */
@@ -592,6 +592,20 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .ptx.k-c b{display:block;font:400 calc(var(--pw,360px)*.03)/1.1 var(--display)}
 .ptx.k-k{color:#FFC83D;font-style:italic;font-size:calc(var(--pw,360px)*.026)}
 #pre .oppimg{top:max(15%,136px);height:min(62%,calc(100% - 140px))} /* keep the boss face below the name + stage tag */
+.collect{background:var(--ink);border:3px solid var(--yellow);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.collect .colhd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.collect .colhd b{font:400 16px/1 var(--display);color:var(--yellow)}
+.collect .colhd span{font:400 16px/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
+.colbar{height:14px;border-radius:7px;background:#3a2a66;border:2px solid #120a26;overflow:hidden}
+.colbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,var(--lime) 0 10px,#a8e62a 10px 20px);transition:width .4s}
+.collect small{font:600 13px/1.35 var(--body);color:#c9bfe8}.collect small b{color:var(--fg)}
+.stabs button i{display:block;font-style:normal;font-size:10px;font-weight:700;opacity:.75;margin-top:3px}
+.t-collector{background:linear-gradient(90deg,#FFC83D,#FF3D8B);color:#fff}
+.kstk{position:absolute;bottom:24px;right:5px;transform:rotate(9deg);background:#fff;color:#d8283f;border:2px dashed #d8283f;border-radius:6px;padding:3px 6px;font:400 9px/1.15 var(--display);text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.3);z-index:2;display:flex;flex-direction:column;align-items:center;gap:1px}
+.kstk s{color:#1B1230;font-size:10px;display:flex;align-items:center;gap:2px;text-decoration-thickness:2px;text-decoration-color:#d8283f}.kstk s svg{width:10px;height:10px}
+#menu .logo{width:min(172px,46%)!important}.clogo img{width:150px!important}
+.item .art svg{width:84px;height:84px;display:block}
+.t-boss{background:linear-gradient(90deg,#FF3D8B,#7B3FE4);color:#fff}
 </style>
 
 <div id="stage">
@@ -600,7 +614,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
     <div class="sbox">
       <div class="glow"></div>
       <div class="slash s1"></div><div class="slash s2"></div><div class="slash s3"></div>
-      <img class="shut" src="a-0.6.2/shuttle.png" alt="">
+      <img class="shut" src="a-0.6.3/shuttle.png" alt="">
       <div class="word w1" id="spW1"></div><div class="word w2" id="spW2"></div>
       <div class="tag">GAMES</div>
       <div class="spark k1"></div><div class="spark k2"></div><div class="spark k3"></div><div class="spark k4"></div>
@@ -619,7 +633,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <div class="mrays" id="mRays"></div>
       <svg class="kite k1" viewBox="0 0 60 110"><path d="M30 2 L56 34 L30 70 L4 34 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="3" stroke-linejoin="round"/><path d="M30 2 L30 70 M4 34 L56 34" stroke="#1B1230" stroke-width="2"/><path d="M30 70 q-8 10 0 18 q8 8 0 18" fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/></svg>
       <svg class="kite k2" viewBox="0 0 60 110"><path d="M30 2 L56 34 L30 70 L4 34 Z" fill="#3DD6FF" stroke="#1B1230" stroke-width="3" stroke-linejoin="round"/><path d="M30 2 L30 70 M4 34 L56 34" stroke="#1B1230" stroke-width="2"/><path d="M30 70 q8 10 0 18 q-8 8 0 18" fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round"/></svg>
-      <img class="mfly" id="mFly" src="a-0.6.2/shuttle.png" alt="">
+      <img class="mfly" id="mFly" src="a-0.6.3/shuttle.png" alt="">
     </div>
     <div class="mummy" id="mMummy" aria-live="polite" data-tr><b>MUMMY:</b> Khana taiyaar hai!</div>
     <div class="bunting" id="bunting" aria-hidden="true"></div>
@@ -632,16 +646,16 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
         <button class="sq mblue qmark" id="howBtn" aria-label="How to play">?</button>
         <button class="sq myellow" id="setBtn" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </div>
-      <img class="logo" src="a-0.6.2/logo.png" alt="Gully Badminton">
+      <img class="logo" src="a-0.6.3/logo-round.png" alt="Gully Badminton">
       <p class="tag">Kunicka Aunty took every court in the gully.<br>Win them back.</p>
       <div class="hero" aria-hidden="true">
-        <img class="peek" src="a-0.6.2/kunicka-idle.png" alt="">
+        <img class="peek" src="a-0.6.3/kunicka-idle.png" alt="">
         <div class="bubble" id="mBubble">This gully is MINE, beta!</div>
       </div>
-      <button class="story-btn" id="storyBtn"><img src="a-0.6.2/char-dboy.png" alt=""><div class="sinfo"><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span><div class="prog"><span class="trk"><i id="storyBar"></i></span><em id="storyCount">0 / 5</em></div><strong id="storyGo">▶ PLAY</strong></div></button>
+      <button class="story-btn" id="storyBtn"><img src="a-0.6.3/char-dboy.png" alt=""><div class="sinfo"><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span><div class="prog"><span class="trk"><i id="storyBar"></i></span><em id="storyCount">0 / 5</em></div><strong id="storyGo">▶ PLAY</strong></div></button>
       <div class="tiles">
         <button class="tile tpink" id="quickBtn"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFC83D" stroke="#1B1230" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span><b>QUICK MATCH</b><small>90 sec vs anyone</small></span></button>
-        <button class="tile tblue" id="surviveBtn"><img src="a-0.6.2/shuttle.png" alt=""><span><b>PRACTICE</b><small>No timer, no pressure</small></span></button>
+        <button class="tile tblue" id="surviveBtn"><img src="a-0.6.3/shuttle.png" alt=""><span><b>PRACTICE</b><small>No timer, no pressure</small></span></button>
       </div>
       <div class="news"><span>GULLY NEWS</span><b id="mNews"></b></div>
       <div class="sig bigsig">Made with <span>❤</span> by MajorBeast</div>
@@ -713,7 +727,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <div class="layer scroll" id="credits" hidden>
     <div class="shead"><button class="sq back" id="credBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>CREDITS</h1></div>
     <div class="sbody">
-      <div class="clogo"><img src="a-0.6.2/logo.png" alt="Gully Badminton"><span id="cVer"></span><b>A MAJORBEAST GAME</b></div>
+      <div class="clogo"><img src="a-0.6.3/logo-round.png" alt="Gully Badminton"><span id="cVer"></span><b>A MAJORBEAST GAME</b></div>
       <p class="sh">THE CREW</p>
       <div class="scard">
         <div class="crow"><span>Game, story &amp; art direction</span><b>MajorBeast</b></div>
@@ -736,6 +750,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <div class="layer" id="shop" hidden>
     <div class="shead"><button class="sq back" id="shopBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>SHOP</h1><span class="starpill coinpill" id="shopCoins"><svg class="vc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#FFC83D" stroke="#1B1230" stroke-width="2.4"/><path d="M9 5.5 L23 5.5 L19 19 h-6 Z" fill="#fff" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6 l1.3 12.5 M18.5 6 l-1.3 12.5" stroke="#1B1230" stroke-width="1.3"/><path d="M11.5 19.5 h9 a4.5 4.5 0 0 1 -9 0 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/></svg><b id="shopCoinN">0</b></span></div>
     <div class="scroll" style="flex:1"><div class="sbody shopb">
+      <div class="collect" id="shopCol"><div class="colhd"><b>COLLECT THEM ALL</b><span id="colN">0 / 21</span></div><div class="colbar"><i id="colBar"></i></div><small>Finish a set: <b>+250 V</b> each · Collect all 21 to unlock the <b>Gully Legend Crown</b></small></div>
       <button class="adcard" id="shopAd"><span class="tv">📺</span><span><b id="shopAdT"></b><small id="shopAdS"></small></span></button>
       <div class="stabs" id="shopTabs" role="tablist"><button data-t="racket">Rackets</button><button data-t="shuttle">Shuttles</button><button data-t="look">Looks</button><button data-t="celebrate">Cheers</button></div>
       <div class="sgrid" id="shopGrid"></div>
@@ -746,7 +761,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
   <div class="layer" id="daily" hidden>
     <div class="dlg" role="dialog" aria-labelledby="dayT">
-      <div class="dface"><img src="a-0.6.2/char-dboy.png" alt=""></div>
+      <div class="dface"><img src="a-0.6.3/char-dboy.png" alt=""></div>
       <h2 id="dayT">DAILY REWARD</h2><p id="dayTxt"></p>
       <div class="days" id="dayGrid"></div>
       <button class="big-btn lime" id="dayBtn">COLLECT</button>
@@ -755,7 +770,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
   <div class="layer" id="confirm" hidden>
     <div class="dlg" role="dialog" aria-labelledby="cfT">
-      <div class="dface"><img src="a-0.6.2/kunicka-idle.png" alt="Kunicka Aunty"></div>
+      <div class="dface"><img src="a-0.6.3/kunicka-idle.png" alt="Kunicka Aunty"></div>
       <h2 id="cfT"></h2><p id="cfP"></p><p class="dq" id="cfQ"></p>
       <button class="big-btn lime" id="cfSafe"></button>
       <button class="dno" id="cfDanger"></button>
@@ -765,9 +780,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- FIRST-TIME STORY INTRO -->
   <div class="layer" id="intro" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a-0.6.2/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-winter.webp)"></span></div>
-    <img class="aunty" src="a-0.6.2/kunicka-idle.png" alt="Kunicka Aunty">
-    <img class="hero" src="a-0.6.2/char-dboy.png" alt="">
+    <div class="courts"><span class="c" style="background-image:url(a-0.6.3/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-winter.webp)"></span></div>
+    <img class="aunty" src="a-0.6.3/kunicka-idle.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.6.3/char-dboy.png" alt="">
     <div id="introCap"></div>
     <button class="big-btn" id="introGo" hidden>LEARN TO PLAY ▶</button>
     <button class="skip" id="introSkip">Skip ›</button>
@@ -786,9 +801,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- KUNICKA CHANGES THE RULES -->
   <div class="layer scroll gutter" id="shock" hidden>
     <div class="wrap">
-      <img class="ka" src="a-0.6.2/kunicka-windup.png" alt="Kunicka Aunty">
+      <img class="ka" src="a-0.6.3/kunicka-windup.png" alt="Kunicka Aunty">
       <h2>SHE CHANGED<br>THE RULES!</h2>
-      <div class="dadi" id="shockDadi"><img src="a-0.6.2/char-dadi.png" alt="Dadi"><p><span data-tr>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”</span><small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
+      <div class="dadi" id="shockDadi"><img src="a-0.6.3/char-dadi.png" alt="Dadi"><p><span data-tr>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”</span><small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
       <div class="thumbs">
         <div class="l"><b>YOU</b><em>👍</em>Drag anywhere to RUN to the ring</div>
         <div class="r"><b>YOUR PLAYER</b><em>🏸</em>Hits back by himself, in your story style</div>
@@ -802,7 +817,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- ENDING (after beating Kunicka) -->
   <div class="layer" id="ending" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a-0.6.2/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-winter.webp)"></span></div>
+    <div class="courts"><span class="c" style="background-image:url(a-0.6.3/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.3/court-winter.webp)"></span></div>
     <div class="trail"></div>
     <svg class="plane" viewBox="0 0 400 160" aria-label="Kunicka Airlines plane">
       <path d="M60 70 L150 10 L185 10 L150 70 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
@@ -813,8 +828,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <text x="200" y="110" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="19" fill="#fff" stroke="#1B1230" stroke-width="1">KUNICKA AIRLINES</text>
       <path d="M120 112 L210 150 L245 150 L195 112 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
     </svg>
-    <img class="ka" src="a-0.6.2/kunicka-windup.png" alt="Kunicka Aunty">
-    <img class="hero" src="a-0.6.2/char-dboy.png" alt="">
+    <img class="ka" src="a-0.6.3/kunicka-windup.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.6.3/char-dboy.png" alt="">
     <svg class="scout" viewBox="0 0 200 400" aria-label="A mysterious National Team scout">
       <defs><filter id="rim"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#C6FF3D" flood-opacity=".9"/></filter></defs>
       <g filter="url(#rim)" fill="#0b0716">
@@ -861,8 +876,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- PRE-MATCH -->
   <div class="layer" id="pre" hidden>
     <div class="split">
-      <img class="oppimg" id="preOpp" src="a-0.6.2/char-uncle.png" alt="">
-      <img class="youimg" src="a-0.6.2/char-dboy.png" alt="">
+      <img class="oppimg" id="preOpp" src="a-0.6.3/char-uncle.png" alt="">
+      <img class="youimg" src="a-0.6.3/char-dboy.png" alt="">
       <div class="oppname" id="preName">SMASH UNCLE</div>
       <div class="stagename" id="preStage">Chapter 1 · Match 1 of 3</div>
       <div class="vs">VS</div>
@@ -908,9 +923,9 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <div id="resMid">
         <div id="resBadge"><b id="resName">"GULLY KA SHER"</b><small>Your title for this match</small></div>
         <div id="resSay"></div>
-        <img id="resImg" src="a-0.6.2/char-uncle.png" alt="">
+        <img id="resImg" src="a-0.6.3/char-uncle.png" alt="">
       </div>
-      <div id="resHeckle" hidden><img src="a-0.6.2/kunicka-idle.png" alt=""><p><b>"Hmph. Fixed match."</b><small>Kunicka Aunty, from the sidelines</small></p></div>
+      <div id="resHeckle" hidden><img src="a-0.6.3/kunicka-idle.png" alt=""><p><b>"Hmph. Fixed match."</b><small>Kunicka Aunty, from the sidelines</small></p></div>
       <div id="resCoins" hidden><span><span class="amt"><svg class="vc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#FFC83D" stroke="#1B1230" stroke-width="2.4"/><path d="M9 5.5 L23 5.5 L19 19 h-6 Z" fill="#fff" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6 l1.3 12.5 M18.5 6 l-1.3 12.5" stroke="#1B1230" stroke-width="1.3"/><path d="M11.5 19.5 h9 a4.5 4.5 0 0 1 -9 0 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/></svg><b id="resCoinN">+0</b></span><small id="resCoinWhy"></small></span><span class="grow"></span><button id="dblBtn">🎬 DOUBLE IT</button></div>
       <div class="statcard" id="resStats"></div>
       <div id="hintBox" hidden><button class="btn" id="hintBtn">🎬 Watch an ad · get a hint<small>how to beat Kunicka</small></button><p id="hintText" hidden></p></div>
@@ -1049,35 +1064,35 @@ const BOSS = { buntyWarn: 1.0, buntyWobble: 1.5, buntySpeed: 1.25, buntyPose: 1.
 
 // ============================================================ Opponents, courts, story (same as scripts/story.gd)
 const OPPS = {
-  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a-0.6.2/kunicka-idle.png", feet:[300,760], body:700,
+  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a-0.6.3/kunicka-idle.png", feet:[300,760], body:700,
     tell:"Her HARSH PUNISHMENT comes after a 1-second wind-up, swerves once at 1.6× speed and is worth 2 points. Hit it with perfect timing and she runs out of breath.",
     tellPlain:"Aunty hits deep and smart. Watch the label above her head: it shows her next shot.",
     sayWin:"This is not over! No refunds… EVER!", sayLose:"₹50 per game, beta. Pay up!" },
-  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a-0.6.2/char-uncle.png", feet:[300,730], body:680,
+  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a-0.6.3/char-uncle.png", feet:[300,730], body:680,
     tell:"Uncle smashes every high ball. Keep it low with drops and drives. After his JUMPING SMASH he is frozen for a second: put the return away.",
     tellPlain:"Uncle smashes every high ball. Keep it low: use drops and drives.",
     sayWin:"Arre! My knees were not ready!", sayLose:"Go home, beta. Uncle is still king." },
-  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a-0.6.2/char-dadi.png", feet:[300,730], body:680,
+  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a-0.6.3/char-dadi.png", feet:[300,730], body:680,
     tell:"Dadi's BLESSING DROP dies just over the net, so move up early. Your return floats up high: be ready for her smash next.",
     tellPlain:"Dadi never misses a soft shot. Make her run with drives into the corners.",
     sayWin:"Shabash, beta! Now find my glasses.", sayLose:"Dadi has played since 1962." },
 };
-OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a-0.6.2/bunty-idle.png", feet:[300,760], body:700,
+OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a-0.6.3/bunty-idle.png", feet:[300,760], body:700,
   tex:{idle:"buntyIdle", windup:"buntyWindup", smash:"buntySmash"},
   tell:"\"HAATH UPAR!\" = Bass Drop in 1 s. The shuttle wobbles: watch its SHADOW. Then he poses: hit a quick drop.",
   tellPlain:"Bunty hits to the beat. Keep the rally fast and low.",
   sayWin:"Volume kam karo… main haar gaya!", sayLose:"Request pe smash milega, beta!" };
-OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a-0.6.2/warden-idle-g.png", feet:[300,760], body:700,
+OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a-0.6.3/warden-idle-g.png", feet:[300,760], body:700,
   tex:{idle:"wardenIdle", windup:"wardenWindup", smash:"wardenSmash"},
   tell:"PRRRT! = Lights Out in 1 s. Follow the glowing shuttle. Then he checks his register: smash the far corner.",
   tellPlain:"Warden Sir plays by the rules: steady and deep. Make him run.",
   sayWin:"Theek hai, theek hai… par sirf 10:30 tak!", sayLose:"Raat ke 10 baje ke baad no badminton!" };
 const COURTS = {
-  colony:{img:"a-0.6.2/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
-  rooftop:{img:"a-0.6.2/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
-  wedding:{img:"a-0.6.2/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
-  hostel:{img:"a-0.6.2/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
-  winter:{img:"a-0.6.2/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
+  colony:{img:"a-0.6.3/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
+  rooftop:{img:"a-0.6.3/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
+  wedding:{img:"a-0.6.3/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
+  hostel:{img:"a-0.6.3/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
+  winter:{img:"a-0.6.3/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
 };
 // goal: k = rally | perfect | smash | special, n = how many. Stars: win, goal, win by 3+.
 const STORY = [
@@ -1137,7 +1152,7 @@ function unlockAudio(){ initAudio(); if(AC && AC.state==="suspended") AC.resume(
 function initAudio(){
   if(AC) return;
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
-  const load=(key,file,i)=>fetch("a-0.6.2/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
+  const load=(key,file,i)=>fetch("a-0.6.3/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
     .then(buf=>{ const L=(BUF[key]=BUF[key]||[]); if(i===undefined) L.push(buf); else L[i]=buf; if(key==="crowd_murmur") murmur(wantMurmur); if(key==="boss_bgm") bgm(wantBgm); }).catch(()=>{});
   for(const k in SND_VARIANTS) for(let i=0;i<SND_VARIANTS[k];i++) load(k,k+"_"+i,i); // fixed slots: splash picks exact versions
   for(const f of SND_FILES) load(f,f);
@@ -1150,7 +1165,7 @@ function sfx(name,vol=0,pitch=1,jit=0.06){
   g.gain.value=Math.pow(10,((SND_VOL[name]??-6)+vol)/20);
   src.connect(g).connect(AC.destination); src.start();
 }
-// Kunicka round-2 music: fast, tense loop (a-0.6.2/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
+// Kunicka round-2 music: fast, tense loop (a-0.6.3/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
 let bgmSrc=null, wantBgm=false;
 function bgm(on){
   wantBgm=on;
@@ -1160,7 +1175,7 @@ function bgm(on){
   } else if((!on||SAVE.musicOff) && bgmSrc){ try{bgmSrc.stop();}catch(e){} bgmSrc=null; }
   murmur(wantMurmur); // the boss music takes over from the match music, and hands back when it stops
 }
-// Match music: upbeat 160 BPM track + crowd cheer swells (a-0.6.2/snd/crowd_murmur.ogg, made by tools/make_match_bgm.js). Fades in.
+// Match music: upbeat 160 BPM track + crowd cheer swells (a-0.6.3/snd/crowd_murmur.ogg, made by tools/make_match_bgm.js). Fades in.
 function murmur(on){
   wantMurmur=on; if(bgmSrc) on=false;
   if(on && !SAVE.musicOff && AC && BUF.crowd_murmur && !murmurSrc){
@@ -1175,11 +1190,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("button")) sfx("click
 const IMG={};
 function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r();};i.onerror=()=>r();i.src=src;});}
 const assetsReady = Promise.all([
-  loadImg("buntyIdle","a-0.6.2/bunty-idle.png"), loadImg("buntyWindup","a-0.6.2/bunty-windup-g.png"), loadImg("buntySmash","a-0.6.2/bunty-smash-g.png"), // -g = in-match copies without the baked-in words
-  loadImg("wardenIdle","a-0.6.2/warden-idle-g.png"), loadImg("wardenWindup","a-0.6.2/warden-windup-g.png"), loadImg("wardenSmash","a-0.6.2/warden-smash-g.png"),
-  loadImg("dboy","a-0.6.2/char-dboy.png"), loadImg("uncle","a-0.6.2/char-uncle.png"), loadImg("dadi","a-0.6.2/char-dadi.png"),
-  loadImg("auntyIdle","a-0.6.2/kunicka-idle.png"), loadImg("auntyWindup","a-0.6.2/kunicka-windup.png"), loadImg("auntySmash","a-0.6.2/kunicka-smash.png"),
-  loadImg("shuttle","a-0.6.2/shuttle.png"),
+  loadImg("buntyIdle","a-0.6.3/bunty-idle.png"), loadImg("buntyWindup","a-0.6.3/bunty-windup-g.png"), loadImg("buntySmash","a-0.6.3/bunty-smash-g.png"), // -g = in-match copies without the baked-in words
+  loadImg("wardenIdle","a-0.6.3/warden-idle-g.png"), loadImg("wardenWindup","a-0.6.3/warden-windup-g.png"), loadImg("wardenSmash","a-0.6.3/warden-smash-g.png"),
+  loadImg("dboy","a-0.6.3/char-dboy.png"), loadImg("uncle","a-0.6.3/char-uncle.png"), loadImg("dadi","a-0.6.3/char-dadi.png"),
+  loadImg("auntyIdle","a-0.6.3/kunicka-idle.png"), loadImg("auntyWindup","a-0.6.3/kunicka-windup.png"), loadImg("auntySmash","a-0.6.3/kunicka-smash.png"),
+  loadImg("shuttle","a-0.6.3/shuttle.png"),
   ...Object.entries(COURTS).map(([k,c])=>loadImg("court_"+k,c.img)),
   document.fonts ? Promise.all([document.fonts.load('40px "Bungee"'),document.fonts.load('600 20px "Fredoka"')]).catch(()=>{}) : null,
 ]);
@@ -1892,9 +1907,9 @@ let lastGame=null;
 $("quickBtn").onclick=()=>{ if(firstTime(()=>openPick("quick"))) return; openPick("quick"); };
 $("surviveBtn").onclick=()=>{ if(firstTime(()=>openPick("survive"))) return; openPick("survive"); };
 // ---------------- Menu, settings and info screens (0.6.1)
-const GAME_VERSION="0.6.2";
+const GAME_VERSION="0.6.3";
 // Fill these in once the MajorBeast Games domain and email exist; empty = the matching buttons stay hidden.
-const LINKS={ privacy:"", email:"", playId:"com.majorbeast.gullybadminton" };
+const LINKS={ privacy:"https://docs.google.com/document/d/1az8L6Q-hYk2_Xa35JenLR9affeVa2MUw3b6oPDhQezc/view?usp=sharing", email:"majorbeastgames@gmail.com", playId:"com.majorbeast.gullybadminton" };
 const ANDROID=!!window.GBAndroid, NO_EXT=!!window.PokiSDK; // Poki: no links out of the game
 function openExt(url){ try{ if(ANDROID) GBAndroid.openUrl(url); else window.open(url,"_blank","noopener"); }catch(e){} }
 const HAPTIC={ yourSmash:[0,45], oppSmash:[0,18], warn:[0,30,90,30], special:[0,80], harsh:[0,60,50,140], bass:[0,90,60,90], win:[0,40,70,40,70,120], lose:[0,160] };
@@ -1985,14 +2000,14 @@ const RING_HTML=[["#FF3B3B","",""],["#FF9220","rgba(255,146,32,.45)","WEAK"],["#
   .map(([b,f,l],i)=>`<div><div style="border-color:${b};background:${f||"transparent"}"></div>${l||"TOO EARLY"}</div>`).join("");
 const HOW=[
   ["RUN TO THE SHUTTLE","Drag anywhere on the screen to move. Get your player under the green spot before the shuttle lands.",
-   `<img src="a-0.6.2/char-dboy.png" alt="" style="height:min(220px,100%);max-height:220px"><div style="position:absolute;right:16%;top:34%;width:60px;height:60px;border-radius:50%;border:6px solid #2EE66A;background:rgba(46,230,106,.35)"></div>`],
+   `<img src="a-0.6.3/char-dboy.png" alt="" style="height:min(220px,100%);max-height:220px"><div style="position:absolute;right:16%;top:34%;width:60px;height:60px;border-radius:50%;border:6px solid #2EE66A;background:rgba(46,230,106,.35)"></div>`],
   ["SWIPE TO HIT","Each swipe is a different shot. Mix them up so your opponent never knows what is coming.",
    `<div class="hgrid"><div class="hchip"><i>↑</i><b>SMASH</b>swipe up</div><div class="hchip"><i>↓</i><b>LOB</b>swipe down</div><div class="hchip"><i>↔</i><b>DRIVE</b>swipe sideways</div><div class="hchip"><i>●</i><b>DROP</b>just tap</div></div>`],
   ["HIT WHEN IT IS GREEN","A ring shrinks around the shuttle. Its colour tells you what you will get if you hit right now.",`<div class="hrings">${RING_HTML}</div>`],
   ["WATCH YOUR STAMINA","Smashes are strong but tiring. Too tired, and your smash comes out weak. Winning a point gives some back.",
    `<div style="width:min(270px,100%);display:flex;flex-direction:column;gap:14px"><div style="background:#1B1230;border:3px solid #C6FF3D;border-radius:16px;padding:12px"><div style="font:400 13px/1 var(--display);color:#C6FF3D;margin-bottom:8px">STAMINA</div><div style="height:16px;border-radius:99px;background:#3b2d6e;overflow:hidden"><div style="width:38%;height:100%;background:#C6FF3D"></div></div></div><div style="display:flex;gap:10px"><div class="hchip" style="flex:1"><b>SMASH</b>uses a lot</div><div class="hchip" style="flex:1"><b>POINT</b>refills some</div></div></div>`],
   ["BEAT THE SPECIALS","Every gully boss has a special move. Watch for their warning sign, then time your return.",
-   `<img src="a-0.6.2/kunicka-idle.png" alt="" style="height:min(230px,100%);max-height:230px"><div style="position:absolute;left:8%;top:12%;background:#FF3D8B;border:3px solid #1B1230;border-radius:12px;padding:6px 10px;font:400 14px/1 var(--display);transform:rotate(-6deg);box-shadow:0 4px 0 #1B1230">HARSH PUNISHMENT!</div>`]
+   `<img src="a-0.6.3/kunicka-idle.png" alt="" style="height:min(230px,100%);max-height:230px"><div style="position:absolute;left:8%;top:12%;background:#FF3D8B;border:3px solid #1B1230;border-radius:12px;padding:6px 10px;font:400 14px/1 var(--display);transform:rotate(-6deg);box-shadow:0 4px 0 #1B1230">HARSH PUNISHMENT!</div>`]
 ];
 let howI=0;
 function renderHow(i){ howI=Math.max(0,Math.min(HOW.length-1,i)); const [t,p,art]=HOW[howI];
@@ -2027,9 +2042,9 @@ function lobby(on){
   } else if((!on||SAVE.musicOff) && lobbySrc){ const s=lobbySrc; lobbySrc=null; try{ s._g.gain.setTargetAtTime(0.0001,AC.currentTime,0.15); s.stop(AC.currentTime+0.6); }catch(e){} }
 }
 // The yard crew: our player + two other gully characters wander and do tricks; never the same trick twice in a row.
-const CREW_ALL={ you:{img:"a-0.6.2/char-dboy.png",lines:{}}, uncle:{img:"a-0.6.2/char-uncle.png",lines:{smash:"Jumping smash!",trip:"My knee!"}},
-  dadi:{img:"a-0.6.2/char-dadi.png",lines:{dance:"Shabash!",wave:"Eat something, beta!"}}, bunty:{img:"a-0.6.2/bunty-idle.png",lines:{dance:"Drop the beat!",spin:"Haath upar!"}},
-  warden:{img:"a-0.6.2/warden-idle-g.png",lines:{wave:"PRRRT!",trip:"Who left this here?!"}} };
+const CREW_ALL={ you:{img:"a-0.6.3/char-dboy.png",lines:{}}, uncle:{img:"a-0.6.3/char-uncle.png",lines:{smash:"Jumping smash!",trip:"My knee!"}},
+  dadi:{img:"a-0.6.3/char-dadi.png",lines:{dance:"Shabash!",wave:"Eat something, beta!"}}, bunty:{img:"a-0.6.3/bunty-idle.png",lines:{dance:"Drop the beat!",spin:"Haath upar!"}},
+  warden:{img:"a-0.6.3/warden-idle-g.png",lines:{wave:"PRRRT!",trip:"Who left this here?!"}} };
 const TRICKS=[["juggle",2.0,"Easy peasy!"],["spin",0.9,"Woohoo!"],["dance",2.1,"Gully style!"],["trip",1.6,"Oops!"],["wave",1.5,"Hi!"],["smash",0.8,"SMASH!"]];
 let CREW=[], partyT=16;
 function buildCrew(){
@@ -2038,7 +2053,7 @@ function buildCrew(){
   const W=Math.max(200,yard.clientWidth-80);
   CREW=["you",...others].map((id,i)=>{
     const b=document.createElement("button"); b.className="kid walk"; b.setAttribute("aria-label",id==="you"?"Your player: tap for a trick":id+": tap for a trick");
-    b.innerHTML=`<div class="kbody"><img src="${CREW_ALL[id].img}" alt=""></div><img class="kshut" src="a-0.6.2/shuttle.png" alt="">`;
+    b.innerHTML=`<div class="kbody"><img src="${CREW_ALL[id].img}" alt=""></div><img class="kshut" src="a-0.6.3/shuttle.png" alt="">`;
     const bub=document.createElement("div"); bub.className="kbub"; yard.appendChild(b); yard.appendChild(bub);
     const c={id,el:b,bub,x:W*(0.1+0.4*i),dir:Math.random()<0.5?-1:1,busy:0,next:1.5+i*1.7+Math.random()*2,last:null,speed:34+Math.random()*16};
     b.onclick=e=>{ e.stopPropagation(); unlockAudio(); if(c.busy<=0.2) crewTrick(c); };
@@ -2094,12 +2109,14 @@ const EARN={storyWin:20, quickWin:15, loss:5, newStar:25, bossFirst:100, adFree:
 const DAILY=[10,15,20,25,30,40,75];
 const COIN_ADS=!PLAT.freeHints; // the public web build has no ads, so no ad-for-coins buttons there
 // Cosmetics: art is a PLACEHOLDER for now ("Art coming soon"); equipping is saved but not drawn in matches yet.
-const TIERS={starter:["STARTER",0],common:["COMMON",500],rare:["RARE",800],epic:["EPIC",1200],legend:["LEGENDARY",2000]};
+const TIERS={starter:["STARTER",0],common:["COMMON",500],rare:["RARE",800],epic:["EPIC",1200],legend:["LEGENDARY",2000],collector:["COLLECTOR",2500],boss:["BOSS ITEM",10000]};
 const SHOP={
-  racket:[["r0","Plastic Patla","starter","#9ad"],["r1","Tape-Wrapped","common","#c9b38a"],["r2","Neon Lime","rare","#C6FF3D"],["r3","Wedding Gold","epic","#FFC83D"],["r4","DJ Disco","legend","#c38bff"],["r5","Kunicka's Gold Racket","legend","#FF3D8B","Beat Kunicka Aunty first"]],
+  racket:[["r0","Tape-Wrapped","starter","#c9b38a"],["r1","Plastic Patla","common","#9ad"],["r2","Neon Lime","rare","#C6FF3D"],["r3","Wedding Gold","epic","#FFC83D"],["r4","DJ Disco","legend","#c38bff"],["r5","Kunicka's Gold Racket","boss","#FF3D8B"]],
   shuttle:[["s0","Feather","starter","#ddd"],["s1","Patched-Up","common","#a7d8c9"],["s2","Paper Rocket","rare","#9fd3ff"],["s3","Snowball","epic","#e8f6ff"],["s4","Flaming Trail","legend","#ff9a3d"]],
-  look:[["l0","Gully Cap","starter","#FF3D8B"],["l1","Backwards Cap","common","#3DD6FF"],["l2","Cool Shades","rare","#444"],["l3","School Uniform","epic","#7fa8ff"],["l4","Superhero Cape","legend","#e33"]],
+  look:[["l0","Gully Cap","starter","#FF3D8B"],["l1","Backwards Cap","common","#3DD6FF"],["l2","Cool Shades","rare","#444"],["l3","School Uniform","epic","#7fa8ff"],["l4","Superhero Cape","legend","#e33"],["l5","Gully Legend Crown","collector","#FFC83D","Collect all 21"]],
   celebrate:[["c0","Simple Cheer","starter","#fff3b0"],["c1","Confetti Pop","common","#ffb3d1"],["c2","Dhol Beats","rare","#ffcf8a"],["c3","Gully Ka Sher Banner","epic","#C6FF3D"],["c4","Fireworks Show","legend","#6a5cff"]] };
+// Item art (approved designs, drawn as SVG in the shop cards).
+const SHOP_ART={"r0":"<defs><clipPath id=\"sa_r0_r1c\"><ellipse cx=\"70\" cy=\"50\" rx=\"27\" ry=\"35\"/></clipPath></defs> <g transform=\"rotate(-35 70 75)\"> <g clip-path=\"url(#sa_r0_r1c)\" stroke=\"#b9a37f\" stroke-width=\"2\"><path d=\"M52 10 V95 M64 10 V95 M76 10 V95 M88 10 V95\"/><path d=\"M35 30 H105 M35 46 H105 M35 62 H105 M35 78 H105\"/><path d=\"M60 40 L84 62\" stroke=\"#1B1230\" stroke-width=\"2.5\"/></g> <ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#1B1230\" stroke-width=\"10\"/><ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#a0763f\" stroke-width=\"5\"/> <g fill=\"#fffbe9\" stroke=\"#1B1230\" stroke-width=\"2\"><rect x=\"33\" y=\"40\" width=\"12\" height=\"20\" rx=\"2\" transform=\"rotate(-8 39 50)\"/><rect x=\"94\" y=\"30\" width=\"12\" height=\"18\" rx=\"2\" transform=\"rotate(10 100 39)\"/><rect x=\"62\" y=\"8\" width=\"18\" height=\"10\" rx=\"2\"/></g> <path d=\"M70 88 V112\" stroke=\"#1B1230\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M70 88 V112\" stroke=\"#a0763f\" stroke-width=\"4\"/> <rect x=\"62\" y=\"108\" width=\"16\" height=\"28\" rx=\"6\" fill=\"#fffbe9\" stroke=\"#1B1230\" stroke-width=\"4\"/> <path d=\"M62 114 L78 118 M62 122 L78 126 M62 130 L78 134\" stroke=\"#a0763f\" stroke-width=\"2.5\"/> </g>","r1":"<defs><clipPath id=\"sa_r1_r0c\"><ellipse cx=\"70\" cy=\"50\" rx=\"27\" ry=\"35\"/></clipPath></defs> <g transform=\"rotate(-35 70 75)\"> <g clip-path=\"url(#sa_r1_r0c)\" stroke=\"#9ab\" stroke-width=\"2\"><path d=\"M52 10 V95 M64 10 V95 M76 10 V95 M88 10 V95\"/><path d=\"M35 30 H105 M35 46 H105 M35 62 H105 M35 78 H105\"/></g> <ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#1B1230\" stroke-width=\"10\"/><ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#3DD6FF\" stroke-width=\"5\"/> <path d=\"M70 88 V112\" stroke=\"#1B1230\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M70 88 V112\" stroke=\"#3DD6FF\" stroke-width=\"4\"/> <rect x=\"62\" y=\"108\" width=\"16\" height=\"28\" rx=\"6\" fill=\"#3DD6FF\" stroke=\"#1B1230\" stroke-width=\"4\"/> <rect x=\"52\" y=\"16\" width=\"20\" height=\"11\" rx=\"3\" fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"2\" transform=\"rotate(20 62 21)\"/> </g>","r2":"<defs><clipPath id=\"sa_r2_r2c\"><ellipse cx=\"70\" cy=\"50\" rx=\"27\" ry=\"35\"/></clipPath><filter id=\"sa_r2_r2g\" x=\"-40%\" y=\"-40%\" width=\"180%\" height=\"180%\"><feGaussianBlur stdDeviation=\"5\"/></filter></defs> <g transform=\"rotate(-35 70 75)\"> <ellipse cx=\"70\" cy=\"50\" rx=\"32\" ry=\"40\" fill=\"none\" stroke=\"#C6FF3D\" stroke-width=\"10\" filter=\"url(#sa_r2_r2g)\" opacity=\".85\"/> <g clip-path=\"url(#sa_r2_r2c)\" stroke=\"#C6FF3D\" stroke-width=\"2\" opacity=\".8\"><path d=\"M52 10 V95 M64 10 V95 M76 10 V95 M88 10 V95\"/><path d=\"M35 30 H105 M35 46 H105 M35 62 H105 M35 78 H105\"/></g> <ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#1B1230\" stroke-width=\"10\"/><ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#C6FF3D\" stroke-width=\"5\"/> <path d=\"M70 88 V112\" stroke=\"#1B1230\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M70 88 V112\" stroke=\"#C6FF3D\" stroke-width=\"4\"/> <rect x=\"62\" y=\"108\" width=\"16\" height=\"28\" rx=\"6\" fill=\"#1B1230\" stroke=\"#C6FF3D\" stroke-width=\"3\"/> </g> <g fill=\"#C6FF3D\"><circle cx=\"22\" cy=\"30\" r=\"3\"/><circle cx=\"118\" cy=\"104\" r=\"2.5\"/><circle cx=\"112\" cy=\"22\" r=\"2\"/></g>","r3":"<defs><clipPath id=\"sa_r3_r3c\"><ellipse cx=\"70\" cy=\"50\" rx=\"27\" ry=\"35\"/></clipPath><linearGradient id=\"sa_r3_r3g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe27a\"/><stop offset=\"1\" stop-color=\"#e09a1a\"/></linearGradient></defs> <g transform=\"rotate(-35 70 75)\"> <g clip-path=\"url(#sa_r3_r3c)\" stroke=\"#e0b44a\" stroke-width=\"2\"><path d=\"M52 10 V95 M64 10 V95 M76 10 V95 M88 10 V95\"/><path d=\"M35 30 H105 M35 46 H105 M35 62 H105 M35 78 H105\"/></g> <ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#1B1230\" stroke-width=\"10\"/><ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"url(#sa_r3_r3g)\" stroke-width=\"5\"/> <g stroke=\"#1B1230\" stroke-width=\"2\"><circle cx=\"70\" cy=\"11\" r=\"7\" fill=\"#FF8A1F\"/><circle cx=\"56\" cy=\"15\" r=\"5.5\" fill=\"#FFC83D\"/><circle cx=\"84\" cy=\"15\" r=\"5.5\" fill=\"#FFC83D\"/><circle cx=\"45\" cy=\"23\" r=\"4.5\" fill=\"#FF8A1F\"/><circle cx=\"95\" cy=\"23\" r=\"4.5\" fill=\"#FF8A1F\"/></g> <path d=\"M70 88 V112\" stroke=\"#1B1230\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M70 88 V112\" stroke=\"#FFC83D\" stroke-width=\"4\"/> <rect x=\"62\" y=\"108\" width=\"16\" height=\"28\" rx=\"6\" fill=\"#d8283f\" stroke=\"#1B1230\" stroke-width=\"4\"/> <g fill=\"#FFC83D\"><circle cx=\"70\" cy=\"116\" r=\"2\"/><circle cx=\"70\" cy=\"124\" r=\"2\"/><circle cx=\"70\" cy=\"132\" r=\"2\"/></g> </g>","r4":"<defs><clipPath id=\"sa_r4_r4c\"><ellipse cx=\"70\" cy=\"50\" rx=\"27\" ry=\"35\"/></clipPath><pattern id=\"sa_r4_r4p\" width=\"9\" height=\"9\" patternUnits=\"userSpaceOnUse\"><rect width=\"9\" height=\"9\" fill=\"#c9c3e6\"/><rect width=\"4\" height=\"4\" fill=\"#ffffff\"/><rect x=\"4.5\" y=\"4.5\" width=\"4\" height=\"4\" fill=\"#8fd9ff\"/></pattern></defs> <g transform=\"rotate(-35 70 75)\"> <ellipse cx=\"70\" cy=\"50\" rx=\"27\" ry=\"35\" fill=\"url(#sa_r4_r4p)\"/> <ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#1B1230\" stroke-width=\"10\"/><ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#c38bff\" stroke-width=\"5\"/> <path d=\"M70 88 V112\" stroke=\"#1B1230\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M70 88 V112\" stroke=\"#c38bff\" stroke-width=\"4\"/> <rect x=\"62\" y=\"108\" width=\"16\" height=\"28\" rx=\"6\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"4\"/> </g> <g fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M24 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z\"/><path d=\"M114 30 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z\"/><path d=\"M116 104 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z\"/></g>","r5":"<defs><clipPath id=\"sa_r5_r5c\"><ellipse cx=\"70\" cy=\"50\" rx=\"27\" ry=\"35\"/></clipPath><linearGradient id=\"sa_r5_r5g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff0a0\"/><stop offset=\".5\" stop-color=\"#FFC83D\"/><stop offset=\"1\" stop-color=\"#d98a10\"/></linearGradient></defs> <g transform=\"rotate(-35 70 75)\"> <g clip-path=\"url(#sa_r5_r5c)\" stroke=\"#f0c14a\" stroke-width=\"2\"><path d=\"M52 10 V95 M64 10 V95 M76 10 V95 M88 10 V95\"/><path d=\"M35 30 H105 M35 46 H105 M35 62 H105 M35 78 H105\"/></g> <ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"#1B1230\" stroke-width=\"11\"/><ellipse cx=\"70\" cy=\"50\" rx=\"30\" ry=\"38\" fill=\"none\" stroke=\"url(#sa_r5_r5g)\" stroke-width=\"6\"/> <path d=\"M70 88 V108\" stroke=\"#1B1230\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M70 88 V108\" stroke=\"#FFC83D\" stroke-width=\"4\"/> <path d=\"M70 84 l9 9 -9 9 -9 -9 Z\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"3\"/> <text x=\"70\" y=\"97\" text-anchor=\"middle\" font-family=\"Bungee\" font-size=\"9\" fill=\"#fff\">K</text> <rect x=\"61\" y=\"108\" width=\"18\" height=\"28\" rx=\"6\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"4\"/> <g fill=\"#1B1230\"><circle cx=\"66\" cy=\"115\" r=\"2\"/><circle cx=\"73\" cy=\"120\" r=\"2.2\"/><circle cx=\"66\" cy=\"127\" r=\"1.8\"/><circle cx=\"74\" cy=\"131\" r=\"2\"/></g> </g> <path d=\"M100 18 l6 -8 6 8 6 -8 v14 h-24 v-14 Z\" fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>","s0":"<g transform=\"rotate(35 70 70)\"> <path d=\"M44 22 L96 22 L82 84 H58 Z\" fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M57 23 L64 83 M70 22 V83 M83 23 L76 83\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".55\"/> <path d=\"M48 40 H92 M51 58 H89\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".35\"/> <path d=\"M56 84 H84 V90 A14 14 0 0 1 56 90 Z\" fill=\"#f6e7c8\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <rect x=\"56\" y=\"84\" width=\"28\" height=\"6\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"2\"/></g> <g stroke=\"#3DD6FF\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"><path d=\"M18 96 L36 84\"/><path d=\"M14 112 L30 102\"/></g>","s1":"<g transform=\"rotate(35 70 70)\"> <path d=\"M44 22 L96 22 L82 84 H58 Z\" fill=\"#f3efe3\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M57 23 L64 83 M70 22 V83 M83 23 L76 83\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".55\"/> <path d=\"M48 40 H92 M51 58 H89\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".35\"/> <path d=\"M44 22 L52 22 L50 32 Z\" fill=\"#ead9bd\" stroke=\"#1B1230\" stroke-width=\"2\"/> <rect x=\"60\" y=\"34\" width=\"26\" height=\"12\" rx=\"2\" fill=\"#fffbe9\" stroke=\"#1B1230\" stroke-width=\"2\" transform=\"rotate(-14 73 40)\"/> <g transform=\"rotate(20 70 66)\"><rect x=\"52\" y=\"60\" width=\"36\" height=\"12\" rx=\"6\" fill=\"#f2b98a\" stroke=\"#1B1230\" stroke-width=\"2\"/><rect x=\"64\" y=\"60\" width=\"12\" height=\"12\" fill=\"#e8a070\" stroke=\"#1B1230\" stroke-width=\"1.5\"/><circle cx=\"57\" cy=\"66\" r=\"1.2\" fill=\"#1B1230\"/><circle cx=\"83\" cy=\"66\" r=\"1.2\" fill=\"#1B1230\"/></g> <path d=\"M56 84 H84 V90 A14 14 0 0 1 56 90 Z\" fill=\"#c9a46a\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <rect x=\"56\" y=\"84\" width=\"28\" height=\"6\" fill=\"#8a6a3a\" stroke=\"#1B1230\" stroke-width=\"2\"/></g>","s2":"<path d=\"M66 82 C50 98 30 112 10 132 C34 126 52 116 76 94 Z\" fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"3\" stroke-linejoin=\"round\"/><g transform=\"translate(84 54) scale(.76) translate(-70 -70) rotate(215 70 70)\"> <path d=\"M44 34 L30 54 L50 50 Z M96 34 L110 54 L90 50 Z\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <path d=\"M44 22 L96 22 L82 84 H58 Z\" fill=\"#f4f1e8\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M57 23 L64 83 M70 22 V83 M83 23 L76 83\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".55\"/> <path d=\"M48 40 H92 M51 58 H89\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".35\"/> <path d=\"M50 30 H90 M52 36 H70 M74 36 H88 M53 46 H87 M55 52 H74 M57 64 H83 M59 70 H72\" stroke=\"#6b6b6b\" stroke-width=\"2.4\"/> <rect x=\"74\" y=\"44\" width=\"12\" height=\"10\" fill=\"#9a9a9a\" stroke=\"#1B1230\" stroke-width=\"1.5\" transform=\"skewX(-8)\"/> <path d=\"M56 84 H84 V90 A14 14 0 0 1 56 90 Z\" fill=\"#d8283f\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <rect x=\"56\" y=\"84\" width=\"28\" height=\"6\" fill=\"#1B1230\" stroke=\"#1B1230\" stroke-width=\"2\"/> </g> <g stroke=\"#1B1230\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\".5\"><path d=\"M14 92 L30 82\"/><path d=\"M30 126 L46 116\"/></g>","s3":"<g transform=\"rotate(35 70 70)\"> <path d=\"M44 22 L96 22 L82 84 H58 Z\" fill=\"#e9f8ff\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M57 23 L64 83 M70 22 V83 M83 23 L76 83\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".55\"/> <path d=\"M48 40 H92 M51 58 H89\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".35\"/> <path d=\"M46 24 l4 8 4 -8 4 8 4 -8 4 8 4 -8 4 8 4 -8 4 8 4 -8 4 8 4 -8\" fill=\"none\" stroke=\"#3DD6FF\" stroke-width=\"2.5\"/> <path d=\"M56 84 H84 V90 A14 14 0 0 1 56 90 Z\" fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <rect x=\"56\" y=\"84\" width=\"28\" height=\"6\" fill=\"#9fdcff\" stroke=\"#1B1230\" stroke-width=\"2\"/> <circle cx=\"70\" cy=\"96\" r=\"16\" fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"4\"/><path d=\"M60 92 a9 9 0 0 1 9 -7\" stroke=\"#9fdcff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></g> <g stroke=\"#3DD6FF\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M24 26 v14 M17 33 h14 M19 28 l10 10 M29 28 l-10 10\"/><path d=\"M114 106 v10 M109 111 h10\"/><path d=\"M116 24 v8 M112 28 h8\"/></g>","s4":" <path d=\"M60 76 C44 92 24 108 4 136 C26 132 40 128 52 120 C48 128 50 132 58 128 C70 120 80 106 82 94 Z\" fill=\"#FF8A1F\" stroke=\"#1B1230\" stroke-width=\"3\" stroke-linejoin=\"round\"/> <path d=\"M62 86 C50 98 38 110 22 128 C38 122 50 114 62 104 C60 110 62 114 68 108 C74 102 78 96 76 90 Z\" fill=\"#FFC83D\"/> <g transform=\"translate(84 54) scale(.76) translate(-70 -70) rotate(215 70 70)\"> <path d=\"M44 22 L96 22 L82 84 H58 Z\" fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M57 23 L64 83 M70 22 V83 M83 23 L76 83\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".55\"/> <path d=\"M48 40 H92 M51 58 H89\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".35\"/> <path d=\"M44 22 L96 22 L94 30 H46 Z\" fill=\"#FF8A1F\"/> <path d=\"M56 84 H84 V90 A14 14 0 0 1 56 90 Z\" fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <rect x=\"56\" y=\"84\" width=\"28\" height=\"6\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"2\"/></g> <g fill=\"#FFC83D\"><circle cx=\"24\" cy=\"100\" r=\"3\"/><circle cx=\"14\" cy=\"114\" r=\"2\"/><circle cx=\"44\" cy=\"128\" r=\"2.5\"/><circle cx=\"36\" cy=\"94\" r=\"2\"/></g>","l0":" <path d=\"M30 84 C30 46 50 30 74 30 C100 30 112 50 112 84 Z\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M71 31 V84\" stroke=\"#1B1230\" stroke-width=\"2.5\" opacity=\".5\"/><path d=\"M48 40 C54 58 54 72 52 84 M96 42 C92 58 92 72 94 84\" stroke=\"#1B1230\" stroke-width=\"2\" opacity=\".35\" fill=\"none\"/> <circle cx=\"72\" cy=\"30\" r=\"6\" fill=\"#C6FF3D\" stroke=\"#1B1230\" stroke-width=\"3\"/> <path d=\"M22 84 H122 C126 84 128 96 118 100 C96 108 50 108 26 100 C16 96 18 84 22 84 Z\" fill=\"#c22a6b\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <rect x=\"58\" y=\"52\" width=\"28\" height=\"18\" rx=\"5\" fill=\"#C6FF3D\" stroke=\"#1B1230\" stroke-width=\"3\"/><text x=\"72\" y=\"66\" text-anchor=\"middle\" font-family=\"Bungee,Impact,sans-serif\" font-size=\"13\" fill=\"#1B1230\">G</text>","l1":" <path d=\"M28 88 C28 50 48 34 72 34 C98 34 112 54 112 88 Z\" fill=\"#3DD6FF\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M70 35 V88\" stroke=\"#1B1230\" stroke-width=\"2.5\" opacity=\".5\"/> <circle cx=\"70\" cy=\"34\" r=\"6\" fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"3\"/> <path d=\"M50 66 C56 58 84 58 90 66 L90 88 H50 Z\" fill=\"#1d8fb3\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M54 70 H86\" stroke=\"#FFC83D\" stroke-width=\"4\" stroke-dasharray=\"5 4\"/> <path d=\"M24 88 H116\" stroke=\"#1B1230\" stroke-width=\"6\" stroke-linecap=\"round\"/> <path d=\"M70 92 C46 96 28 108 22 124 C44 118 58 108 78 104 Z\" fill=\"#1d8fb3\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M100 30 l4 -10 M110 38 l9 -6\" stroke=\"#1B1230\" stroke-width=\"3\" stroke-linecap=\"round\"/>","l2":" <path d=\"M12 58 H128\" stroke=\"#1B1230\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M12 58 H128\" stroke=\"#FFC83D\" stroke-width=\"3\" stroke-linecap=\"round\"/> <path d=\"M18 56 H64 L60 84 C58 94 24 94 22 84 Z\" fill=\"#1B1230\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M76 56 H122 L118 84 C116 94 82 94 80 84 Z\" fill=\"#1B1230\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M22 60 H60 L57 82 C55 89 27 89 25 82 Z\" fill=\"#7B3FE4\"/><path d=\"M80 60 H118 L115 82 C113 89 85 89 83 82 Z\" fill=\"#7B3FE4\"/> <path d=\"M28 64 L40 64 L30 80 Z M86 64 L98 64 L88 80 Z\" fill=\"#ffffff\" opacity=\".7\"/> <path d=\"M64 62 C68 58 72 58 76 62\" stroke=\"#1B1230\" stroke-width=\"5\" fill=\"none\"/> <g fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M112 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z\"/><path d=\"M26 104 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z\"/></g>","l3":" <path d=\"M40 30 L56 24 L70 38 L84 24 L100 30 L124 50 L112 72 L102 66 V124 H38 V66 L28 72 L16 50 Z\" fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M56 24 L64 46 L70 38 L76 46 L84 24\" fill=\"#f2f4ff\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <path d=\"M65 44 H75 L78 52 L74 104 L70 112 L66 104 L62 52 Z\" fill=\"#2c4a9e\" stroke=\"#1B1230\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/> <path d=\"M64 60 L76 54 M63 74 L77 66 M64 88 L76 80\" stroke=\"#FFC83D\" stroke-width=\"3\"/> <rect x=\"84\" y=\"56\" width=\"14\" height=\"12\" rx=\"2\" fill=\"none\" stroke=\"#1B1230\" stroke-width=\"2.5\"/><path d=\"M87 54 v-6 M94 54 v-8\" stroke=\"#3DD6FF\" stroke-width=\"3\" stroke-linecap=\"round\"/> <g fill=\"#1B1230\"><circle cx=\"70\" cy=\"114\" r=\"2\"/></g>","l4":" <path d=\"M44 26 C58 34 82 34 96 26 L104 30 C114 70 120 100 126 126 C110 118 96 128 84 120 C76 128 62 128 56 120 C44 128 30 118 14 126 C20 100 26 70 36 30 Z\" fill=\"#e3263b\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M56 40 C52 70 48 96 46 118 M84 40 C88 70 92 96 94 118\" stroke=\"#a5172a\" stroke-width=\"3\" fill=\"none\"/> <path d=\"M40 28 C56 40 84 40 100 28\" stroke=\"#FFC83D\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/> <circle cx=\"70\" cy=\"74\" r=\"18\" fill=\"#C6FF3D\" stroke=\"#1B1230\" stroke-width=\"4\"/> <text x=\"70\" y=\"82\" text-anchor=\"middle\" font-family=\"Bungee,Impact,sans-serif\" font-size=\"22\" fill=\"#1B1230\">G</text>","l5":" <path d=\"M22 106 L18 48 L44 72 L70 32 L96 72 L122 48 L118 106 Z\" fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M26 100 L24 62 L44 80 L70 44 L96 80 L116 62 L114 100 Z\" fill=\"#ffd96b\" opacity=\".7\"/> <rect x=\"18\" y=\"100\" width=\"104\" height=\"18\" rx=\"5\" fill=\"#e09a1a\" stroke=\"#1B1230\" stroke-width=\"5\"/> <g stroke=\"#1B1230\" stroke-width=\"3\"><circle cx=\"44\" cy=\"109\" r=\"5\" fill=\"#3DD6FF\"/><circle cx=\"70\" cy=\"109\" r=\"6\" fill=\"#FF3D8B\"/><circle cx=\"96\" cy=\"109\" r=\"5\" fill=\"#C6FF3D\"/></g> <g stroke=\"#1B1230\" stroke-width=\"3\"><circle cx=\"18\" cy=\"46\" r=\"6\" fill=\"#FF3D8B\"/><circle cx=\"122\" cy=\"46\" r=\"6\" fill=\"#FF3D8B\"/></g> <g transform=\"translate(70 22) scale(.55)\"><path d=\"M-16 -34 L16 -34 L9 2 H-9 Z\" fill=\"#fff\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M-11 3 H11 A11 11 0 0 1 -11 3 Z\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"5\"/></g> <g fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"1.5\" stroke-linejoin=\"round\"><path d=\"M112 18 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 Z\"/><path d=\"M26 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z\"/></g>","c0":" <g transform=\"rotate(-16 46 80)\"><rect x=\"32\" y=\"66\" width=\"28\" height=\"52\" rx=\"10\" fill=\"#b8794a\" stroke=\"#1B1230\" stroke-width=\"4\"/><path d=\"M34 70 V40 a5 5 0 0 1 10 0 V62 M44 62 V32 a5 5 0 0 1 10 0 V62 M54 62 V38 a5 5 0 0 1 10 0 V70\" fill=\"#b8794a\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/></g> <g transform=\"rotate(16 94 80) translate(140 0) scale(-1 1)\"><rect x=\"32\" y=\"66\" width=\"28\" height=\"52\" rx=\"10\" fill=\"#b8794a\" stroke=\"#1B1230\" stroke-width=\"4\"/><path d=\"M34 70 V40 a5 5 0 0 1 10 0 V62 M44 62 V32 a5 5 0 0 1 10 0 V62 M54 62 V38 a5 5 0 0 1 10 0 V70\" fill=\"#b8794a\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/></g> <g fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M70 14 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z\"/><path d=\"M24 28 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3 Z\"/><path d=\"M116 30 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3 Z\"/></g>","c1":" <path d=\"M26 124 L54 64 L82 92 Z\" fill=\"#7B3FE4\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <path d=\"M38 98 L66 78 M32 112 L74 86\" stroke=\"#C6FF3D\" stroke-width=\"5\"/> <g stroke=\"#1B1230\" stroke-width=\"2\"><rect x=\"80\" y=\"30\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#FF3D8B\" transform=\"rotate(25 85 38)\"/><rect x=\"104\" y=\"52\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#3DD6FF\" transform=\"rotate(-30 109 60)\"/><rect x=\"62\" y=\"24\" width=\"9\" height=\"14\" rx=\"2\" fill=\"#FFC83D\" transform=\"rotate(-20 66 31)\"/><rect x=\"108\" y=\"22\" width=\"9\" height=\"14\" rx=\"2\" fill=\"#C6FF3D\" transform=\"rotate(40 112 29)\"/><rect x=\"92\" y=\"74\" width=\"9\" height=\"14\" rx=\"2\" fill=\"#FFC83D\" transform=\"rotate(60 96 81)\"/></g> <g fill=\"none\" stroke-width=\"4\" stroke-linecap=\"round\"><path d=\"M70 56 q8 -10 0 -18\" stroke=\"#FF3D8B\"/><path d=\"M84 62 q12 -2 14 -12\" stroke=\"#3DD6FF\"/><path d=\"M90 92 q10 4 18 -2\" stroke=\"#7B3FE4\"/></g> <g fill=\"#ffffff\" stroke=\"#1B1230\" stroke-width=\"1.5\"><circle cx=\"124\" cy=\"40\" r=\"4\"/><circle cx=\"60\" cy=\"14\" r=\"3\"/><circle cx=\"124\" cy=\"90\" r=\"3.5\"/></g>","c2":" <ellipse cx=\"34\" cy=\"84\" rx=\"14\" ry=\"30\" fill=\"#FF3D8B\" stroke=\"#1B1230\" stroke-width=\"5\"/> <path d=\"M34 54 H100 C112 54 114 114 100 114 H34\" fill=\"#b8742e\" stroke=\"#1B1230\" stroke-width=\"5\" stroke-linejoin=\"round\"/> <ellipse cx=\"34\" cy=\"84\" rx=\"14\" ry=\"30\" fill=\"#ffe7b0\" stroke=\"#1B1230\" stroke-width=\"5\"/> <path d=\"M40 56 L60 112 L80 56 L100 112\" fill=\"none\" stroke=\"#FFC83D\" stroke-width=\"3.5\"/> <path d=\"M30 40 L54 20\" stroke=\"#1B1230\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M30 40 L54 20\" stroke=\"#e8c48a\" stroke-width=\"3\" stroke-linecap=\"round\"/> <g fill=\"#1B1230\"><path d=\"M108 22 v22 a6 6 0 1 1 -4 -6 V24 l16 -4 v18 a6 6 0 1 1 -4 -6 V24 Z\"/><path d=\"M88 18 v14 a5 5 0 1 1 -3 -5 V18 Z\"/></g>","c3":" <path d=\"M22 20 V128\" stroke=\"#1B1230\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M118 20 V128\" stroke=\"#1B1230\" stroke-width=\"6\" stroke-linecap=\"round\"/> <path d=\"M22 26 H118 V92 L104 84 L90 92 L76 84 L62 92 L48 84 L34 92 L22 84 Z\" fill=\"#7B3FE4\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <g transform=\"translate(70 54)\"> <circle r=\"24\" fill=\"#e0902a\" stroke=\"#1B1230\" stroke-width=\"3\"/> <g fill=\"#b8641a\" stroke=\"#1B1230\" stroke-width=\"2\"><circle cx=\"-20\" cy=\"-14\" r=\"7\"/><circle cx=\"20\" cy=\"-14\" r=\"7\"/><circle cx=\"-24\" cy=\"4\" r=\"7\"/><circle cx=\"24\" cy=\"4\" r=\"7\"/><circle cx=\"-14\" cy=\"20\" r=\"7\"/><circle cx=\"14\" cy=\"20\" r=\"7\"/><circle cx=\"0\" cy=\"-24\" r=\"7\"/></g> <circle r=\"16\" fill=\"#FFC83D\" stroke=\"#1B1230\" stroke-width=\"3\"/> <circle cx=\"-6\" cy=\"-3\" r=\"2.4\" fill=\"#1B1230\"/><circle cx=\"6\" cy=\"-3\" r=\"2.4\" fill=\"#1B1230\"/> <path d=\"M-4 4 H4 L0 8 Z\" fill=\"#1B1230\"/><path d=\"M-6 11 q6 4 12 0\" stroke=\"#1B1230\" stroke-width=\"2\" fill=\"none\"/> </g> <path d=\"M10 100 H130 L124 112 L130 124 H10 L16 112 Z\" fill=\"#C6FF3D\" stroke=\"#1B1230\" stroke-width=\"4\" stroke-linejoin=\"round\"/> <text x=\"70\" y=\"117\" text-anchor=\"middle\" font-family=\"Bungee,Impact,sans-serif\" font-size=\"12\" fill=\"#1B1230\">GULLY KA SHER</text>","c4":" <g stroke-linecap=\"round\" stroke-width=\"4\"> <g stroke=\"#FF3D8B\"><path d=\"M44 44 V24 M44 44 L58 30 M44 44 H64 M44 44 L58 58 M44 44 V64 M44 44 L30 58 M44 44 H24 M44 44 L30 30\"/></g> <g stroke=\"#C6FF3D\"><path d=\"M100 36 V20 M100 36 L111 25 M100 36 H116 M100 36 L111 47 M100 36 V52 M100 36 L89 47 M100 36 H84 M100 36 L89 25\"/></g> <g stroke=\"#3DD6FF\"><path d=\"M78 86 V70 M78 86 L89 75 M78 86 H94 M78 86 L89 97 M78 86 V102 M78 86 L67 97 M78 86 H62 M78 86 L67 75\"/></g> </g> <g fill=\"#FFC83D\"><circle cx=\"44\" cy=\"44\" r=\"5\"/><circle cx=\"100\" cy=\"36\" r=\"4\"/><circle cx=\"78\" cy=\"86\" r=\"4\"/></g> <path d=\"M30 130 Q36 104 44 86\" fill=\"none\" stroke=\"#FFC83D\" stroke-width=\"2.5\" stroke-dasharray=\"3 5\"/> <path d=\"M110 130 Q106 112 100 62\" fill=\"none\" stroke=\"#FFC83D\" stroke-width=\"2.5\" stroke-dasharray=\"3 5\"/> <g fill=\"#ffffff\"><circle cx=\"20\" cy=\"20\" r=\"2\"/><circle cx=\"124\" cy=\"80\" r=\"2\"/><circle cx=\"20\" cy=\"96\" r=\"1.6\"/><circle cx=\"124\" cy=\"120\" r=\"1.6\"/></g>"};
 const SHOP_ICON={racket:"🏸",shuttle:"",look:"🧢",celebrate:"🎉"};
 function coinInit(){ if(typeof SAVE.coins!=="number") SAVE.coins=0; SAVE.owned=SAVE.owned||{r0:1,s0:1,l0:1,c0:1}; SAVE.equip=SAVE.equip||{racket:"r0",shuttle:"s0",look:"l0",celebrate:"c0"}; SAVE.bossBeat=SAVE.bossBeat||{}; }
 coinInit();
@@ -2131,34 +2148,43 @@ function showMatchCoins(r){
 
 // Shop
 let shopTab="racket", sureId=null, sureT=0;
+// "Collect them all": every item except the collector reward counts. A full set pays a bonus; everything unlocks the crown.
+const SET_BONUS=250, TAB_NAME={racket:"rackets",shuttle:"shuttles",look:"looks",celebrate:"cheers"};
+function collectible(cat){ return Object.entries(SHOP).filter(([c])=>!cat||c===cat).flatMap(([c,l])=>l.filter(x=>x[2]!=="collector").map(x=>x[0])); }
+function collectCount(cat){ const l=collectible(cat); return [l.filter(id=>SAVE.owned[id]).length,l.length]; }
+function checkCollection(){ SAVE.sets=SAVE.sets||{}; let t=900;
+  for(const cat of Object.keys(SHOP)){ const [a,n]=collectCount(cat); if(a===n && !SAVE.sets[cat]){ SAVE.sets[cat]=1; persist(); setTimeout(()=>addCoins(SET_BONUS,"full set of "+TAB_NAME[cat]+"!"),t); t+=1500; } }
+  const [a,n]=collectCount(); if(a===n && !SAVE.sets.all){ SAVE.sets.all=1; persist(); setTimeout(()=>{ toast("YOU COLLECTED THEM ALL! The Gully Legend Crown is now in the shop",3500); sfx("crowd_big"); buzz(HAPTIC.win); if(current==="shop") renderShop(); },t+300); } }
 function openShop(){ openSub("shop"); renderShop(); }
 function renderShop(){
   refreshCoins();
   const left=adsLeft(), ad=$("shopAd"); ad.hidden=!COIN_ADS; ad.disabled=left<=0;
   $("shopAdT").innerHTML=left>0?`Watch an ad · get ${EARN.adFree} ${VC}`:"No more free coins today";
   $("shopAdS").textContent=left>0?`${left} of ${EARN.adsPerDay} left today`:"Come back tomorrow for more";
-  document.querySelectorAll("#shopTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===shopTab));
+  document.querySelectorAll("#shopTabs button").forEach(b=>{ b.classList.toggle("on",b.dataset.t===shopTab); const [a,n]=collectCount(b.dataset.t); b.innerHTML=(b.dataset.l||(b.dataset.l=b.textContent))+"<i>"+a+"/"+n+"</i>"; });
+  const [ca,cn]=collectCount(); $("colN").textContent=ca+" / "+cn; $("colBar").style.width=(ca/cn*100)+"%";
   $("shopGrid").innerHTML=SHOP[shopTab].map(([id,name,tier,col,need])=>{
-    const [tn,price]=TIERS[tier], own=!!SAVE.owned[id], eq=SAVE.equip[shopTab]===id, locked=need && !isDone(STORY.length-1);
-    const art=shopTab==="shuttle"?`<img src="a-0.6.2/shuttle.png" alt="">`:SHOP_ICON[shopTab];
+    const [tn,price]=TIERS[tier], own=!!SAVE.owned[id], eq=SAVE.equip[shopTab]===id, locked=tier==="collector"?collectCount()[0]<collectCount()[1]:(need && !isDone(STORY.length-1));
+    const art=SHOP_ART[id]?`<svg viewBox="0 0 140 140" aria-hidden="true">${SHOP_ART[id]}</svg>`:(shopTab==="shuttle"?`<img src="a-0.6.3/shuttle.png" alt="">`:SHOP_ICON[shopTab]);
     let btn;
     if(eq) btn=`<button class="buy on" disabled>EQUIPPED</button>`;
     else if(own) btn=`<button class="buy own" data-eq="${id}">EQUIP</button>`;
     else if(locked) btn=`<button class="buy lock" data-lock="${id}">🔒 ${need}</button>`;
     else if(sureId===id) btn=`<button class="buy sure" data-buy="${id}">TAP TO BUY</button>`;
     else btn=`<button class="buy${SAVE.coins<price?" poor":""}" data-buy="${id}">${VC}${fmtV(price)}</button>`;
-    return `<div class="item${eq?" eq":""}"><span class="tier t-${tier}">${tn}</span><div class="art" style="--c:${col}">${art}<span class="ph">ART COMING SOON</span></div><div class="nm">${T(name)}</div>${btn}</div>`;
+    return `<div class="item${eq?" eq":""}"><span class="tier t-${tier}">${tn}</span><div class="art" style="--c:${col}">${art}${tier==="boss"?`<span class="kstk">${T("MERA HAI! NO TOUCH")}<s>${VC}2,000</s></span>`:""}</div><div class="nm">${T(name)}</div>${btn}</div>`;
   }).join("");
 }
 $("shopTabs").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; shopTab=b.dataset.t; sureId=null; sfx("click",-6); renderShop(); };
 $("shopGrid").onclick=e=>{
   const b=e.target.closest("button"); if(!b||b.disabled) return;
   if(b.dataset.eq){ SAVE.equip[shopTab]=b.dataset.eq; persist(); sfx("click",-4); buzz(15); renderShop(); return; }
-  if(b.dataset.lock){ toast("Beat Kunicka Aunty in Story to unlock this one"); return; }
+  if(b.dataset.lock){ toast(b.dataset.lock==="l5"?"Own all 21 other items to unlock the Gully Legend Crown":"Beat Kunicka Aunty in Story to unlock this one"); return; }
   const id=b.dataset.buy, it=SHOP[shopTab].find(x=>x[0]===id), price=TIERS[it[2]][1];
+  if(SAVE.coins<price && it[2]==="boss"){ toast(T("Haath mat lagana! Mera racket hai. Rate? 10,000. Final. 😤"),3000); sfx("boing",-6); buzz(HAPTIC.warn); return; }
   if(SAVE.coins<price){ toast(`You need ${fmtV(price-SAVE.coins)} more V · win matches${COIN_ADS?" or watch an ad":""}`); buzz(30); return; }
   if(sureId!==id){ sureId=id; clearTimeout(sureT); sureT=setTimeout(()=>{ sureId=null; if(current==="shop") renderShop(); },3000); renderShop(); return; }
-  sureId=null; SAVE.coins-=price; SAVE.owned[id]=1; SAVE.equip[shopTab]=id; persist(); sfx("coin",-4); sfx("crowd_cheer",-12); buzz(HAPTIC.win); toast(`${T(it[1])} is yours!`); renderShop();
+  sureId=null; SAVE.coins-=price; SAVE.owned[id]=1; SAVE.equip[shopTab]=id; persist(); sfx("coin",-4); sfx("crowd_cheer",-12); buzz(HAPTIC.win); toast(it[2]==="boss"?T("KYA?! Tumne sach mein le liya?! Ye cheating hai! 😱"):`${T(it[1])} is yours!`,it[2]==="boss"?3500:2200); checkCollection(); renderShop();
 };
 $("shopAd").onclick=()=>{ if(adsLeft()<=0) return; const b=$("shopAd"); b.disabled=true;
   coinAd().then(ok=>{ if(ok){ adsLeft(); SAVE.ads.n++; addCoins(EARN.adFree,"thanks for watching"); } renderShop(); }); };
@@ -2177,6 +2203,9 @@ function checkDaily(){
 }
 // ---------------- Language: Hinglish (Indian version) or English (global). Only dialogue changes; the UI is already English.
 const EN={
+  "MERA HAI! NO TOUCH":"MINE! NO TOUCHING",
+  "Haath mat lagana! Mera racket hai. Rate? 10,000. Final. 😤":"Hands off! That's MY racket. Price? 10,000. Final. 😤",
+  "KYA?! Tumne sach mein le liya?! Ye cheating hai! 😱":"WHAT?! You actually bought it?! That's cheating! 😱",
   "Beta, tumse na ho payega!":"Kiddo, you just can't do it!","Point mera, court mera!":"My point, my court!","Itna slow? Ghar jao, beta!":"That slow? Go home, kiddo!",
   "Chal, ₹50 nikaal!":"Come on, hand over ₹50!","Aunty se panga? Galat kiya!":"Messing with Aunty? Big mistake!","Yeh gully meri hai, beta!":"This gully is mine, kiddo!",
   "Arre! Yeh toh fluke tha!":"Hey! That was a fluke!","Hmph! Abhi toh shuru hua hai.":"Hmph! I'm only getting started.","Dekh lungi tujhe!":"I'll get you for this!",
@@ -2296,7 +2325,7 @@ function renderMap(){
   let lit=`M${pts[0][0]},${pts[0][1]+120} L${pts[0][0]},${pts[0][1]}`;
   for(let i=1;i<=cur;i++){const a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2; lit+=` C${a[0]},${my} ${b[0]},${my} ${b[0]},${b[1]}`;}
   let html=mapScene(W,pts,d,lit);
-  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a-0.6.2/kunicka-idle.png" alt=""></span><span class="plate"><span class="nm">KUNICKA HQ</span><span class="st">FINAL BOSS</span></span></button>`;
+  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a-0.6.3/kunicka-idle.png" alt=""></span><span class="plate"><span class="nm">KUNICKA HQ</span><span class="st">FINAL BOSS</span></span></button>`;
   STORY.forEach((c,i)=>{
     const open=isOpen(i), done=isDone(i), n=matchStages(i).length;
     const cls=["node", open?"":"locked", i===cur&&open?"cur":"", i===selected?"sel":""].join(" ");
@@ -2309,7 +2338,7 @@ function renderMap(){
     html+=`<button class="${cls}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" data-ch="${i}" aria-label="Chapter ${i+1}, ${c.title}">
       ${chip}<span class="disc" style="background-image:url(${COURTS[c.court].img})">${open?"":LOCK_SVG}${bossImg?`<span class="boss"><img src="${bossImg}" alt=""></span>`:""}</span><span class="plate"><span class="nm">${c.title}</span><span class="st">${st}</span></span></button>`;
   });
-  html+=`<img class="avatar" src="a-0.6.2/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
+  html+=`<img class="avatar" src="a-0.6.3/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
   path.innerHTML=html;
   updateMapInfo();
   // Bring the current chapter into view.
@@ -2369,7 +2398,7 @@ function chapterWon(ch){
 // ---------------- Story panel
 function showPanel(img){
   show("panelV");
-  const el=$("panelImg"), tx=$("panelTx"); panelNow=img; tx.innerHTML=""; el.classList.remove("in"); tx.classList.remove("in"); el.src=`a-0.6.2/${img}.webp`; void el.offsetWidth; el.classList.add("in"); tx.classList.add("in"); renderPanelTx();
+  const el=$("panelImg"), tx=$("panelTx"); panelNow=img; tx.innerHTML=""; el.classList.remove("in"); tx.classList.remove("in"); el.src=`a-0.6.3/${img}.webp`; void el.offsetWidth; el.classList.add("in"); tx.classList.add("in"); renderPanelTx();
   sfx("page"); panelReadyAt=performance.now()+450;
 }
 let panelReadyAt=0;
