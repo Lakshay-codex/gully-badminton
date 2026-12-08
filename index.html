@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gully Badminton</title>
-<link rel="icon" href="a-0.6.1/icon.png">
+<link rel="icon" href="a-0.6.2/icon.png">
 <style>
 /* Layout: one full-screen canvas (the court) with the HUD drawn on it; menu, chapter map, pre-match,
    story panels and result are full-screen layers over it. One dark arcade look from the owner's art pack. */
-@font-face{font-family:"Bungee";src:url("a-0.6.1/Bungee-Regular.ttf") format("truetype");font-display:block}
-@font-face{font-family:"Fredoka";src:url("a-0.6.1/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
+@font-face{font-family:"Bungee";src:url("a-0.6.2/Bungee-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Fredoka";src:url("a-0.6.2/Fredoka.ttf") format("truetype");font-weight:300 700;font-display:block}
 :root{
   --ink:#1B1230; --panel:#1a1230; --edge:#3b2d6e; --night:#2a1650; --violet:#5b2aa8;
   --pink:#FF3D8B; --lime:#C6FF3D; --blue:#3DD6FF; --purple:#7B3FE4; --yellow:#FFC83D; --gold:#F5A623; --teal:#14C6B5;
@@ -78,7 +78,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .topbar .sp{flex:1}
 #mapScroll{flex:1;position:relative}
 #path{position:relative;margin:0 auto;width:100%;max-width:420px;height:880px}
-#path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#path>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer}
 .node .disc{width:96px;height:96px;border-radius:50%;border:5px solid var(--ink);background-size:cover;background-position:50% 45%;
   box-shadow:0 6px 0 rgba(0,0,0,.35);position:relative}
@@ -177,7 +177,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
 /* ---------- first-time story intro */
 #intro{background:var(--ink);cursor:pointer}
-#intro .bg{position:absolute;inset:0;background:url(a-0.6.1/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
+#intro .bg{position:absolute;inset:0;background:url(a-0.6.2/court-colony.webp) center 40%/cover;filter:brightness(.85);transition:filter .5s}
 #intro.b2 .bg,#intro.b3 .bg{filter:brightness(.4) saturate(2) hue-rotate(300deg)}
 #intro .hero{position:absolute;left:50%;bottom:28%;height:30%;max-height:300px;transform:translateX(-50%);transition:transform .5s,opacity .4s;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
 #intro.b1 .hero{animation:hop .55s ease-in-out infinite alternate}
@@ -245,7 +245,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 #shock .dadi.blessed img{transform:scale(1.25) rotate(-8deg)}
 /* ---------- ending: Kunicka Airlines + the scout */
 #ending{background:var(--ink);overflow:hidden;cursor:pointer}
-#ending .bg{position:absolute;inset:0;background:url(a-0.6.1/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
+#ending .bg{position:absolute;inset:0;background:url(a-0.6.2/court-winter.webp) center 40%/cover;filter:brightness(.75);transition:filter .8s}
 #ending.e5 .bg,#ending.e6 .bg{filter:brightness(.12) saturate(.4)}
 #ending .ka{position:absolute;left:50%;bottom:30%;height:38%;max-height:360px;transform:translateX(-50%);transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .4s;filter:drop-shadow(0 0 20px rgba(255,61,139,.7))}
 #ending.e1 .ka{animation:stomp .28s ease-in-out infinite alternate}
@@ -458,6 +458,140 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .ptip{display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:8px 10px;text-align:left}
 .ptip span{flex:none;background:var(--blue);border:2px solid var(--ink);border-radius:8px;padding:4px 6px;font:400 11px/1 var(--display)}
 .ptip b{font:600 13px/1.3 var(--body)}
+/* ---- animated menu (lobby) ---- */
+#menu{background:#2a1650}
+.mbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mrays{position:absolute;left:50%;top:24%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background-size:100% 100%;animation:mspin 90s linear infinite;will-change:transform}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.kite{position:absolute;width:54px;animation:ksway 4.5s ease-in-out infinite;transform-origin:50% 0}
+.kite.k1{left:6%;top:13%} .kite.k2{right:7%;top:30%;width:42px;animation-duration:5.6s;animation-delay:-2s}
+@keyframes ksway{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(8deg) translateY(10px)}}
+.mfly{position:absolute;left:-40px;top:22%;width:30px;opacity:0}
+.mfly.go{animation:mfly 2.4s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes mfly{0%{opacity:1;transform:translate(0,40px) rotate(0)}50%{transform:translate(55vw,-50px) rotate(380deg)}100%{opacity:1;transform:translate(115vw,30px) rotate(760deg)}}
+.mummy{position:absolute;left:10px;top:76px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:6px 10px;font:700 13px/1.2 var(--body);box-shadow:0 3px 0 var(--ink);transform:rotate(-4deg) scale(0);transform-origin:0 100%;z-index:3}
+.mummy b{color:var(--pink);font-family:var(--display);font-weight:400}
+.mummy.on{animation:mpop 3s ease forwards}
+@keyframes mpop{0%{transform:rotate(-4deg) scale(0)}10%{transform:rotate(-4deg) scale(1.08)}16%,85%{transform:rotate(-4deg) scale(1)}100%{transform:rotate(-4deg) scale(0)}}
+#menu .logo{animation:lbob 3.2s ease-in-out infinite}
+@keyframes lbob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-6px)}}
+#menu .wrap{min-height:100%;box-sizing:border-box;margin:0 auto}
+#menu .wrap>*{flex-shrink:0}
+.yard{position:relative;height:128px;margin-top:auto;flex:none}
+.yard .ground{position:absolute;left:-16px;right:-16px;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#3b2d6e 0 46px,#33265f 46px 92px);border-top:3px solid #1B1230}
+.kid{position:absolute;bottom:14px;left:0;width:78px;height:104px;cursor:pointer;background:none;border:0;padding:0}
+.kid .kbody{position:absolute;inset:0;transform-origin:50% 100%}
+.kid .kbody img{width:78px;height:104px;object-fit:contain;display:block}
+.kid.walk .kbody{animation:kwalk .42s ease-in-out infinite}
+@keyframes kwalk{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.kid .kshut{position:absolute;width:22px;left:58px;top:-6px;opacity:0}
+.kid.t-juggle .kshut{animation:kjug .5s ease-in-out 4;opacity:1}
+@keyframes kjug{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-46px) rotate(180deg)}}
+.kid.t-spin .kbody{animation:kspin .9s ease-in-out}
+@keyframes kspin{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-40px) rotate(200deg)}70%{transform:translateY(-20px) rotate(360deg)}100%{transform:translateY(0) rotate(360deg)}}
+.kid.t-dance .kbody{animation:kdance .35s ease-in-out 6}
+@keyframes kdance{0%,100%{transform:rotate(-10deg) translateX(-3px)}50%{transform:rotate(10deg) translateX(3px)}}
+.kid.t-trip .kbody{animation:ktrip 1.6s ease-in-out}
+@keyframes ktrip{0%{transform:rotate(0)}20%,60%{transform:rotate(-85deg) translateX(-10px)}80%{transform:rotate(8deg) translateY(-12px)}100%{transform:rotate(0)}}
+.kid.t-wave .kbody{animation:kwave .5s ease-in-out 3}
+@keyframes kwave{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.04,.96)}}
+.kid.t-smash .kbody{animation:ksmash .8s ease-out}
+@keyframes ksmash{0%{transform:translateY(0)}35%{transform:translateY(-34px) rotate(-12deg)}55%{transform:translateY(-30px) rotate(14deg)}100%{transform:translateY(0)}}
+.kid.t-smash .kshut{opacity:1;animation:kzoom .8s ease-in forwards}
+@keyframes kzoom{0%,40%{transform:translate(0,0)}100%{transform:translate(160px,-130px) rotate(540deg);opacity:0}}
+.kbub{position:absolute;bottom:128px;left:0;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:4px 8px;font:700 13px/1 var(--body);white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.kbub.on{opacity:1;transform:translateY(0)}
+/* ---- story map, redesigned ---- */
+#map{background:linear-gradient(180deg,#140a30 0%,#24104a 30%,#3a1d72 70%,#4b2391 100%)}
+.shead .pill{margin-left:auto;font:400 14px/1 var(--display);padding:8px 12px;color:var(--fg)}
+#path{height:960px}
+#path .scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tw{animation:twk 2.6s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.25}50%{opacity:1}}
+.bulb{animation:twk 1.4s ease-in-out infinite}
+.snow{animation:fall 6s linear infinite}
+@keyframes fall{0%{transform:translateY(-30px);opacity:0}15%{opacity:.9}100%{transform:translateY(110px);opacity:0}}
+.beam{transform-box:fill-box;transform-origin:50% 100%;animation:beam 5s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.node .plate{display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(27,18,48,.92);border:3px solid var(--ink);border-radius:12px;padding:6px 10px 5px;box-shadow:0 3px 0 rgba(0,0,0,.35);margin-top:2px}
+.node .nm{text-shadow:none;-webkit-text-stroke:0}
+.node .st{display:flex;align-items:center;gap:4px}
+.node .st i{font-style:normal;letter-spacing:1px}
+.node .boss{position:absolute;right:-10px;bottom:-6px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.node .boss img{width:150%;margin:-6% 0 0 -25%;display:block}
+.node.locked .disc{filter:grayscale(.85) brightness(.5)}
+.node.locked .disc::after{content:none}
+.node .lock{position:absolute;left:50%;top:50%;width:42px;height:46px;transform:translate(-50%,-55%);filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.node.locked .boss{background:#3a2a66}
+.node.locked .boss img{filter:brightness(0);opacity:.75}
+.node.locked .boss::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:400 20px/1 var(--display);color:var(--yellow)}
+.node.locked .plate{opacity:.9}
+.node.cur .disc::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:4px solid var(--lime);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.node.shake{animation:nshake .4s}
+@keyframes nshake{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% - 6px),-50%)}75%{transform:translate(calc(-50% + 6px),-50%)}}
+.hq .disc{box-shadow:0 0 0 5px var(--ink),0 0 40px 10px rgba(255,61,139,.45)}
+/* ---- Vartu coins + shop ---- */
+.vc{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.coinpill{cursor:pointer;color:var(--fg);border-color:var(--lime)}
+.coinpill b{font-variant-numeric:tabular-nums}
+.coinpill.bump{animation:cbump .5s}
+@keyframes cbump{40%{transform:scale(1.18)}}
+#shop{background:#2a1650}
+.shead .coinpill{margin-left:auto;font:700 15px/1 var(--body)}
+.sbody.shopb{padding:14px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+.adcard{display:flex;align-items:center;gap:12px;background:var(--lime);color:var(--ink);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px;font:inherit;text-align:left;cursor:pointer;width:100%}
+.adcard .tv{font-size:30px}
+.adcard b{display:block;font:400 17px/1.1 var(--display)}
+.adcard small{display:block;font:600 13px/1.3 var(--body);margin-top:3px}
+.adcard[disabled]{background:#cfc6ea;cursor:default;box-shadow:0 5px 0 rgba(27,18,48,.6)}
+.stabs{display:flex;gap:6px;background:var(--ink);border-radius:14px;padding:4px}
+.stabs button{flex:1;border:0;border-radius:10px;background:none;color:#cfc6ea;font:700 13px/1 var(--body);padding:10px 2px;cursor:pointer}
+.stabs button.on{background:var(--yellow);color:var(--ink)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:8px;display:flex;flex-direction:column;gap:6px;position:relative}
+.item.eq{outline:4px solid var(--lime);outline-offset:-1px}
+.item .art{height:86px;border-radius:10px;border:2px solid var(--ink);display:grid;place-items:center;font-size:38px;position:relative;overflow:hidden;
+  background:repeating-linear-gradient(135deg,var(--c) 0 12px,color-mix(in srgb,var(--c) 75%,#fff) 12px 24px)}
+.item .art img{width:46px}
+.item .ph{position:absolute;left:0;right:0;bottom:0;background:rgba(27,18,48,.85);color:#fff;font:700 9px/1 var(--body);letter-spacing:.06em;padding:4px 0;text-align:center}
+.item .tier{position:absolute;top:12px;left:12px;font:400 9px/1 var(--display);padding:3px 6px;border-radius:6px;border:2px solid var(--ink);color:var(--ink);z-index:1}
+.t-common{background:#e9e3ff}.t-rare{background:var(--blue)}.t-epic{background:#c38bff}.t-legend{background:var(--yellow)}.t-starter{background:#fff}
+.item .nm{font:700 14px/1.15 var(--body);min-height:32px}
+.item .buy{border:3px solid var(--ink);border-radius:12px;background:var(--yellow);color:var(--ink);font:400 14px/1 var(--display);padding:9px 4px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.item .buy.poor{background:#e4ddf5;color:#7a6f99}
+.item .buy.sure{background:var(--pink);color:#fff}
+.item .buy.own{background:var(--blue)}
+.item .buy.on{background:var(--lime);cursor:default}
+.item .buy.lock{background:#e4ddf5;color:#5b4f80;font:700 12px/1.1 var(--body)}
+.shopnote{text-align:center;font:600 13px/1.4 var(--body);color:#c9bfe8;margin:0}
+#resCoins{display:flex;align-items:center;gap:10px;background:var(--ink);border:3px solid var(--lime);border-radius:16px;padding:10px 12px;color:var(--fg)}
+#resCoins .amt{font:400 22px/1 var(--display);display:flex;align-items:center;gap:6px}
+#resCoins small{display:block;font:600 12px/1.3 var(--body);color:#c9bfe8;margin-top:3px}
+#resCoins .grow{flex:1}
+#dblBtn{border:3px solid var(--ink);border-radius:12px;background:var(--lime);color:var(--ink);font:400 13px/1.1 var(--display);padding:8px 10px;cursor:pointer;box-shadow:0 3px 0 #000;white-space:nowrap}
+#dblBtn[disabled]{background:#cfc6ea;box-shadow:none}
+#daily{background:rgba(20,10,40,.8);align-items:center;justify-content:center;z-index:20}
+#daily .dlg h2{color:var(--pink)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 12px}
+.days div{border:3px solid var(--ink);border-radius:10px;background:#efeaff;color:var(--ink);padding:6px 2px;font:700 11px/1.2 var(--body);text-align:center}
+.days div b{display:flex;align-items:center;justify-content:center;gap:2px;font:400 14px/1 var(--display);margin-top:3px}
+.days div.got{background:#cfc6ea;opacity:.7}
+.days div.today{background:var(--yellow);transform:scale(1.06);box-shadow:0 3px 0 var(--ink)}
+.days div.big{grid-column:span 2}
+.mtop .starpill{white-space:nowrap;padding:6px 10px}
+@media (max-width:380px){.mtop{gap:6px}.mtop .starpill{padding:5px 8px;font-size:14px}}
+/* ---- English overlay on story panels ---- */
+#panelTx{position:absolute;pointer-events:none;z-index:1}
+#panelTx.in{animation:slidein .5s cubic-bezier(.34,1.56,.64,1) both}
+.ptx{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:0 1.5%;color:#1B1230;
+  font:600 calc(var(--pw,360px)*.032)/1.2 var(--body);border-radius:calc(var(--pw,360px)*.018);overflow:hidden}
+.ptx span{display:block;max-width:100%}
+.ptx.k-y{font:400 calc(var(--pw,360px)*.04)/1.1 var(--display);border-radius:2px}
+.ptx.k-c,.ptx.k-o{font-size:calc(var(--pw,360px)*.026);justify-content:flex-start;text-align:left;border-radius:4px}
+.ptx.k-c b{display:block;font:400 calc(var(--pw,360px)*.03)/1.1 var(--display)}
+.ptx.k-k{color:#FFC83D;font-style:italic;font-size:calc(var(--pw,360px)*.026)}
+#pre .oppimg{top:max(15%,136px);height:min(62%,calc(100% - 140px))} /* keep the boss face below the name + stage tag */
 </style>
 
 <div id="stage">
@@ -466,7 +600,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
     <div class="sbox">
       <div class="glow"></div>
       <div class="slash s1"></div><div class="slash s2"></div><div class="slash s3"></div>
-      <img class="shut" src="a-0.6.1/shuttle.png" alt="">
+      <img class="shut" src="a-0.6.2/shuttle.png" alt="">
       <div class="word w1" id="spW1"></div><div class="word w2" id="spW2"></div>
       <div class="tag">GAMES</div>
       <div class="spark k1"></div><div class="spark k2"></div><div class="spark k3"></div><div class="spark k4"></div>
@@ -481,29 +615,38 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
   <!-- MENU -->
   <div class="layer scroll gutter" id="menu">
+    <div class="mbg" aria-hidden="true">
+      <div class="mrays" id="mRays"></div>
+      <svg class="kite k1" viewBox="0 0 60 110"><path d="M30 2 L56 34 L30 70 L4 34 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="3" stroke-linejoin="round"/><path d="M30 2 L30 70 M4 34 L56 34" stroke="#1B1230" stroke-width="2"/><path d="M30 70 q-8 10 0 18 q8 8 0 18" fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg class="kite k2" viewBox="0 0 60 110"><path d="M30 2 L56 34 L30 70 L4 34 Z" fill="#3DD6FF" stroke="#1B1230" stroke-width="3" stroke-linejoin="round"/><path d="M30 2 L30 70 M4 34 L56 34" stroke="#1B1230" stroke-width="2"/><path d="M30 70 q8 10 0 18 q-8 8 0 18" fill="none" stroke="#FFC83D" stroke-width="3" stroke-linecap="round"/></svg>
+      <img class="mfly" id="mFly" src="a-0.6.2/shuttle.png" alt="">
+    </div>
+    <div class="mummy" id="mMummy" aria-live="polite" data-tr><b>MUMMY:</b> Khana taiyaar hai!</div>
     <div class="bunting" id="bunting" aria-hidden="true"></div>
     <div class="wrap">
       <div class="mtop">
         <div class="starpill"><span>★</span><b id="mStars">0 / 0</b></div>
+        <button class="starpill coinpill" id="mCoins" aria-label="Vartu coins: open the shop"><svg class="vc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#FFC83D" stroke="#1B1230" stroke-width="2.4"/><path d="M9 5.5 L23 5.5 L19 19 h-6 Z" fill="#fff" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6 l1.3 12.5 M18.5 6 l-1.3 12.5" stroke="#1B1230" stroke-width="1.3"/><path d="M11.5 19.5 h9 a4.5 4.5 0 0 1 -9 0 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/></svg><b id="mCoinN">0</b></button>
         <span class="grow"></span>
         <button class="sq mlime" id="sndQuick" aria-label="Sound on"></button>
         <button class="sq mblue qmark" id="howBtn" aria-label="How to play">?</button>
         <button class="sq myellow" id="setBtn" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       </div>
-      <img class="logo" src="a-0.6.1/logo.png" alt="Gully Badminton">
+      <img class="logo" src="a-0.6.2/logo.png" alt="Gully Badminton">
       <p class="tag">Kunicka Aunty took every court in the gully.<br>Win them back.</p>
       <div class="hero" aria-hidden="true">
-        <img class="peek" src="a-0.6.1/kunicka-idle.png" alt="">
+        <img class="peek" src="a-0.6.2/kunicka-idle.png" alt="">
         <div class="bubble" id="mBubble">This gully is MINE, beta!</div>
       </div>
-      <button class="story-btn" id="storyBtn"><img src="a-0.6.1/char-dboy.png" alt=""><div class="sinfo"><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span><div class="prog"><span class="trk"><i id="storyBar"></i></span><em id="storyCount">0 / 5</em></div><strong id="storyGo">▶ PLAY</strong></div></button>
+      <button class="story-btn" id="storyBtn"><img src="a-0.6.2/char-dboy.png" alt=""><div class="sinfo"><b>STORY MODE</b><span id="storySub">Chapter 1 · Colony Lane</span><div class="prog"><span class="trk"><i id="storyBar"></i></span><em id="storyCount">0 / 5</em></div><strong id="storyGo">▶ PLAY</strong></div></button>
       <div class="tiles">
         <button class="tile tpink" id="quickBtn"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFC83D" stroke="#1B1230" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span><b>QUICK MATCH</b><small>90 sec vs anyone</small></span></button>
-        <button class="tile tblue" id="surviveBtn"><img src="a-0.6.1/shuttle.png" alt=""><span><b>PRACTICE</b><small>No timer, no pressure</small></span></button>
+        <button class="tile tblue" id="surviveBtn"><img src="a-0.6.2/shuttle.png" alt=""><span><b>PRACTICE</b><small>No timer, no pressure</small></span></button>
       </div>
       <div class="news"><span>GULLY NEWS</span><b id="mNews"></b></div>
       <div class="sig bigsig">Made with <span>❤</span> by MajorBeast</div>
       <small class="ver" id="mVer"></small>
+      <div class="yard" id="yard"><div class="ground"></div></div>
     </div>
   </div>
 
@@ -520,6 +663,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <p class="sh">GAMEPLAY</p>
       <div class="scard">
         <div class="srow"><span>Controls</span><div class="seg sseg" id="ctl" role="group" aria-label="Controls"><button data-v="swipe" aria-pressed="true">Swipe</button><button data-v="tap" aria-pressed="false">Tap only</button></div></div>
+        <div class="srow"><span>Language</span><div class="seg sseg" id="lng" role="group" aria-label="Game language"><button data-v="en" aria-pressed="false">English</button><button data-v="hi" aria-pressed="false">Hinglish</button></div></div>
         <div class="srow"><span>Level</span><div class="seg sseg" id="lvl" role="group" aria-label="Quick match level"><button data-v="0" aria-pressed="false">Easy</button><button data-v="1" aria-pressed="true">Medium</button><button data-v="2" aria-pressed="false">Hard</button></div></div>
       </div>
       <p class="sh">HELP</p>
@@ -569,7 +713,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <div class="layer scroll" id="credits" hidden>
     <div class="shead"><button class="sq back" id="credBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>CREDITS</h1></div>
     <div class="sbody">
-      <div class="clogo"><img src="a-0.6.1/logo.png" alt="Gully Badminton"><span id="cVer"></span><b>A MAJORBEAST GAME</b></div>
+      <div class="clogo"><img src="a-0.6.2/logo.png" alt="Gully Badminton"><span id="cVer"></span><b>A MAJORBEAST GAME</b></div>
       <p class="sh">THE CREW</p>
       <div class="scard">
         <div class="crow"><span>Game, story &amp; art direction</span><b>MajorBeast</b></div>
@@ -589,9 +733,29 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   </div>
 
   <!-- CONFIRM (reset progress / leave the game) -->
+  <div class="layer" id="shop" hidden>
+    <div class="shead"><button class="sq back" id="shopBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>SHOP</h1><span class="starpill coinpill" id="shopCoins"><svg class="vc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#FFC83D" stroke="#1B1230" stroke-width="2.4"/><path d="M9 5.5 L23 5.5 L19 19 h-6 Z" fill="#fff" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6 l1.3 12.5 M18.5 6 l-1.3 12.5" stroke="#1B1230" stroke-width="1.3"/><path d="M11.5 19.5 h9 a4.5 4.5 0 0 1 -9 0 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/></svg><b id="shopCoinN">0</b></span></div>
+    <div class="scroll" style="flex:1"><div class="sbody shopb">
+      <button class="adcard" id="shopAd"><span class="tv">📺</span><span><b id="shopAdT"></b><small id="shopAdS"></small></span></button>
+      <div class="stabs" id="shopTabs" role="tablist"><button data-t="racket">Rackets</button><button data-t="shuttle">Shuttles</button><button data-t="look">Looks</button><button data-t="celebrate">Cheers</button></div>
+      <div class="sgrid" id="shopGrid"></div>
+      <p class="shopnote">Everything here is earned with Vartu coins from playing. No real money, ever.</p>
+      <div class="sig">Made with <span>❤</span> by MajorBeast</div>
+    </div></div>
+  </div>
+
+  <div class="layer" id="daily" hidden>
+    <div class="dlg" role="dialog" aria-labelledby="dayT">
+      <div class="dface"><img src="a-0.6.2/char-dboy.png" alt=""></div>
+      <h2 id="dayT">DAILY REWARD</h2><p id="dayTxt"></p>
+      <div class="days" id="dayGrid"></div>
+      <button class="big-btn lime" id="dayBtn">COLLECT</button>
+    </div>
+  </div>
+
   <div class="layer" id="confirm" hidden>
     <div class="dlg" role="dialog" aria-labelledby="cfT">
-      <div class="dface"><img src="a-0.6.1/kunicka-idle.png" alt="Kunicka Aunty"></div>
+      <div class="dface"><img src="a-0.6.2/kunicka-idle.png" alt="Kunicka Aunty"></div>
       <h2 id="cfT"></h2><p id="cfP"></p><p class="dq" id="cfQ"></p>
       <button class="big-btn lime" id="cfSafe"></button>
       <button class="dno" id="cfDanger"></button>
@@ -601,30 +765,30 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- FIRST-TIME STORY INTRO -->
   <div class="layer" id="intro" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a-0.6.1/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-winter.webp)"></span></div>
-    <img class="aunty" src="a-0.6.1/kunicka-idle.png" alt="Kunicka Aunty">
-    <img class="hero" src="a-0.6.1/char-dboy.png" alt="">
+    <div class="courts"><span class="c" style="background-image:url(a-0.6.2/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-winter.webp)"></span></div>
+    <img class="aunty" src="a-0.6.2/kunicka-idle.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.6.2/char-dboy.png" alt="">
     <div id="introCap"></div>
     <button class="big-btn" id="introGo" hidden>LEARN TO PLAY ▶</button>
     <button class="skip" id="introSkip">Skip ›</button>
   </div>
 
   <!-- OPPONENT PICKER (Quick match / Practice) -->
-  <div class="layer scroll gutter" id="pick" hidden>
-    <div class="wrap">
-      <div class="topbar"><button class="sq" id="pickBack" aria-label="Back to menu">←</button><h2 id="pickTitle">QUICK MATCH</h2></div>
+  <div class="layer" id="pick" hidden>
+    <div class="shead"><button class="sq back" id="pickBack" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="pickTitle">QUICK MATCH</h1></div>
+    <div class="scroll gutter" style="flex:1"><div class="wrap" style="padding-top:14px">
       <p class="sub" id="pickSub">Choose your opponent</p>
       <div id="pickList" style="display:flex;flex-direction:column;gap:14px"></div>
       <div class="sig">Made with <span>❤</span> by MajorBeast</div>
-    </div>
+    </div></div>
   </div>
 
   <!-- KUNICKA CHANGES THE RULES -->
   <div class="layer scroll gutter" id="shock" hidden>
     <div class="wrap">
-      <img class="ka" src="a-0.6.1/kunicka-windup.png" alt="Kunicka Aunty">
+      <img class="ka" src="a-0.6.2/kunicka-windup.png" alt="Kunicka Aunty">
       <h2>SHE CHANGED<br>THE RULES!</h2>
-      <div class="dadi" id="shockDadi"><img src="a-0.6.1/char-dadi.png" alt="Dadi"><p>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”<small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
+      <div class="dadi" id="shockDadi"><img src="a-0.6.2/char-dadi.png" alt="Dadi"><p><span data-tr>“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”</span><small>Dadi warned you: Kunicka has never won a fair match.</small></p></div>
       <div class="thumbs">
         <div class="l"><b>YOU</b><em>👍</em>Drag anywhere to RUN to the ring</div>
         <div class="r"><b>YOUR PLAYER</b><em>🏸</em>Hits back by himself, in your story style</div>
@@ -638,7 +802,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- ENDING (after beating Kunicka) -->
   <div class="layer" id="ending" hidden>
     <div class="bg"></div>
-    <div class="courts"><span class="c" style="background-image:url(a-0.6.1/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.1/court-winter.webp)"></span></div>
+    <div class="courts"><span class="c" style="background-image:url(a-0.6.2/court-colony.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-rooftop.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-wedding.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-hostel.webp)"></span><span class="c" style="background-image:url(a-0.6.2/court-winter.webp)"></span></div>
     <div class="trail"></div>
     <svg class="plane" viewBox="0 0 400 160" aria-label="Kunicka Airlines plane">
       <path d="M60 70 L150 10 L185 10 L150 70 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
@@ -649,8 +813,8 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <text x="200" y="110" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="19" fill="#fff" stroke="#1B1230" stroke-width="1">KUNICKA AIRLINES</text>
       <path d="M120 112 L210 150 L245 150 L195 112 Z" fill="#c42a6b" stroke="#1B1230" stroke-width="6" stroke-linejoin="round"/>
     </svg>
-    <img class="ka" src="a-0.6.1/kunicka-windup.png" alt="Kunicka Aunty">
-    <img class="hero" src="a-0.6.1/char-dboy.png" alt="">
+    <img class="ka" src="a-0.6.2/kunicka-windup.png" alt="Kunicka Aunty">
+    <img class="hero" src="a-0.6.2/char-dboy.png" alt="">
     <svg class="scout" viewBox="0 0 200 400" aria-label="A mysterious National Team scout">
       <defs><filter id="rim"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#C6FF3D" flood-opacity=".9"/></filter></defs>
       <g filter="url(#rim)" fill="#0b0716">
@@ -685,11 +849,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 
   <!-- CHAPTER MAP -->
   <div class="layer" id="map" hidden>
-    <div class="topbar gutter">
-      <button class="sq" id="mapBack" aria-label="Back to menu">←</button>
-      <div class="sp"></div>
-      <span class="pill"><span class="star">★</span><span id="starTotal">0 stars</span></span>
-    </div>
+    <div class="shead"><button class="sq back" id="mapBack" aria-label="Back to menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>STORY</h1><span class="pill"><span class="star">★</span><span id="starTotal">0 stars</span></span></div>
     <div class="scroll" id="mapScroll"><div id="path"></div></div>
     <div class="mapfoot gutter">
       <div id="mapInfo"></div>
@@ -701,13 +861,13 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- PRE-MATCH -->
   <div class="layer" id="pre" hidden>
     <div class="split">
-      <img class="oppimg" id="preOpp" src="a-0.6.1/char-uncle.png" alt="">
-      <img class="youimg" src="a-0.6.1/char-dboy.png" alt="">
+      <img class="oppimg" id="preOpp" src="a-0.6.2/char-uncle.png" alt="">
+      <img class="youimg" src="a-0.6.2/char-dboy.png" alt="">
       <div class="oppname" id="preName">SMASH UNCLE</div>
       <div class="stagename" id="preStage">Chapter 1 · Match 1 of 3</div>
       <div class="vs">VS</div>
       <div class="you">YOU</div>
-      <button class="sq back" id="preBack" aria-label="Back">←</button>
+      <button class="sq back" id="preBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     </div>
     <div class="cards gutter">
       <div class="card"><h3>🧠 BOSS TELL</h3><p id="preTell"></p></div>
@@ -721,6 +881,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <!-- STORY PANEL -->
   <div class="layer" id="panelV" hidden>
     <img id="panelImg" alt="Story panel">
+    <div id="panelTx" aria-hidden="true"></div>
     <div class="hint">Tap to continue</div>
   </div>
 
@@ -747,9 +908,10 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <div id="resMid">
         <div id="resBadge"><b id="resName">"GULLY KA SHER"</b><small>Your title for this match</small></div>
         <div id="resSay"></div>
-        <img id="resImg" src="a-0.6.1/char-uncle.png" alt="">
+        <img id="resImg" src="a-0.6.2/char-uncle.png" alt="">
       </div>
-      <div id="resHeckle" hidden><img src="a-0.6.1/kunicka-idle.png" alt=""><p><b>"Hmph. Fixed match."</b><small>Kunicka Aunty, from the sidelines</small></p></div>
+      <div id="resHeckle" hidden><img src="a-0.6.2/kunicka-idle.png" alt=""><p><b>"Hmph. Fixed match."</b><small>Kunicka Aunty, from the sidelines</small></p></div>
+      <div id="resCoins" hidden><span><span class="amt"><svg class="vc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#FFC83D" stroke="#1B1230" stroke-width="2.4"/><path d="M9 5.5 L23 5.5 L19 19 h-6 Z" fill="#fff" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6 l1.3 12.5 M18.5 6 l-1.3 12.5" stroke="#1B1230" stroke-width="1.3"/><path d="M11.5 19.5 h9 a4.5 4.5 0 0 1 -9 0 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/></svg><b id="resCoinN">+0</b></span><small id="resCoinWhy"></small></span><span class="grow"></span><button id="dblBtn">🎬 DOUBLE IT</button></div>
       <div class="statcard" id="resStats"></div>
       <div id="hintBox" hidden><button class="btn" id="hintBtn">🎬 Watch an ad · get a hint<small>how to beat Kunicka</small></button><p id="hintText" hidden></p></div>
       <div class="resbtns"><button class="sqbig" id="retryBtn" aria-label="Play this match again">↻</button><button class="big-btn" id="nextBtn">NEXT MATCH ▶</button></div>
@@ -887,35 +1049,35 @@ const BOSS = { buntyWarn: 1.0, buntyWobble: 1.5, buntySpeed: 1.25, buntyPose: 1.
 
 // ============================================================ Opponents, courts, story (same as scripts/story.gd)
 const OPPS = {
-  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a-0.6.1/kunicka-idle.png", feet:[300,760], body:700,
+  aunty: { short:"AUNTY", tag:"KUNICKA AUNTY", color:PINK, special:"HARSH PUNISHMENT!", img:"auntyIdle", src:"a-0.6.2/kunicka-idle.png", feet:[300,760], body:700,
     tell:"Her HARSH PUNISHMENT comes after a 1-second wind-up, swerves once at 1.6× speed and is worth 2 points. Hit it with perfect timing and she runs out of breath.",
     tellPlain:"Aunty hits deep and smart. Watch the label above her head: it shows her next shot.",
     sayWin:"This is not over! No refunds… EVER!", sayLose:"₹50 per game, beta. Pay up!" },
-  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a-0.6.1/char-uncle.png", feet:[300,730], body:680,
+  uncle: { short:"UNCLE", tag:"SMASH UNCLE", color:PINK, special:"JUMPING SMASH!", img:"uncle", src:"a-0.6.2/char-uncle.png", feet:[300,730], body:680,
     tell:"Uncle smashes every high ball. Keep it low with drops and drives. After his JUMPING SMASH he is frozen for a second: put the return away.",
     tellPlain:"Uncle smashes every high ball. Keep it low: use drops and drives.",
     sayWin:"Arre! My knees were not ready!", sayLose:"Go home, beta. Uncle is still king." },
-  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a-0.6.1/char-dadi.png", feet:[300,730], body:680,
+  dadi: { short:"DADI", tag:"DADI", color:LIME, special:"BLESSING DROP!", img:"dadi", src:"a-0.6.2/char-dadi.png", feet:[300,730], body:680,
     tell:"Dadi's BLESSING DROP dies just over the net, so move up early. Your return floats up high: be ready for her smash next.",
     tellPlain:"Dadi never misses a soft shot. Make her run with drives into the corners.",
     sayWin:"Shabash, beta! Now find my glasses.", sayLose:"Dadi has played since 1962." },
 };
-OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a-0.6.1/bunty-idle.png", feet:[300,760], body:700,
+OPPS.bunty = { short:"BUNTY", tag:"DJ BUNTY", color:BLUE, special:"BASS DROP!", img:"buntyIdle", src:"a-0.6.2/bunty-idle.png", feet:[300,760], body:700,
   tex:{idle:"buntyIdle", windup:"buntyWindup", smash:"buntySmash"},
   tell:"\"HAATH UPAR!\" = Bass Drop in 1 s. The shuttle wobbles: watch its SHADOW. Then he poses: hit a quick drop.",
   tellPlain:"Bunty hits to the beat. Keep the rally fast and low.",
   sayWin:"Volume kam karo… main haar gaya!", sayLose:"Request pe smash milega, beta!" };
-OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a-0.6.1/warden-idle-g.png", feet:[300,760], body:700,
+OPPS.warden = { short:"WARDEN", tag:"WARDEN SIR", color:YELLOW, special:"LIGHTS OUT!", img:"wardenIdle", src:"a-0.6.2/warden-idle-g.png", feet:[300,760], body:700,
   tex:{idle:"wardenIdle", windup:"wardenWindup", smash:"wardenSmash"},
   tell:"PRRRT! = Lights Out in 1 s. Follow the glowing shuttle. Then he checks his register: smash the far corner.",
   tellPlain:"Warden Sir plays by the rules: steady and deep. Make him run.",
   sayWin:"Theek hai, theek hai… par sirf 10:30 tak!", sayLose:"Raat ke 10 baje ke baad no badminton!" };
 const COURTS = {
-  colony:{img:"a-0.6.1/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
-  rooftop:{img:"a-0.6.1/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
-  wedding:{img:"a-0.6.1/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
-  hostel:{img:"a-0.6.1/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
-  winter:{img:"a-0.6.1/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
+  colony:{img:"a-0.6.2/court-colony.webp", px:700/6.1, name:"COLONY LANE"},
+  rooftop:{img:"a-0.6.2/court-rooftop.webp", px:740/6.1, name:"ROOFTOP"},
+  wedding:{img:"a-0.6.2/court-wedding.webp", px:740/6.1, name:"WEDDING LAWN"},
+  hostel:{img:"a-0.6.2/court-hostel.webp", px:700/6.1, name:"HOSTEL CORRIDOR"},
+  winter:{img:"a-0.6.2/court-winter.webp", px:700/6.1, name:"WINTER PARK"},
 };
 // goal: k = rally | perfect | smash | special, n = how many. Stars: win, goal, win by 3+.
 const STORY = [
@@ -967,15 +1129,15 @@ function totalStars(){ let got=0,max=0; STORY.forEach((c,ch)=>{ got+=chStars(ch)
 
 // ============================================================ Sound (Web Audio; starts on the first tap)
 const SND_VARIANTS={hit:8, smash:3, soft:3, crowd_cheer:2, squeak:3, land:2, net:2}; // hit/soft: owner's real racket recordings; smash: racket crack, tennis pock, layered
-const SND_FILES=["whistle","whistle_end","airhorn","bassdrop","plane","gong","click","pop","point_won","point_lost","miss","page","whoosh","swing","crowd_big","applause","tick_0","tick_1","crowd_aww","crowd_murmur","win","lose","chapter_win","boss_bgm"];
-const SND_VOL={squeak:-12,whistle:-12,whistle_end:-13,airhorn:-14,bassdrop:-4,plane:-8,crowd_big:-3,applause:-4,tick_0:-5,tick_1:-5,swing:-8,hit:-2,smash:0,soft:-4,net:-3,land:-8,gong:-4,click:-6,back:-6,pop:-12,point_won:-8,point_lost:-9,miss:-10,page:-14,whoosh:-9,crowd_cheer:-5,crowd_aww:-11,win:-7.5,lose:-12,chapter_win:-5.5};
+const SND_FILES=["coin","lobby_bgm","cooker","cyclebell","rickshaw","boing","whistle","whistle_end","airhorn","bassdrop","plane","gong","click","pop","point_won","point_lost","miss","page","whoosh","swing","crowd_big","applause","tick_0","tick_1","crowd_aww","crowd_murmur","win","lose","chapter_win","boss_bgm"];
+const SND_VOL={cooker:-15,cyclebell:-11,rickshaw:-15,boing:-13,squeak:-12,whistle:-12,whistle_end:-13,airhorn:-14,bassdrop:-4,plane:-8,crowd_big:-3,applause:-4,tick_0:-5,tick_1:-5,swing:-8,hit:-2,smash:0,soft:-4,net:-3,land:-8,gong:-4,click:-6,back:-6,pop:-12,point_won:-8,point_lost:-9,miss:-10,page:-14,whoosh:-9,crowd_cheer:-5,crowd_aww:-11,win:-7.5,lose:-12,chapter_win:-5.5};
 let AC=null, murmurSrc=null, wantMurmur=false; const BUF={};
 function unlockAudio(){ initAudio(); if(AC && AC.state==="suspended") AC.resume(); }
 // Creates the audio engine and loads every sound. Browsers keep it silent until the first tap; the Android app may play at once (splash).
 function initAudio(){
   if(AC) return;
   try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
-  const load=(key,file,i)=>fetch("a-0.6.1/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
+  const load=(key,file,i)=>fetch("a-0.6.2/snd/"+file+".ogg").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)))
     .then(buf=>{ const L=(BUF[key]=BUF[key]||[]); if(i===undefined) L.push(buf); else L[i]=buf; if(key==="crowd_murmur") murmur(wantMurmur); if(key==="boss_bgm") bgm(wantBgm); }).catch(()=>{});
   for(const k in SND_VARIANTS) for(let i=0;i<SND_VARIANTS[k];i++) load(k,k+"_"+i,i); // fixed slots: splash picks exact versions
   for(const f of SND_FILES) load(f,f);
@@ -988,7 +1150,7 @@ function sfx(name,vol=0,pitch=1,jit=0.06){
   g.gain.value=Math.pow(10,((SND_VOL[name]??-6)+vol)/20);
   src.connect(g).connect(AC.destination); src.start();
 }
-// Kunicka round-2 music: fast, tense loop (a-0.6.1/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
+// Kunicka round-2 music: fast, tense loop (a-0.6.2/snd/boss_bgm.ogg, composed by tools/make_boss_bgm.js).
 let bgmSrc=null, wantBgm=false;
 function bgm(on){
   wantBgm=on;
@@ -998,7 +1160,7 @@ function bgm(on){
   } else if((!on||SAVE.musicOff) && bgmSrc){ try{bgmSrc.stop();}catch(e){} bgmSrc=null; }
   murmur(wantMurmur); // the boss music takes over from the match music, and hands back when it stops
 }
-// Match music: upbeat 160 BPM track + crowd cheer swells (a-0.6.1/snd/crowd_murmur.ogg, made by tools/make_match_bgm.js). Fades in.
+// Match music: upbeat 160 BPM track + crowd cheer swells (a-0.6.2/snd/crowd_murmur.ogg, made by tools/make_match_bgm.js). Fades in.
 function murmur(on){
   wantMurmur=on; if(bgmSrc) on=false;
   if(on && !SAVE.musicOff && AC && BUF.crowd_murmur && !murmurSrc){
@@ -1013,11 +1175,11 @@ document.addEventListener("click",e=>{ if(e.target.closest("button")) sfx("click
 const IMG={};
 function loadImg(k,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r();};i.onerror=()=>r();i.src=src;});}
 const assetsReady = Promise.all([
-  loadImg("buntyIdle","a-0.6.1/bunty-idle.png"), loadImg("buntyWindup","a-0.6.1/bunty-windup-g.png"), loadImg("buntySmash","a-0.6.1/bunty-smash-g.png"), // -g = in-match copies without the baked-in words
-  loadImg("wardenIdle","a-0.6.1/warden-idle-g.png"), loadImg("wardenWindup","a-0.6.1/warden-windup-g.png"), loadImg("wardenSmash","a-0.6.1/warden-smash-g.png"),
-  loadImg("dboy","a-0.6.1/char-dboy.png"), loadImg("uncle","a-0.6.1/char-uncle.png"), loadImg("dadi","a-0.6.1/char-dadi.png"),
-  loadImg("auntyIdle","a-0.6.1/kunicka-idle.png"), loadImg("auntyWindup","a-0.6.1/kunicka-windup.png"), loadImg("auntySmash","a-0.6.1/kunicka-smash.png"),
-  loadImg("shuttle","a-0.6.1/shuttle.png"),
+  loadImg("buntyIdle","a-0.6.2/bunty-idle.png"), loadImg("buntyWindup","a-0.6.2/bunty-windup-g.png"), loadImg("buntySmash","a-0.6.2/bunty-smash-g.png"), // -g = in-match copies without the baked-in words
+  loadImg("wardenIdle","a-0.6.2/warden-idle-g.png"), loadImg("wardenWindup","a-0.6.2/warden-windup-g.png"), loadImg("wardenSmash","a-0.6.2/warden-smash-g.png"),
+  loadImg("dboy","a-0.6.2/char-dboy.png"), loadImg("uncle","a-0.6.2/char-uncle.png"), loadImg("dadi","a-0.6.2/char-dadi.png"),
+  loadImg("auntyIdle","a-0.6.2/kunicka-idle.png"), loadImg("auntyWindup","a-0.6.2/kunicka-windup.png"), loadImg("auntySmash","a-0.6.2/kunicka-smash.png"),
+  loadImg("shuttle","a-0.6.2/shuttle.png"),
   ...Object.entries(COURTS).map(([k,c])=>loadImg("court_"+k,c.img)),
   document.fonts ? Promise.all([document.fonts.load('40px "Bungee"'),document.fonts.load('600 20px "Fredoka"')]).catch(()=>{}) : null,
 ]);
@@ -1046,7 +1208,7 @@ const OPP=()=>OPPS[G.oppId];
 const timed=()=>G.mode==="story"||G.mode==="quick";
 const TUTOR=()=>G.mode==="tutorial";
 
-function say(big,col,small,isBig,at){G.sticker=big;G.stickerCol=col;G.stickerT=0;G.stickerBig=!!isBig;G.stickerAt=at||null;if(small!==undefined)G.info=small;}
+function say(big,col,small,isBig,at){big=T(big);small=T(small);G.sticker=big;G.stickerCol=col;G.stickerT=0;G.stickerBig=!!isBig;G.stickerAt=at||null;if(small!==undefined)G.info=small;}
 function readyServe(){G.waitingServe=true;G.serveT=TUTOR()?1e9:CFG.serveTimeout;if(!TUTOR()) say("TAP TO SERVE","#ffffff");}
 
 function serve(){
@@ -1113,7 +1275,7 @@ function startSpecial(){
     const dj=G.oppId==="bunty";
     G.hpWarn=G.warnTotal=dj?BOSS.buntyWarn:BOSS.wardenWarn; G.shake=dj?0.4:0.15;
     say(dj?"HAATH UPAR!":"PRRRT!",OPP().color,dj?"Bass Drop in 1 second · watch the shadow":"Lights Out in 1 second · follow the glow",true);
-    if(dj) sfx("airhorn"); else sfx("whistle");
+    if(dj) sfx("airhorn"); else sfx("whistle"); buzz(HAPTIC.warn);
     const target=[away*1.6, dj?4.8:5.4];
     G.hpShot={vel:solve(G.sp,target,dj?-6:-2).vel,zig:-1,speed:dj?BOSS.buntySpeed:BOSS.wardenSpeed};
     return;
@@ -1122,7 +1284,7 @@ function startSpecial(){
     const uncle=G.oppId==="uncle";
     G.hpWarn=G.warnTotal=uncle?BOSS.uncleWarn:BOSS.dadiWarn; G.shake=uncle?0.6:0.3;
     say(OPP().special,OPP().color,"get ready…",true);
-    sfx("gong",-6,uncle?1.3:1.6);
+    sfx("gong",-6,uncle?1.3:1.6); buzz(HAPTIC.warn);
     const target=uncle?[away*1.7,4.6]:[away*1.5,BOSS.dadiDepth];
     G.hpShot={vel:solve(G.sp,target,uncle?-10:BOSS.dadiAngle).vel,zig:-1,speed:uncle?BOSS.uncleSpeed:1};
     return;
@@ -1146,11 +1308,11 @@ function launchSpecial(){
   G.hpWarn=0; G.swing[1]=1;
   launch(G.sp,G.hpShot.vel,-1,G.hpShot.speed,G.hpShot.zig);
   G.special=G.oppId;
-  if(G.oppId==="aunty"){ G.hpFlight=true; G.shake=0.8; G.hitPause=0.06; G.poseT=0.6; G.hot=true; sfx("smash",3,0.85); G.info="Harsh Punishment · 1.6× speed"; }
+  if(G.oppId==="aunty"){ G.hpFlight=true; G.shake=0.8; G.hitPause=0.06; G.poseT=0.6; G.hot=true; sfx("smash",3,0.85); buzz(HAPTIC.harsh); G.info="Harsh Punishment · 1.6× speed"; }
   if(G.oppId==="bunty"||G.oppId==="warden") G.sticker=null;
-  if(G.oppId==="bunty"){ G.wobble=BOSS.buntyWobble; G.shake=0.9; G.hitPause=0.05; G.frozen=BOSS.buntyPose+0.4; G.hot=true; sfx("smash",2,0.8); sfx("bassdrop"); G.info="Bass Drop · watch the shadow"; }
-  else if(G.oppId==="warden"){ G.dark=BOSS.wardenDark; G.frozen=BOSS.wardenCheck+0.4; G.hot=false; sfx("smash",0,0.9); sfx("whoosh",2,0.7); G.info="Lights Out · follow the glow"; }
-  else if(G.oppId==="uncle"){ G.shake=0.6; G.hitPause=0.05; G.frozen=BOSS.uncleFreeze+0.4; G.hot=true; sfx("smash",2,0.9); G.info="Jumping Smash · 1.4× speed"; }
+  if(G.oppId==="bunty"){ G.wobble=BOSS.buntyWobble; G.shake=0.9; G.hitPause=0.05; G.frozen=BOSS.buntyPose+0.4; G.hot=true; sfx("smash",2,0.8); sfx("bassdrop"); buzz(HAPTIC.bass); G.info="Bass Drop · watch the shadow"; }
+  else if(G.oppId==="warden"){ G.dark=BOSS.wardenDark; G.frozen=BOSS.wardenCheck+0.4; G.hot=false; sfx("smash",0,0.9); sfx("whoosh",2,0.7); buzz(HAPTIC.special); G.info="Lights Out · follow the glow"; }
+  else if(G.oppId==="uncle"){ G.shake=0.6; G.hitPause=0.05; G.frozen=BOSS.uncleFreeze+0.4; G.hot=true; sfx("smash",2,0.9); buzz(HAPTIC.special); G.info="Jumping Smash · 1.4× speed"; }
   else { G.hot=false; sfx("soft",0,1.2); G.info="Blessing Drop · it lands short"; }
 }
 
@@ -1234,9 +1396,10 @@ function hit(hitter,shot,aimX,q,off=0,note="",pop=false){
   launch(G.sp,sol.vel,hitter,hitter===-1&&shot===SMASH?CFG.ai.smashPace[G.level]:1,-1);
   G.hot = shot===SMASH && !(hitter===1 && q==="weak") && !pop;
   sfx(G.hot?"smash":((shot===DROP||pop)?"soft":"hit"),0,hitter===1?1:0.92);
+  if(G.hot) buzz(hitter===1?HAPTIC.yourSmash:HAPTIC.oppSmash);
   const kmh=Math.round(sol.speed*3.6);
   if(hitter===1){
-    G.rally++; G.best=Math.max(G.best,G.rally); buzz(q==="perfect"?24:12);
+    G.rally++; G.best=Math.max(G.best,G.rally); if(!G.hot) buzz(q==="perfect"?24:12);
     if(q==="perfect") G.perfects++;
     if(shot===SMASH && q!=="weak") G.smashes++;
     const ms=Math.round(off*1000);
@@ -1702,7 +1865,7 @@ window.addEventListener("keydown",e=>{
 
 // ============================================================ Screens
 const $=id=>document.getElementById(id);
-const LAYERS=["menu","map","pre","panelV","pause","result","intro","pick","shock","ending","settings","howto","privacy","credits"];
+const LAYERS=["shop","menu","map","pre","panelV","pause","result","intro","pick","shock","ending","settings","howto","privacy","credits"];
 let current="menu";
 function show(id){
   current=id;
@@ -1711,7 +1874,9 @@ function show(id){
   $("pauseBtn").hidden = id!==null||tut;
   $("tutSkip").hidden = !tut;
   if(id!==null && id!=="pause") bgm(false);
-  if(id==="menu"){ G=null; murmur(false); refreshMenu(); navStack=[]; }
+  if(id==="menu"){ G=null; murmur(false); refreshMenu(); navStack=[]; if(typeof buildCrew==="function" && CREW.length) buildCrew(); }
+  lobby(id==="menu"||["settings","howto","privacy","credits","shop"].includes(id));
+  if(id==="menu"){ refreshCoins(); setTimeout(()=>{ if(current==="menu" && typeof checkDaily==="function") checkDaily(); },700); }
 }
 function toast(msg,ms=2200){ const t=document.createElement("div"); t.id="toast"; t.textContent=msg; $("stage").appendChild(t); setTimeout(()=>t.remove(),ms); }
 
@@ -1727,13 +1892,16 @@ let lastGame=null;
 $("quickBtn").onclick=()=>{ if(firstTime(()=>openPick("quick"))) return; openPick("quick"); };
 $("surviveBtn").onclick=()=>{ if(firstTime(()=>openPick("survive"))) return; openPick("survive"); };
 // ---------------- Menu, settings and info screens (0.6.1)
-const GAME_VERSION="0.6.1";
+const GAME_VERSION="0.6.2";
 // Fill these in once the MajorBeast Games domain and email exist; empty = the matching buttons stay hidden.
 const LINKS={ privacy:"", email:"", playId:"com.majorbeast.gullybadminton" };
 const ANDROID=!!window.GBAndroid, NO_EXT=!!window.PokiSDK; // Poki: no links out of the game
 function openExt(url){ try{ if(ANDROID) GBAndroid.openUrl(url); else window.open(url,"_blank","noopener"); }catch(e){} }
-function buzz(ms){ if(SAVE.vibOff) return; try{ if(ANDROID) GBAndroid.vibrate(ms); else if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
-function refreshMusic(){ bgm(wantBgm); }
+const HAPTIC={ yourSmash:[0,45], oppSmash:[0,18], warn:[0,30,90,30], special:[0,80], harsh:[0,60,50,140], bass:[0,90,60,90], win:[0,40,70,40,70,120], lose:[0,160] };
+function buzz(ms){ if(SAVE.vibOff) return; try{
+  if(Array.isArray(ms)){ if(ANDROID && GBAndroid.vibratePattern) GBAndroid.vibratePattern(ms.join(",")); else if(ANDROID) GBAndroid.vibrate(ms.filter((v,i)=>i%2).reduce((a,b)=>a+b,0)); else if(navigator.vibrate) navigator.vibrate(ms.slice(1)); }
+  else if(ANDROID) GBAndroid.vibrate(ms); else if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+function refreshMusic(){ bgm(wantBgm); lobby(wantLobby); }
 const NEWS=["Warden Sir took 14 shuttles today. Again.","Smash Uncle says his knee is fine. It is not fine.","Dadi found her glasses. They were on her head.",
   "DJ Bunty's speaker blew a fuse at 2 AM. Neighbours cheer.","Lost shuttle found on a roof. Third one this week.","Local cat steals shuttle mid-rally. Point replayed.",
   "Court fee goes up again. Nobody is surprised.","Kunicka Aunty spotted practising her evil laugh."];
@@ -1750,13 +1918,13 @@ function refreshMenu(){
   $("storyBar").style.width=(done?100:Math.round(p/n*100))+"%";
   $("storyCount").textContent = done ? "★" : `${p} / ${n}`;
   $("storyGo").textContent = done ? "▶ REPLAY" : (p>0||ch>0 ? "▶ CONTINUE" : "▶ PLAY");
-  $("mNews").textContent=pickOne(NEWS); $("mBubble").textContent=pickOne(PEEK);
+  $("mNews").textContent=pickOne(NEWS); $("mBubble").textContent=T(pickOne(PEEK));
   $("mVer").textContent="v"+GAME_VERSION; sndIcon();
 }
 $("sndQuick").onclick=()=>{ const anyOn=!SAVE.sfxOff||!SAVE.musicOff; SAVE.sfxOff=SAVE.musicOff=anyOn; persist(); refreshMusic(); sndIcon(); if(!anyOn) sfx("click"); };
 
 // Screen stack for the sub-screens (settings, how to play, privacy, credits): Back returns to where you came from.
-const SUBS=["settings","howto","privacy","credits"];
+const SUBS=["settings","howto","privacy","credits","shop"];
 var navStack=[]; // var: show() may run before this line
 function openSub(id){ navStack.push(current); show(id); if(id==="settings") refreshSettings(); if(id==="privacy") refreshPrivacy(); if(id==="howto") renderHow(0); if(id==="credits") $("cVer").textContent="Version "+GAME_VERSION; }
 function goBack(){ const to=navStack.pop()||"menu";
@@ -1770,7 +1938,7 @@ function setTg(id,on){ $(id).setAttribute("aria-pressed",String(on)); }
 function setSeg(id,v){ for(const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed",String(x.dataset.v===String(v))); }
 function refreshSettings(){
   setTg("tSfx",!SAVE.sfxOff); setTg("tMusic",!SAVE.musicOff); setTg("tVib",!SAVE.vibOff);
-  setSeg("lvl",SAVE.level); setSeg("ctl",SAVE.controls);
+  setSeg("lvl",SAVE.level); setSeg("ctl",SAVE.controls); setSeg("lng",SAVE.lang);
   $("sMail").hidden=!(LINKS.email && !NO_EXT); $("sRate").hidden=!ANDROID; $("sVer").textContent=GAME_VERSION;
 }
 $("tSfx").onclick=()=>{ SAVE.sfxOff=!SAVE.sfxOff; persist(); refreshSettings(); sfx("click"); };
@@ -1795,18 +1963,18 @@ $("pPolBtn").onclick=()=>openExt(LINKS.privacy);
 // Confirm dialog (sits over the current screen)
 let cfPrev=null, cfDo=null;
 function confirmBox(o){
-  $("cfT").textContent=o.title; $("cfT").className=o.red?"red":""; $("cfP").textContent=o.text||""; $("cfP").hidden=!o.text; $("cfQ").textContent=o.quote||"";
+  $("cfT").textContent=o.title; $("cfT").className=o.red?"red":""; $("cfP").textContent=o.text||""; $("cfP").hidden=!o.text; $("cfQ").textContent=T(o.quote||"");
   $("cfSafe").textContent=o.safe; $("cfDanger").textContent=o.danger; $("cfDanger").className="dno"+(o.red?" red":"");
   cfDo=o.onDanger; cfPrev=current; current="confirm"; $("confirm").hidden=false; sfx("pop",-4);
 }
 function closeConfirm(){ $("confirm").hidden=true; current=cfPrev; }
 $("cfSafe").onclick=closeConfirm;
 $("cfDanger").onclick=()=>{ const f=cfDo; closeConfirm(); if(f) f(); };
-function askReset(){ confirmBox({ title:"WIPE EVERYTHING?", red:true, text:"All your stars and chapters will be deleted from this phone. This can't be undone.",
+function askReset(){ confirmBox({ title:"WIPE EVERYTHING?", red:true, text:"All your stars, chapters, Vartu coins and items will be deleted from this phone. This can't be undone.",
   quote:'Kunicka: "Finally. My gully again!"', safe:"KEEP MY PROGRESS", danger:"Yes, delete everything", onDanger:resetAll }); }
 function resetAll(){
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
-  SAVE={prog:{}, stars:{}, level:1, controls:"swipe"}; persist();
+  SAVE={prog:{}, stars:{}, level:1, controls:"swipe"}; coinInit(); persist(); refreshCoins();
   navStack=[]; show("menu"); toast("Progress reset. Fresh start!");
 }
 function askExit(){ confirmBox({ title:"LEAVING THE GULLY?", quote:'Kunicka: "Running away already, beta?"', safe:"STAY & PLAY", danger:"Exit game",
@@ -1817,14 +1985,14 @@ const RING_HTML=[["#FF3B3B","",""],["#FF9220","rgba(255,146,32,.45)","WEAK"],["#
   .map(([b,f,l],i)=>`<div><div style="border-color:${b};background:${f||"transparent"}"></div>${l||"TOO EARLY"}</div>`).join("");
 const HOW=[
   ["RUN TO THE SHUTTLE","Drag anywhere on the screen to move. Get your player under the green spot before the shuttle lands.",
-   `<img src="a-0.6.1/char-dboy.png" alt="" style="height:min(220px,100%);max-height:220px"><div style="position:absolute;right:16%;top:34%;width:60px;height:60px;border-radius:50%;border:6px solid #2EE66A;background:rgba(46,230,106,.35)"></div>`],
+   `<img src="a-0.6.2/char-dboy.png" alt="" style="height:min(220px,100%);max-height:220px"><div style="position:absolute;right:16%;top:34%;width:60px;height:60px;border-radius:50%;border:6px solid #2EE66A;background:rgba(46,230,106,.35)"></div>`],
   ["SWIPE TO HIT","Each swipe is a different shot. Mix them up so your opponent never knows what is coming.",
    `<div class="hgrid"><div class="hchip"><i>↑</i><b>SMASH</b>swipe up</div><div class="hchip"><i>↓</i><b>LOB</b>swipe down</div><div class="hchip"><i>↔</i><b>DRIVE</b>swipe sideways</div><div class="hchip"><i>●</i><b>DROP</b>just tap</div></div>`],
   ["HIT WHEN IT IS GREEN","A ring shrinks around the shuttle. Its colour tells you what you will get if you hit right now.",`<div class="hrings">${RING_HTML}</div>`],
   ["WATCH YOUR STAMINA","Smashes are strong but tiring. Too tired, and your smash comes out weak. Winning a point gives some back.",
    `<div style="width:min(270px,100%);display:flex;flex-direction:column;gap:14px"><div style="background:#1B1230;border:3px solid #C6FF3D;border-radius:16px;padding:12px"><div style="font:400 13px/1 var(--display);color:#C6FF3D;margin-bottom:8px">STAMINA</div><div style="height:16px;border-radius:99px;background:#3b2d6e;overflow:hidden"><div style="width:38%;height:100%;background:#C6FF3D"></div></div></div><div style="display:flex;gap:10px"><div class="hchip" style="flex:1"><b>SMASH</b>uses a lot</div><div class="hchip" style="flex:1"><b>POINT</b>refills some</div></div></div>`],
   ["BEAT THE SPECIALS","Every gully boss has a special move. Watch for their warning sign, then time your return.",
-   `<img src="a-0.6.1/kunicka-idle.png" alt="" style="height:min(230px,100%);max-height:230px"><div style="position:absolute;left:8%;top:12%;background:#FF3D8B;border:3px solid #1B1230;border-radius:12px;padding:6px 10px;font:400 14px/1 var(--display);transform:rotate(-6deg);box-shadow:0 4px 0 #1B1230">HARSH PUNISHMENT!</div>`]
+   `<img src="a-0.6.2/kunicka-idle.png" alt="" style="height:min(230px,100%);max-height:230px"><div style="position:absolute;left:8%;top:12%;background:#FF3D8B;border:3px solid #1B1230;border-radius:12px;padding:6px 10px;font:400 14px/1 var(--display);transform:rotate(-6deg);box-shadow:0 4px 0 #1B1230">HARSH PUNISHMENT!</div>`]
 ];
 let howI=0;
 function renderHow(i){ howI=Math.max(0,Math.min(HOW.length-1,i)); const [t,p,art]=HOW[howI];
@@ -1839,12 +2007,234 @@ function refreshPause(){
   if(!G) return;
   const tm=timed()?`<em>${Math.floor(Math.ceil(G.timeLeft)/60)}:${String(Math.ceil(G.timeLeft)%60).padStart(2,"0")}</em>`:"";
   $("pScore").innerHTML=`<span class="po">${OPP().short}</span><b>${G.score[1]} : ${G.score[0]}</b><span class="py">YOU</span>${tm}`;
-  $("pTip").textContent=OPP().tellPlain||"Hit when the ring is green.";
+  $("pTip").textContent=T(OPP().tellPlain)||"Hit when the ring is green.";
   setTg("pSfx",!SAVE.sfxOff); setTg("pMusic",!SAVE.musicOff);
   $("pSfx").textContent="Sound "+(SAVE.sfxOff?"OFF":"ON"); $("pMusic").textContent="Music "+(SAVE.musicOff?"OFF":"ON");
   $("quitBtn").textContent = RUN ? "Quit to map" : "Quit to menu";
 }
 $("pSfx").onclick=()=>{ SAVE.sfxOff=!SAVE.sfxOff; persist(); refreshPause(); sfx("click"); };
+// ---------------- Animated menu: lobby music, gully chaos sounds, player doing tricks
+(function rays(){ const c=document.createElement("canvas"); c.width=c.height=512; const x=c.getContext("2d"), n=40;
+  x.fillStyle="#2a1650"; x.fillRect(0,0,512,512); x.fillStyle="#3a1d70";
+  for(let i=0;i<n;i+=2){ x.beginPath(); x.moveTo(256,256); x.arc(256,256,400,i/n*Math.PI*2,(i+1)/n*Math.PI*2); x.closePath(); x.fill(); }
+  $("mRays").style.backgroundImage=`url(${c.toDataURL()})`; })();
+var lobbySrc=null, wantLobby=false; // var: show() can run before this line
+function lobby(on){
+  wantLobby=on;
+  if(on && !SAVE.musicOff && !adPlaying && AC && AC.state==="running" && BUF.lobby_bgm && !lobbySrc){
+    const g=AC.createGain(); g.gain.setValueAtTime(0.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(Math.pow(10,-16/20),AC.currentTime+1.2);
+    lobbySrc=AC.createBufferSource(); lobbySrc.buffer=BUF.lobby_bgm[0]; lobbySrc.loop=true; lobbySrc.connect(g).connect(AC.destination); lobbySrc.start(); lobbySrc._g=g;
+  } else if((!on||SAVE.musicOff) && lobbySrc){ const s=lobbySrc; lobbySrc=null; try{ s._g.gain.setTargetAtTime(0.0001,AC.currentTime,0.15); s.stop(AC.currentTime+0.6); }catch(e){} }
+}
+// The yard crew: our player + two other gully characters wander and do tricks; never the same trick twice in a row.
+const CREW_ALL={ you:{img:"a-0.6.2/char-dboy.png",lines:{}}, uncle:{img:"a-0.6.2/char-uncle.png",lines:{smash:"Jumping smash!",trip:"My knee!"}},
+  dadi:{img:"a-0.6.2/char-dadi.png",lines:{dance:"Shabash!",wave:"Eat something, beta!"}}, bunty:{img:"a-0.6.2/bunty-idle.png",lines:{dance:"Drop the beat!",spin:"Haath upar!"}},
+  warden:{img:"a-0.6.2/warden-idle-g.png",lines:{wave:"PRRRT!",trip:"Who left this here?!"}} };
+const TRICKS=[["juggle",2.0,"Easy peasy!"],["spin",0.9,"Woohoo!"],["dance",2.1,"Gully style!"],["trip",1.6,"Oops!"],["wave",1.5,"Hi!"],["smash",0.8,"SMASH!"]];
+let CREW=[], partyT=16;
+function buildCrew(){
+  const yard=$("yard"); yard.querySelectorAll(".kid,.kbub").forEach(e=>e.remove());
+  const others=Object.keys(CREW_ALL).filter(k=>k!=="you").sort(()=>Math.random()-0.5).slice(0,2);
+  const W=Math.max(200,yard.clientWidth-80);
+  CREW=["you",...others].map((id,i)=>{
+    const b=document.createElement("button"); b.className="kid walk"; b.setAttribute("aria-label",id==="you"?"Your player: tap for a trick":id+": tap for a trick");
+    b.innerHTML=`<div class="kbody"><img src="${CREW_ALL[id].img}" alt=""></div><img class="kshut" src="a-0.6.2/shuttle.png" alt="">`;
+    const bub=document.createElement("div"); bub.className="kbub"; yard.appendChild(b); yard.appendChild(bub);
+    const c={id,el:b,bub,x:W*(0.1+0.4*i),dir:Math.random()<0.5?-1:1,busy:0,next:1.5+i*1.7+Math.random()*2,last:null,speed:34+Math.random()*16};
+    b.onclick=e=>{ e.stopPropagation(); unlockAudio(); if(c.busy<=0.2) crewTrick(c); };
+    return c; });
+}
+// speech bubbles that would overlap are stacked one above the other
+function stackBubbles(){ const W=$("yard").clientWidth-78;
+  const vis=CREW.filter(c=>c.bub.classList.contains("on")).map(c=>({c,l:Math.max(0,Math.min(W-60,c.x)),w:c.bub.offsetWidth,k:-1})).sort((p,q)=>p.l-q.l);
+  for(const v of vis){ let k=0; while(vis.some(o=>o!==v && o.k===k && o.l<v.l+v.w+6 && v.l<o.l+o.w+6)) k++; v.k=k; v.c.bub.style.left=v.l+"px"; v.c.bub.style.bottom=(128+k*34)+"px"; } }
+function crewSay(c,t){ c.bub.textContent=T(t); c.bub.classList.add("on"); stackBubbles(); clearTimeout(c.bub._t); c.bub._t=setTimeout(()=>c.bub.classList.remove("on"),1300); }
+function crewTrick(c,force,quiet){
+  const options=TRICKS.filter(t=>t[0]!==c.last); const tr=force?TRICKS.find(t=>t[0]===force):pickOne(options);
+  if(!tr || tr[0]===c.last && !force) return;
+  c.last=tr[0]; c.el.className="kid t-"+tr[0]; c.busy=tr[1];
+  crewSay(c,(CREW_ALL[c.id].lines[tr[0]])||tr[2]);
+  if(!quiet) sfx("boing",-3,(tr[0]==="trip"?0.7:1)*(c.id==="you"?1:0.85));
+  if(tr[0]==="smash") setTimeout(()=>sfx("smash",-7),300);
+  if(c.id==="warden" && tr[0]==="wave") sfx("whistle",-6);
+}
+function crewParty(){ // everyone dances together; skip anyone who just danced so nobody repeats
+  const free=CREW.filter(c=>c.last!=="dance"); if(free.length<2) return;
+  free.forEach((c,i)=>{ c.busy=0; crewTrick(c,"dance",i>0); }); crewSay(free[0],"Gully party!"); sfx("crowd_cheer",-10);
+}
+let chaosT=4, flyT=6, lobbyLast=0;
+function lobbyTick(now){
+  requestAnimationFrame(lobbyTick);
+  const dt=Math.min(0.05,(now-(lobbyLast||now))/1000); lobbyLast=now;
+  if(current!=="menu" && current!=="confirm") return;
+  if(wantLobby && !lobbySrc) lobby(true);
+  if(!CREW.length) buildCrew();
+  const W=$("yard").clientWidth-78;
+  for(const c of CREW){
+    if(c.busy>0){ c.busy-=dt; if(c.busy<=0){ c.el.className="kid walk"; c.next=2.5+Math.random()*4; } }
+    else { c.x+=c.dir*c.speed*dt; if(c.x<0){c.x=0;c.dir=1;} if(c.x>W){c.x=W;c.dir=-1;} if(Math.random()<0.004) c.dir*=-1;
+      c.next-=dt; if(c.next<=0) crewTrick(c); }
+    c.el.style.transform=`translateX(${c.x.toFixed(1)}px) scaleX(${c.dir})`;
+    c.bub.style.left=Math.max(0,Math.min(W-60,c.x))+"px";
+  }
+  stackBubbles();
+  partyT-=dt; if(partyT<=0){ partyT=18+Math.random()*10; crewParty(); }
+  chaosT-=dt; if(chaosT<=0){ chaosT=7+Math.random()*7; const r=Math.random();
+    if(r<0.45){ const you=CREW.find(c=>c.id==="you"), ask=Math.random()<0.6, d=ask?1500:0;
+      if(ask && you) crewSay(you,"Mummy, khana de do!");
+      setTimeout(()=>{ if(current!=="menu") return; sfx("cooker"); }, d);
+      setTimeout(()=>{ if(current!=="menu") return; const m=$("mMummy"); m.classList.remove("on"); void m.offsetWidth; m.classList.add("on"); }, d+1700); }
+    else if(r<0.75) sfx("cyclebell"); else sfx("rickshaw"); }
+  flyT-=dt; if(flyT<=0){ flyT=8+Math.random()*6; const f=$("mFly"); f.classList.remove("go"); f.style.top=(14+Math.random()*16)+"%"; void f.offsetWidth; f.classList.add("go"); }
+}
+requestAnimationFrame(lobbyTick);
+// ---------------- Vartu coins (V), shop, daily reward. Saved on this device only; no real-money purchases.
+const VC=`<svg class="vc" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#FFC83D" stroke="#1B1230" stroke-width="2.4"/><path d="M9 5.5 L23 5.5 L19 19 h-6 Z" fill="#fff" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6 l1.3 12.5 M18.5 6 l-1.3 12.5" stroke="#1B1230" stroke-width="1.3"/><path d="M11.5 19.5 h9 a4.5 4.5 0 0 1 -9 0 Z" fill="#FF3D8B" stroke="#1B1230" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const EARN={storyWin:20, quickWin:15, loss:5, newStar:25, bossFirst:100, adFree:30, adsPerDay:5};
+const DAILY=[10,15,20,25,30,40,75];
+const COIN_ADS=!PLAT.freeHints; // the public web build has no ads, so no ad-for-coins buttons there
+// Cosmetics: art is a PLACEHOLDER for now ("Art coming soon"); equipping is saved but not drawn in matches yet.
+const TIERS={starter:["STARTER",0],common:["COMMON",500],rare:["RARE",800],epic:["EPIC",1200],legend:["LEGENDARY",2000]};
+const SHOP={
+  racket:[["r0","Plastic Patla","starter","#9ad"],["r1","Tape-Wrapped","common","#c9b38a"],["r2","Neon Lime","rare","#C6FF3D"],["r3","Wedding Gold","epic","#FFC83D"],["r4","DJ Disco","legend","#c38bff"],["r5","Kunicka's Gold Racket","legend","#FF3D8B","Beat Kunicka Aunty first"]],
+  shuttle:[["s0","Feather","starter","#ddd"],["s1","Patched-Up","common","#a7d8c9"],["s2","Paper Rocket","rare","#9fd3ff"],["s3","Snowball","epic","#e8f6ff"],["s4","Flaming Trail","legend","#ff9a3d"]],
+  look:[["l0","Gully Cap","starter","#FF3D8B"],["l1","Backwards Cap","common","#3DD6FF"],["l2","Cool Shades","rare","#444"],["l3","School Uniform","epic","#7fa8ff"],["l4","Superhero Cape","legend","#e33"]],
+  celebrate:[["c0","Simple Cheer","starter","#fff3b0"],["c1","Confetti Pop","common","#ffb3d1"],["c2","Dhol Beats","rare","#ffcf8a"],["c3","Gully Ka Sher Banner","epic","#C6FF3D"],["c4","Fireworks Show","legend","#6a5cff"]] };
+const SHOP_ICON={racket:"🏸",shuttle:"",look:"🧢",celebrate:"🎉"};
+function coinInit(){ if(typeof SAVE.coins!=="number") SAVE.coins=0; SAVE.owned=SAVE.owned||{r0:1,s0:1,l0:1,c0:1}; SAVE.equip=SAVE.equip||{racket:"r0",shuttle:"s0",look:"l0",celebrate:"c0"}; SAVE.bossBeat=SAVE.bossBeat||{}; }
+coinInit();
+function fmtV(n){ return (n||0).toLocaleString("en-IN"); }
+function refreshCoins(bump){ for(const id of ["mCoinN","shopCoinN"]){ const e=$(id); if(e) e.textContent=fmtV(SAVE.coins); }
+  if(bump) for(const id of ["mCoins","shopCoins"]){ const e=$(id); if(e){ e.classList.remove("bump"); void e.offsetWidth; e.classList.add("bump"); } } }
+function addCoins(n,why){ if(n<=0) return; SAVE.coins+=n; persist(); refreshCoins(true); sfx("coin",-6); if(why) toast(`+${n} V · ${why}`); }
+const today=()=>{ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+function adsLeft(){ if(!SAVE.ads||SAVE.ads.d!==today()) SAVE.ads={d:today(),n:0}; return Math.max(0,EARN.adsPerDay-SAVE.ads.n); }
+// Rewarded ad. Preview/APK for now: the stand-in screen in PLAT.reward; Poki: PokiSDK rewardedBreak; APK later: AdMob.
+function coinAd(){ return PLAT.reward().catch(()=>false); }
+
+// Coins for a finished match (called from showResult). Practice and the tutorial pay nothing.
+function matchCoins(win,newStars){
+  if(!G || G.mode==="practice" || TUTOR()) return null;
+  const parts=[]; let n=0;
+  if(win){ const w=G.mode==="story"?EARN.storyWin:EARN.quickWin; n+=w; parts.push("win "+w); } else { n+=EARN.loss; parts.push("played "+EARN.loss); }
+  if(newStars>0){ n+=newStars*EARN.newStar; parts.push(newStars+" new ★ "+newStars*EARN.newStar); }
+  if(win && G.boss && G.mode==="story" && !SAVE.bossBeat[G.oppId]){ SAVE.bossBeat[G.oppId]=1; n+=EARN.bossFirst; parts.push("first boss win "+EARN.bossFirst); }
+  return {n,parts};
+}
+function showMatchCoins(r){
+  const box=$("resCoins"); box.hidden=!r; if(!r) return;
+  SAVE.coins+=r.n; persist(); refreshCoins(); setTimeout(()=>sfx("coin",-6),700);
+  $("resCoinN").textContent="+"+r.n; $("resCoinWhy").textContent=r.parts.join(" · ");
+  const b=$("dblBtn"); b.hidden=!COIN_ADS; b.disabled=false; b.textContent="🎬 DOUBLE IT";
+  b.onclick=()=>{ b.disabled=true; b.textContent="…"; coinAd().then(ok=>{ if(ok){ addCoins(r.n); $("resCoinN").textContent="+"+(r.n*2); b.textContent="DOUBLED ✓"; } else { b.disabled=false; b.textContent="🎬 DOUBLE IT"; } }); };
+}
+
+// Shop
+let shopTab="racket", sureId=null, sureT=0;
+function openShop(){ openSub("shop"); renderShop(); }
+function renderShop(){
+  refreshCoins();
+  const left=adsLeft(), ad=$("shopAd"); ad.hidden=!COIN_ADS; ad.disabled=left<=0;
+  $("shopAdT").innerHTML=left>0?`Watch an ad · get ${EARN.adFree} ${VC}`:"No more free coins today";
+  $("shopAdS").textContent=left>0?`${left} of ${EARN.adsPerDay} left today`:"Come back tomorrow for more";
+  document.querySelectorAll("#shopTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===shopTab));
+  $("shopGrid").innerHTML=SHOP[shopTab].map(([id,name,tier,col,need])=>{
+    const [tn,price]=TIERS[tier], own=!!SAVE.owned[id], eq=SAVE.equip[shopTab]===id, locked=need && !isDone(STORY.length-1);
+    const art=shopTab==="shuttle"?`<img src="a-0.6.2/shuttle.png" alt="">`:SHOP_ICON[shopTab];
+    let btn;
+    if(eq) btn=`<button class="buy on" disabled>EQUIPPED</button>`;
+    else if(own) btn=`<button class="buy own" data-eq="${id}">EQUIP</button>`;
+    else if(locked) btn=`<button class="buy lock" data-lock="${id}">🔒 ${need}</button>`;
+    else if(sureId===id) btn=`<button class="buy sure" data-buy="${id}">TAP TO BUY</button>`;
+    else btn=`<button class="buy${SAVE.coins<price?" poor":""}" data-buy="${id}">${VC}${fmtV(price)}</button>`;
+    return `<div class="item${eq?" eq":""}"><span class="tier t-${tier}">${tn}</span><div class="art" style="--c:${col}">${art}<span class="ph">ART COMING SOON</span></div><div class="nm">${T(name)}</div>${btn}</div>`;
+  }).join("");
+}
+$("shopTabs").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; shopTab=b.dataset.t; sureId=null; sfx("click",-6); renderShop(); };
+$("shopGrid").onclick=e=>{
+  const b=e.target.closest("button"); if(!b||b.disabled) return;
+  if(b.dataset.eq){ SAVE.equip[shopTab]=b.dataset.eq; persist(); sfx("click",-4); buzz(15); renderShop(); return; }
+  if(b.dataset.lock){ toast("Beat Kunicka Aunty in Story to unlock this one"); return; }
+  const id=b.dataset.buy, it=SHOP[shopTab].find(x=>x[0]===id), price=TIERS[it[2]][1];
+  if(SAVE.coins<price){ toast(`You need ${fmtV(price-SAVE.coins)} more V · win matches${COIN_ADS?" or watch an ad":""}`); buzz(30); return; }
+  if(sureId!==id){ sureId=id; clearTimeout(sureT); sureT=setTimeout(()=>{ sureId=null; if(current==="shop") renderShop(); },3000); renderShop(); return; }
+  sureId=null; SAVE.coins-=price; SAVE.owned[id]=1; SAVE.equip[shopTab]=id; persist(); sfx("coin",-4); sfx("crowd_cheer",-12); buzz(HAPTIC.win); toast(`${T(it[1])} is yours!`); renderShop();
+};
+$("shopAd").onclick=()=>{ if(adsLeft()<=0) return; const b=$("shopAd"); b.disabled=true;
+  coinAd().then(ok=>{ if(ok){ adsLeft(); SAVE.ads.n++; addCoins(EARN.adFree,"thanks for watching"); } renderShop(); }); };
+$("mCoins").onclick=()=>{ unlockAudio(); openShop(); };
+$("shopBack").onclick=goBack;
+
+// Daily reward: shown once a day on the menu. Missing a day starts the streak again.
+function checkDaily(){
+  const t=today(); if(SAVE.daily && SAVE.daily.last===t) return;
+  const y=new Date(Date.now()-864e5), ys=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+  const day = SAVE.daily && SAVE.daily.last===ys ? (SAVE.daily.streak%7)+1 : 1;
+  $("dayGrid").innerHTML=DAILY.map((v,i)=>`<div class="${i+1<day?"got":i+1===day?"today":""}${i===6?" big":""}">DAY ${i+1}<b>${VC}${v}</b></div>`).join("");
+  $("dayBtn").innerHTML=`COLLECT +${DAILY[day-1]} ${VC}`; $("dayTxt").textContent=day===1?"Come back every day. Day 7 pays 75 V!":`Day ${day} in a row. Don't break the streak!`;
+  $("dayBtn").onclick=()=>{ SAVE.daily={last:t,streak:day}; persist(); $("daily").hidden=true; addCoins(DAILY[day-1],"daily reward"); };
+  $("daily").hidden=false; sfx("pop",-4);
+}
+// ---------------- Language: Hinglish (Indian version) or English (global). Only dialogue changes; the UI is already English.
+const EN={
+  "Beta, tumse na ho payega!":"Kiddo, you just can't do it!","Point mera, court mera!":"My point, my court!","Itna slow? Ghar jao, beta!":"That slow? Go home, kiddo!",
+  "Chal, ₹50 nikaal!":"Come on, hand over ₹50!","Aunty se panga? Galat kiya!":"Messing with Aunty? Big mistake!","Yeh gully meri hai, beta!":"This gully is mine, kiddo!",
+  "Arre! Yeh toh fluke tha!":"Hey! That was a fluke!","Hmph! Abhi toh shuru hua hai.":"Hmph! I'm only getting started.","Dekh lungi tujhe!":"I'll get you for this!",
+  "Kismat se jeeta, beta.":"Pure luck, kiddo.","Zyada mat ud, beta!":"Don't get cocky, kiddo!",
+  "Ab dekh Aunty ka kamaal!":"Now watch Aunty's magic!","Harsh Punishment aa rahi hai!":"Harsh Punishment incoming!","Sambhal ke, beta!":"Careful, kiddo!",
+  "₹50 per game, beta. Nikaal!":"₹50 per game, kiddo. Pay up!","Tumse na ho payega, beta!":"You just can't do it, kiddo!","Gully meri thi, meri hi rahegi!":"The gully was mine, and it stays mine!",
+  "Jao, pehle Dadi se seekh ke aao!":"Go learn from Dadi first!","Agli baar ₹100 lagenge, beta!":"Next time it's ₹100, kiddo!",
+  "₹50 per game, beta. Pay up!":"₹50 per game, kiddo. Pay up!","Arre! My knees were not ready!":"Oof! My knees were not ready!","Go home, beta. Uncle is still king.":"Go home, kiddo. Uncle is still king.",
+  "Shabash, beta! Now find my glasses.":"Well played, dear! Now find my glasses.","Volume kam karo… main haar gaya!":"Turn the volume down… I lost!",
+  "Request pe smash milega, beta!":"Smashes on request, kiddo!","Theek hai, theek hai… par sirf 10:30 tak!":"Fine, fine… but only till 10:30!",
+  "Raat ke 10 baje ke baad no badminton!":"No badminton after 10 PM!",
+  "Dadi?! Yeh toh cheating hai!":"Dadi?! That's cheating!","Rules mere, court mera!":"My rules, my court!","Ab bhaag, beta, bhaag!":"Now run, kiddo, run!",
+  "Dadi?! Tum yahan kya kar rahi ho?!":"Dadi?! What are you doing here?!","Haan ji? Kitty party mein aa rahi hoon!":"Yes, hello? I'm on my way to the kitty party!",
+  "Yeh Uncle kahan se aa gaya?!":"Where did Uncle come from?!","NAHI! Main nahi haari! Yeh match fixed tha!":"NO! I did NOT lose! That match was fixed!",
+  "Yeh khatam nahi hua! Refund nahi milega… KABHI NAHI!":"This isn't over! No refunds… EVER!",
+  "Then Kunicka Aunty showed up. “₹50 per game, beta!”":"Then Kunicka Aunty showed up. “₹50 per game, kiddo!”",
+  "This gully is MINE, beta!":"This gully is MINE, kiddo!","Court fee is due, beta.":"Court fee is due, kiddo.",
+  'Kunicka: "Running away already, beta?"':'Kunicka: "Running away already, kiddo?"',
+  "Eat something, beta!":"Eat something, dear!","Shabash!":"Well done!","Mummy, khana de do!":"Mom, I'm hungry!",
+  "<b>MUMMY:</b> Khana taiyaar hai!":"<b>MOM:</b> Dinner's ready!",
+  "“Kunicka ne aaj tak ek bhi match fair nahi jeeta.”":"“Kunicka has never won a single match fairly.”" };
+const EN_SUB=[["HAATH UPAR!","HANDS UP!"],["Haath upar!","Hands up!"],["GULLY KA SHER","KING OF THE GULLY"],["Gully Ka Sher","King of the Gully"]];
+function defaultLang(){ try{ const l=(navigator.language||"").toLowerCase(), tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+  return (l.startsWith("hi")||l==="en-in"||tz==="Asia/Kolkata"||tz==="Asia/Calcutta")?"hi":"en"; }catch(e){ return "en"; } }
+if(SAVE.lang!=="en" && SAVE.lang!=="hi") SAVE.lang=defaultLang();
+function T(s){ if(SAVE.lang!=="en" || typeof s!=="string") return s; if(EN[s]!==undefined) return EN[s]; let o=s; for(const [a,b] of EN_SUB) o=o.split(a).join(b); return o; }
+function applyLang(){
+  document.querySelectorAll("[data-tr]").forEach(el=>{ if(el.dataset.orig===undefined) el.dataset.orig=el.innerHTML; el.innerHTML=T(el.dataset.orig); });
+  document.documentElement.lang = SAVE.lang==="en" ? "en" : "en-IN";
+}
+// English bubbles laid over the Hinglish text baked into the story panels: [x,y,w,h] in % of the panel, kind, background, text.
+const PANEL_EN={
+  "panel-01":[[7.6,21.8,54.1,11,"w","#fff","From today, this gully is MINE! ₹50 per game, kiddo."]],
+  "panel-02":[[5.6,17.8,47,11.4,"w","#fff","The gully is for everyone, Aunty. Let's play for it!"]],
+  "panel-03":[[45.4,17.9,50.7,11.4,"y","#fde700","BEAT ME FIRST, KIDDO!"]],
+  "panel-04":[[41.7,10.7,35.9,9.8,"w","#fff","See you on the rooftop!"],[5.2,88.3,47.2,7,"c","#c5ff3a","<b>COLONY LANE: WON BACK</b>Uncle needs a minute. And a lemonade."]],
+  "panel-05":[[44.6,17.3,50.4,10.2,"w","#fff","Kitty party membership, kiddo. Free tea for life."]],
+  "panel-06":[[5.6,13.5,58.1,12.9,"w","#fff","Well played! Want a secret? Kunicka has never won a single match fairly."],[58,90.2,35,4.8,"k","#6d1e46","“See you at the wedding…”"]],
+  "panel-07":[[53.9,23.3,42.8,9.6,"w","#fff","Bunty, full volume! Nobody wins tonight."],[5,39.7,31.9,8.9,"w","#fff","Uh oh… a match against the DJ?"],[6,8,61,3.2,"o","#fc9f1a","Wedding season. Kunicka booked the loudest DJ in town."]],
+  "panel-08":[[20.6,15.9,57.8,11.1,"y","#fde700","YOU'LL DANCE TO MY BEAT… AND LOSE!"]],
+  "panel-09":[[61.1,12.9,29.3,6.8,"y","#fde700","TO THE HOSTEL!"],[15.2,20.6,37.2,9,"w","#fff","Bro… can I get a selfie?"]],
+  "panel-10":[[13.1,17.3,55.9,10.7,"y","#fde700","NO BADMINTON AFTER 10 PM!"]],
+  "panel-11":[[5.9,18.2,46.5,9.6,"w","#fff","Fine, fine… but only till 10:30."]],
+  "panel-12":[[40.9,15.1,55.9,10.4,"y","#fde700","NO MORE PLAYERS. NOW I PLAY MYSELF!"]],
+  "panel-13":[[5,20.3,41.9,9.9,"w","#fff","The gully is for everyone, Aunty. Today's the final."],[58.5,23.4,35.4,6.8,"w","#fff","We'll see, kiddo."]] };
+let panelNow="";
+function renderPanelTx(){
+  const t=$("panelTx"), img=$("panelImg"); const list=SAVE.lang==="en"?PANEL_EN[panelNow]||[]:[];
+  t.innerHTML=list.map(([x,y,w,h,k,bg,tx])=>`<div class="ptx k-${k}" style="left:${x+0.5}%;top:${y+0.5}%;width:${w-1}%;height:${h-1}%;background:${bg}"><span>${tx}</span></div>`).join("");
+  if(!list.length || !img.complete || !img.naturalWidth) return;
+  t.style.left=(img.offsetLeft+4)+"px"; t.style.top=(img.offsetTop+4)+"px"; t.style.width=(img.offsetWidth-8)+"px"; t.style.height=(img.offsetHeight-8)+"px";
+  t.style.setProperty("--pw",(img.offsetWidth-8)+"px");
+  t.querySelectorAll(".ptx").forEach(b=>{ const s=b.firstChild; let f=parseFloat(getComputedStyle(b).fontSize); while(f>6 && (s.scrollHeight>b.clientHeight+1 || s.scrollWidth>b.clientWidth+1)){ f-=0.5; b.style.fontSize=f+"px"; } });
+}
+$("panelImg").addEventListener("load",renderPanelTx);
+window.addEventListener("resize",()=>{ if(current==="panelV") renderPanelTx(); });
+seg("lng",SAVE.lang,v=>{ SAVE.lang=v; applyLang(); refreshMenu(); if(current==="shop") renderShop(); toast(v==="en"?"Language: English":"Language: Hinglish (Indian version)"); });
+applyLang();
 $("pMusic").onclick=()=>{ SAVE.musicOff=!SAVE.musicOff; persist(); refreshPause(); refreshMusic(); };
 $("pSetBtn").onclick=()=>openSub("settings");
 
@@ -1852,8 +2242,48 @@ $("pSetBtn").onclick=()=>openSub("settings");
 // ---------------- Chapter map
 let selected=0;
 function currentChapter(){ for(let i=0;i<STORY.length;i++) if(isOpen(i) && !isDone(i)) return i; let last=0; for(let i=0;i<STORY.length;i++) if(isOpen(i)) last=i; return last; }
-const NODE_POS=[[50,790],[25,640],[73,500],[27,360],[66,225]]; // % across, px down; chapter 1 at the bottom
-const HQ_POS=[50,80];
+const NODE_POS=[[50,840],[26,690],[72,545],[28,400],[68,262]]; // % across, px down; chapter 1 at the bottom
+const HQ_POS=[50,105];
+const LOCK_SVG=`<svg class="lock" viewBox="0 0 42 46" aria-hidden="true"><path d="M11 20v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#1B1230" stroke-width="9" stroke-linecap="round"/><path d="M11 20v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#e9e3ff" stroke-width="4.5" stroke-linecap="round"/><rect x="4" y="19" width="34" height="25" rx="7" fill="#FFC83D" stroke="#1B1230" stroke-width="3.5"/><circle cx="21" cy="29" r="3.6" fill="#1B1230"/><path d="M21 31v6" stroke="#1B1230" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+// The gully at night: a winding road with scenery for each chapter.
+function mapScene(W,pts,d,lit){
+  const X=p=>p/100*W, ink="#1B1230"; let g="";
+  // sky stars (fixed pattern so they don't jump between renders)
+  for(let i=0;i<34;i++){ const x=(i*97%100)/100*W, y=12+(i*53%300), r=i%5?1.4:2.4; g+=`<circle class="tw" cx="${x.toFixed(0)}" cy="${y}" r="${r}" fill="#fff" style="animation-delay:-${(i*0.37%2.6).toFixed(2)}s"/>`; }
+  g+=`<circle cx="${X(84)}" cy="58" r="20" fill="#fff6c8"/><circle cx="${X(84)+8}" cy="52" r="18" fill="#140a30"/>`; // crescent moon
+  // road: ink edge, asphalt, dashed centre line; lit part gets lime dashes
+  g+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="40" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#2c2354" stroke-width="32" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-dasharray="14 14" stroke-linecap="round"/>
+    <path d="${lit}" fill="none" stroke="#4a3a8f" stroke-width="32" stroke-linecap="round"/><path d="${lit}" fill="none" stroke="#C6FF3D" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round"/>`;
+  const house=(x,y,w,h,c,roof)=>{ let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${ink}" stroke-width="3"/><path d="M${x-5},${y} L${x+w/2},${y-roof} L${x+w+5},${y} Z" fill="#5b2aa8" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`;
+    for(let wx=x+8;wx<x+w-12;wx+=18) for(let wy=y+8;wy<y+h-12;wy+=20) s+=`<rect x="${wx}" y="${wy}" width="10" height="11" fill="${(wx+wy)%3?"#FFC83D":"#3a2a66"}" stroke="${ink}" stroke-width="2"/>`; return s; };
+  // ch1 Colony Lane: houses + street lamp
+  const [c1x,c1y]=pts[0];
+  g+=house(X(4),c1y+30,60,56,"#3DD6FF",22)+house(X(80),c1y+20,64,66,"#FF3D8B",24);
+  g+=`<path d="M${X(17)},${c1y+90} V${c1y+10} q0,-10 12,-10" fill="none" stroke="${ink}" stroke-width="5"/><circle cx="${X(17)+14}" cy="${c1y+2}" r="7" fill="#fff6c8" stroke="${ink}" stroke-width="3"/><circle cx="${X(17)+14}" cy="${c1y+2}" r="22" fill="#fff6c8" opacity=".15"/>`;
+  // ch2 Rooftop: water tank + TV antenna
+  const [c2x,c2y]=pts[1];
+  g+=`<rect x="${X(66)}" y="${c2y-6}" width="44" height="40" rx="8" fill="#2a2a3a" stroke="${ink}" stroke-width="3"/><path d="M${X(66)},${c2y+6} h44 M${X(66)},${c2y+20} h44" stroke="#4a4a60" stroke-width="3"/><rect x="${X(66)-6}" y="${c2y+34}" width="56" height="8" fill="#5b2aa8" stroke="${ink}" stroke-width="3"/>`;
+  g+=`<path d="M${X(88)},${c2y+40} V${c2y-34} M${X(88)-16},${c2y-26} h32 M${X(88)-12},${c2y-14} h24 M${X(88)-8},${c2y-2} h16" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`;
+  // ch3 Wedding Lawn: string of coloured bulbs + tent
+  const [c3x,c3y]=pts[2], bx0=X(4), bx1=X(48), cols=["#FF3D8B","#FFC83D","#C6FF3D","#3DD6FF"];
+  g+=`<path d="M${bx0},${c3y-40} Q${(bx0+bx1)/2},${c3y+10} ${bx1},${c3y-40}" fill="none" stroke="${ink}" stroke-width="2.5"/>`;
+  for(let i=1;i<10;i++){ const t=i/10, x=(1-t)*(1-t)*bx0+2*t*(1-t)*(bx0+bx1)/2+t*t*bx1, y=(1-t)*(1-t)*(c3y-40)+2*t*(1-t)*(c3y+10)+t*t*(c3y-40);
+    g+=`<circle class="bulb" cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" r="5" fill="${cols[i%4]}" stroke="${ink}" stroke-width="2" style="animation-delay:-${(i*0.31).toFixed(2)}s"/>`; }
+  g+=`<path d="M${X(8)},${c3y+62} L${X(22)},${c3y+18} L${X(36)},${c3y+62} Z" fill="#FFC83D" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M${X(22)},${c3y+18} V${c3y+62}" stroke="#FF3D8B" stroke-width="4"/>`;
+  // ch4 Hostel: tall block with a few lit windows
+  const [c4x,c4y]=pts[3];
+  g+=`<rect x="${X(64)}" y="${c4y-56}" width="${X(17)}" height="118" fill="#3a2a66" stroke="${ink}" stroke-width="3"/><rect x="${X(64)-4}" y="${c4y-64}" width="${X(17)+8}" height="10" fill="#5b2aa8" stroke="${ink}" stroke-width="3"/>`;
+  for(let r=0;r<4;r++) for(let k=0;k<3;k++) g+=`<rect x="${X(67)+k*X(9)}" y="${c4y-46+r*27}" width="${X(5.5)}" height="15" fill="${(r*3+k)%4===1?"#3DD6FF":(r+k)%3?"#1f1640":"#FFC83D"}" stroke="${ink}" stroke-width="2"/>`;
+  // ch5 Winter Park: pines + falling snow
+  const [c5x,c5y]=pts[4];
+  for(const [px,sc] of [[X(10),1],[X(24),.8],[X(36),.65]]) g+=`<path d="M${px},${c5y-48*sc} l${22*sc},${38*sc} h${-10*sc} l${16*sc},${28*sc} h${-56*sc} l${16*sc},${-28*sc} h${-10*sc} Z" fill="#2E9E6A" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/><path d="M${px-12*sc},${c5y-12*sc} l${12*sc},${-20*sc} l${12*sc},${20*sc}" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`;
+  for(let i=0;i<14;i++) g+=`<circle class="snow" cx="${(i*41%100)/100*W}" cy="${c5y-90+(i*17%60)}" r="${i%3?2:3}" fill="#fff" style="animation-delay:-${(i*0.43).toFixed(2)}s"/>`;
+  // Kunicka HQ: sweeping spotlights
+  const [hx,hy]=pts[5];
+  g+=`<path class="beam" d="M${hx-70},${hy+60} l-40,-170 h60 Z" fill="#FF3D8B" opacity=".18"/><path class="beam" d="M${hx+70},${hy+60} l-20,-170 h60 Z" fill="#FFC83D" opacity=".16" style="animation-delay:-2.5s"/>`;
+  return `<svg class="scene" aria-hidden="true">${g}</svg>`;
+}
 function renderMap(){
   const path=$("path"), W=path.clientWidth||360;
   const [got]=totalStars(); $("starTotal").textContent=`${got} stars`;
@@ -1865,9 +2295,8 @@ function renderMap(){
   // Lit part of the path: up to the current chapter.
   let lit=`M${pts[0][0]},${pts[0][1]+120} L${pts[0][0]},${pts[0][1]}`;
   for(let i=1;i<=cur;i++){const a=pts[i-1],b=pts[i],my=(a[1]+b[1])/2; lit+=` C${a[0]},${my} ${b[0]},${my} ${b[0]},${b[1]}`;}
-  let html=`<svg aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 22"/>
-    <path d="${lit}" fill="none" stroke="#C6FF3D" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 22"/></svg>`;
-  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a-0.6.1/kunicka-idle.png" alt=""></span><span class="nm">KUNICKA HQ</span></button>`;
+  let html=mapScene(W,pts,d,lit);
+  html+=`<button class="node hq" style="left:${pts[5][0]}px;top:${pts[5][1]}px" data-hq="1"><span class="disc"><img src="a-0.6.2/kunicka-idle.png" alt=""></span><span class="plate"><span class="nm">KUNICKA HQ</span><span class="st">FINAL BOSS</span></span></button>`;
   STORY.forEach((c,i)=>{
     const open=isOpen(i), done=isDone(i), n=matchStages(i).length;
     const cls=["node", open?"":"locked", i===cur&&open?"cur":"", i===selected?"sel":""].join(" ");
@@ -1875,11 +2304,12 @@ function renderMap(){
     if(i===cur && open && !done){ const ms=matchStages(i), p=prog(i); const k=ms.filter(x=>x<p).length; chip=`<span class="chip">${p===0?"NEW":"MATCH "+Math.min(k+1,n)+"/"+n}</span>`; }
     if(done) chip=`<span class="chip" style="background:var(--teal)">WON ✓</span>`;
     const ms=matchStages(i), won=ms.filter(x=>x<prog(i)||(SAVE.stars[i+"-"+x]||0)>0).length;
-    const st = n? `${"★".repeat(won)}<span style="opacity:.35">${"★".repeat(n-won)}</span> WINS ${won}/${n}` : "COMING SOON";
+    const st = n? `<i>${"★".repeat(won)}<span style="opacity:.3">${"★".repeat(n-won)}</span></i> ${won}/${n} WINS` : "COMING SOON";
+    const bossImg=OPPS[c.boss]?OPPS[c.boss].src:"";
     html+=`<button class="${cls}" style="left:${pts[i][0]}px;top:${pts[i][1]}px" data-ch="${i}" aria-label="Chapter ${i+1}, ${c.title}">
-      ${chip}<span class="disc" style="background-image:url(${COURTS[c.court].img})"></span><span class="nm">${c.title}</span><span class="st">${st}</span></button>`;
+      ${chip}<span class="disc" style="background-image:url(${COURTS[c.court].img})">${open?"":LOCK_SVG}${bossImg?`<span class="boss"><img src="${bossImg}" alt=""></span>`:""}</span><span class="plate"><span class="nm">${c.title}</span><span class="st">${st}</span></span></button>`;
   });
-  html+=`<img class="avatar" src="a-0.6.1/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
+  html+=`<img class="avatar" src="a-0.6.2/char-dboy.png" alt="" style="left:${pts[cur][0]+(pts[cur][0]<W/2?70:-70)}px;top:${pts[cur][1]+30}px">`;
   path.innerHTML=html;
   updateMapInfo();
   // Bring the current chapter into view.
@@ -1901,7 +2331,9 @@ function updateMapInfo(){
 $("path").addEventListener("click",e=>{
   const b=e.target.closest(".node"); if(!b) return;
   if(b.dataset.hq){ $("mapInfo").textContent="Kunicka Aunty's HQ. Win back every gully, then beat her at Winter Park."; return; }
-  selected=+b.dataset.ch; renderMap();
+  selected=+b.dataset.ch;
+  if(!isOpen(selected)){ buzz(30); sfx("back",-6); renderMap(); const nb=document.querySelector('.node[data-ch="'+selected+'"]'); if(nb){ nb.classList.add("shake"); } return; }
+  sfx("click",-6); renderMap();
 });
 $("mapBack").onclick=()=>show("menu");
 $("playBtn").onclick=()=>{ if(!isOpen(selected)) return; startChapter(selected); };
@@ -1937,7 +2369,7 @@ function chapterWon(ch){
 // ---------------- Story panel
 function showPanel(img){
   show("panelV");
-  const el=$("panelImg"); el.classList.remove("in"); el.src=`a-0.6.1/${img}.webp`; void el.offsetWidth; el.classList.add("in");
+  const el=$("panelImg"), tx=$("panelTx"); panelNow=img; tx.innerHTML=""; el.classList.remove("in"); tx.classList.remove("in"); el.src=`a-0.6.2/${img}.webp`; void el.offsetWidth; el.classList.add("in"); tx.classList.add("in"); renderPanelTx();
   sfx("page"); panelReadyAt=performance.now()+450;
 }
 let panelReadyAt=0;
@@ -1951,7 +2383,7 @@ function showPre(o){
   $("preOpp").src=op.src; $("preName").textContent=op.tag;
   $("preStage").textContent=o.stageName;
   requestAnimationFrame(()=>{ const n=$("preName"); $("pre").style.setProperty("--stage-top",(n.offsetTop+n.offsetHeight+8)+"px"); });
-  $("preTell").textContent = o.specials ? op.tell : op.tellPlain;
+  $("preTell").textContent = T(o.specials ? op.tell : op.tellPlain);
   $("preGoal").textContent = o.goal.t;
   $("preGest").innerHTML = o.twoThumb
     ? `<div><i>👍</i>Drag: run</div><div><i>⭕</i>Get in the ring</div><div><i>🏸</i>Auto-hit</div><div><i>🟢</i>Green = in reach</div>`
@@ -2013,15 +2445,18 @@ function matchTitle(win,margin){
   return "GULLY HERO";
 }
 function showResult(win){
+  buzz(win?HAPTIC.win:HAPTIC.lose);
   const margin=Math.abs(G.score[0]-G.score[1]), met=goalMet(G.goal);
   const stars = win ? 1+(met?1:0)+(margin>=3?1:0) : 0;
+  const prevStars = (RUN && G.mode==="story") ? (SAVE.stars[RUN.ch+"-"+RUN.st]||0) : stars;
+  showMatchCoins(matchCoins(win, Math.max(0,stars-prevStars)));
   if(RUN && win){ const key=RUN.ch+"-"+RUN.st; SAVE.stars[key]=Math.max(SAVE.stars[key]||0,stars); persist(); }
   const op=OPP();
   $("result").classList.toggle("lose",!win);
   $("resTitle").textContent = win ? (G.mode==="story"&&G.boss?"GULLY WON!":"YOU WIN!") : `${op.short} WINS!`;
   $("resStars").innerHTML=[0,1,2].map(i=>`<span class="${i<stars?"on":""}" style="animation-delay:${0.3+i*0.25}s">★</span>`).join("");
-  $("resName").textContent=`"${matchTitle(win,margin)}"`;
-  $("resSay").textContent = G&&G.finalBoss ? (win?"Yeh khatam nahi hua! Refund nahi milega… KABHI NAHI!":pickOne(TAUNT.loss)) : (win?op.sayWin:op.sayLose);
+  $("resName").textContent=`"${T(matchTitle(win,margin))}"`;
+  $("resSay").textContent = T(G&&G.finalBoss ? (win?"Yeh khatam nahi hua! Refund nahi milega… KABHI NAHI!":pickOne(TAUNT.loss)) : (win?op.sayWin:op.sayLose));
   $("resHeckle").hidden = !(win && G.oppId!=="aunty" && !TUTOR());
   $("resImg").src=op.src; $("resImg").style.transform = win?"rotate(10deg)":"rotate(0deg)";
   const rows=[["Score",`${G.score[0]} : ${G.score[1]}`],["Perfect hits",G.perfects],["Longest rally",G.best],["Smashes won",G.smashes]];
@@ -2077,7 +2512,7 @@ function tutCatch(){
 let afterTutorial=null, introTimers=[];
 // True when this player hasn't seen the tutorial yet: plays it, then runs next().
 function firstTime(next){ if(SAVE.tutDone) return false; afterTutorial=next; playIntro(); return true; }
-function cap(t){ const c=$("introCap"); c.textContent=t; c.style.animation="none"; void c.offsetWidth; c.style.animation=""; }
+function cap(t){ const c=$("introCap"); c.textContent=T(t); c.style.animation="none"; void c.offsetWidth; c.style.animation=""; }
 function playIntro(){
   introTimers.forEach(clearTimeout); introTimers=[];
   const L=$("intro"); show("intro"); L.className="layer b1"; $("introGo").hidden=true;
@@ -2261,7 +2696,7 @@ function drawHeckle(vw,vh){
 }
 function taunt(t,force){
   if(!force && G.time-G.tauntT<4) return;
-  G.taunt={t,life:2.6}; G.tauntT=G.time;
+  G.taunt={t:T(t),life:2.6}; G.tauntT=G.time;
 }
 function drawTaunt(){
   if(!G.taunt) return;
@@ -2370,7 +2805,7 @@ $("hintBtn").onclick=()=>{
 // ---- Ending
 let endingTimer=0, endTimers=[];
 const nextDefault=$("nextBtn").onclick;
-function endBubble(t){ const b=$("endBubble"); b.classList.remove("on"); b.textContent=t; if(t){ void b.offsetWidth; b.classList.add("on"); } }
+function endBubble(t){ const b=$("endBubble"); b.classList.remove("on"); b.textContent=T(t); if(t){ void b.offsetWidth; b.classList.add("on"); } }
 function endCap(t){ const c=$("endCap"); c.textContent=t; c.style.animation="none"; void c.offsetWidth; c.style.animation=""; }
 function playEnding(){
   endTimers.forEach(clearTimeout); endTimers=[];
