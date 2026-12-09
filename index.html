@@ -748,7 +748,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <div class="layer scroll" id="privacy" hidden>
     <div class="shead"><button class="sq back" id="privBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>PRIVACY &amp; DATA</h1></div>
     <div class="sbody">
-      <div class="pcard plime"><h2>SAVED ON THIS PHONE ONLY</h2><p>Your stars and chapters stay on this device. No account, no sign-in. We never ask for your name or email.</p></div>
+      <div class="pcard plime"><h2>SAVED ON THIS PHONE ONLY</h2><p id="pSaveTxt">Your stars and chapters stay on this device. No account, no sign-in. We never ask for your name or email.</p></div>
       <div class="pcard" id="pAds" hidden><h2>ADS KEEP THE GULLY FREE</h2><p>Our ad partner may use your device's advertising ID to choose ads. You can change how it is used at any time.</p><button class="pbtn pyellow" id="pAdBtn">Ad privacy choices</button></div>
       <div class="pcard" id="pPol" hidden><h2>PRIVACY POLICY</h2><p>The full details, in plain words.</p><button class="pbtn pblue" id="pPolBtn">Read the privacy policy ↗</button></div>
       <div class="pcard"><h2>DELETE YOUR DATA</h2><p>Reset progress wipes everything this game saved. Uninstalling the game does the same.</p><button class="pbtn ppink" id="pReset">Reset progress</button></div>
@@ -2461,6 +2461,7 @@ $("sReset").onclick=$("pReset").onclick=()=>askReset();
 
 // Privacy
 function refreshPrivacy(){
+  if(!ANDROID&&!NO_EXT) $("pSaveTxt").textContent="Your stars and chapters stay on this device. No account, no sign-in. We never ask for your name. Your email only if you choose to join the Google Play beta waitlist, and only to send you the invite.";
   $("pAds").hidden=!PLAT.adChoices; $("pPol").hidden=!(LINKS.privacy && !NO_EXT);
   $("pMail").hidden=!(LINKS.email && !NO_EXT); $("pMailAddr").textContent=LINKS.email;
 }
