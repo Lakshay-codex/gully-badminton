@@ -408,7 +408,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .pbtn{align-self:flex-start;margin-top:4px;border:3px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);padding:10px 12px;font:700 14px/1 var(--body);color:var(--ink);cursor:pointer;min-height:44px}
 .pyellow{background:var(--yellow)} .pblue{background:var(--blue)} .ppink{background:var(--pink);color:#fff}
 .clogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:4px}
-.clogo img{width:200px;transform:rotate(-3deg)}
+.clogo img{width:min(280px,78vw);transform:rotate(-3deg)}
 .clogo span{font:700 14px/1 var(--body);color:var(--muted)}
 .clogo b{background:var(--pink);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font:400 15px/1 var(--display);transform:rotate(2deg);box-shadow:0 4px 0 var(--ink)}
 .crow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font:600 14px/1.3 var(--body)}
@@ -636,7 +636,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .t-collector{background:linear-gradient(90deg,#FFC83D,#FF3D8B);color:#fff}
 .kstk{position:absolute;bottom:24px;right:5px;transform:rotate(9deg);background:#fff;color:#d8283f;border:2px dashed #d8283f;border-radius:6px;padding:3px 6px;font:400 9px/1.15 var(--display);text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.3);z-index:2;display:flex;flex-direction:column;align-items:center;gap:1px}
 .kstk s{color:#1B1230;font-size:10px;display:flex;align-items:center;gap:2px;text-decoration-thickness:2px;text-decoration-color:#d8283f}.kstk s svg{width:10px;height:10px}
-#menu .logo{width:min(172px,46%)!important}.clogo img{width:150px!important}
+#menu .logo{width:min(172px,46%)!important}.clogo img{width:210px!important}
 .item .art svg{width:84px;height:84px;display:block}
 .t-boss{background:linear-gradient(90deg,#FF3D8B,#7B3FE4);color:#fff}
 </style>
@@ -761,7 +761,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   <div class="layer scroll" id="credits" hidden>
     <div class="shead"><button class="sq back" id="credBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1>CREDITS</h1></div>
     <div class="sbody">
-      <div class="clogo"><img src="a-0.6.4/logo-round.png" alt="Gully Badminton"><span id="cVer"></span><b>A MAJORBEAST GAME</b></div>
+      <div class="clogo"><img src="a-0.6.4/logo.png" alt="Gully Badminton"><span id="cVer"></span><b>A MAJORBEAST GAME</b></div>
       <p class="sh">THE CREW</p>
       <div class="scard">
         <div class="crow"><span>Game, story &amp; art direction</span><b>MajorBeast</b></div>
@@ -1000,7 +1000,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
   </div>
 </div>
 
-<script>window.GB_PLATFORM={freeHints:true};</script>
+<script>window.GB_PLATFORM={freeHints:true};window.GB_GC="gullybadminton";</script>
 <script>
 "use strict";
 const CFG = {
@@ -1196,6 +1196,25 @@ let SAVE={prog:{}, stars:{}, level:1, controls:"swipe", muted:false};
 try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); if(s) SAVE={...SAVE,...s}; }catch(e){}
 if(SAVE.muted){ SAVE.sfxOff=SAVE.musicOff=true; } delete SAVE.muted; // 0.6.1: one mute became separate sound and music switches
 function persist(){ try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }catch(e){} }
+// ---- Web stats (GoatCounter): no cookies, no IDs, no personal data. Only the public web build sets
+// window.GB_GC; the Play app and Poki never send anything. Each event is just a name, e.g. "web/play-story".
+const GC_CODE=(!window.GBAndroid && !window.PokiSDK && window.GB_GC) || "";
+const GC_SRC=/itch\.(io|zone)$/.test(location.hostname)?"itch":"web";
+function gcSend(path,isEvent,extra){ if(!GC_CODE) return; try{
+  const p=new URLSearchParams(Object.assign({p:path,t:path,e:isEvent?"true":"false",s:screen.width+","+screen.height+","+(devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)},extra||{}));
+  const u="https://"+GC_CODE+".goatcounter.com/count?"+p;
+  if(!(navigator.sendBeacon && navigator.sendBeacon(u))) new Image().src=u; }catch(e){} }
+function track(ev){ gcSend(GC_SRC+"/"+ev,true); }
+const GC_T0=Date.now(); let gcSentLen=false;
+function gcStart(){ if(!GC_CODE) return;
+  gcSend("/"+(GC_SRC==="itch"?"itch":""),false,{r:document.referrer||"",q:location.search||""}); // the visit, with where it came from (?ref=insta etc.)
+  const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);
+  if(!SAVE.gcFirst){ SAVE.gcFirst=day; SAVE.gcLast=day; persist(); track("new-player"); }
+  else if(SAVE.gcLast!==day){ const d=day-SAVE.gcFirst; SAVE.gcLast=day; persist(); track(d<=1?"back-day-1":d<=7?"back-day-2-7":"back-day-8-plus"); }
+  // how long this visit lasted, sent once when the tab is hidden or closed
+  const len=()=>{ if(gcSentLen) return; gcSentLen=true; const m=(Date.now()-GC_T0)/60000; track(m<1?"stayed-under-1-min":m<5?"stayed-1-5-min":m<15?"stayed-5-15-min":"stayed-15-min-plus"); };
+  addEventListener("pagehide",len); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") len(); });
+}
 const prog=ch=>SAVE.prog[ch]||0;
 const nStages=ch=>STORY[ch].stages.length;
 const isDone=ch=>nStages(ch)>0 && prog(ch)>=nStages(ch);
@@ -1270,6 +1289,7 @@ const auto = location.hash==="#autotest";
 
 // o: {mode:"story"|"quick"|"survive", opp, level, secs, specials, boss, court, goal, stageName}
 function newGame(o){
+  if(o && o.mode && !o.noTrack) track("play-"+o.mode);
   G = {
     ...o, oppId: o.opp, controls: o.twoThumb?"twothumb":SAVE.controls, px: COURTS[o.court].px, stick:null, stickUI:null, wobble:0, dark:0, phase:1, lostRow:0, kTaps:[], phone:0, phoneUsed:false, uncleOn:0, uncleUsed:false, uncleBoost:false, oppSkip:false, taunt:null, tauntT:-9, blessed:false, dadiOn:0, dadiN:0, dadiNext:0, dadiPos:null,
     sp:[0,-4.5,1], sv:[0,0,0], flying:false, atNet:false, steps:0, acc:0, fscale:1, zig:-1,
@@ -2453,7 +2473,44 @@ $("tMusic").onclick=()=>{ SAVE.musicOff=!SAVE.musicOff; persist(); refreshSettin
 $("tVib").onclick=()=>{ SAVE.vibOff=!SAVE.vibOff; persist(); refreshSettings(); buzz(40); };
 $("sHow").onclick=()=>openSub("howto");
 $("sTut").onclick=()=>{ navStack=[]; afterTutorial=()=>show("menu"); playIntro(); };
-$("sMail").onclick=()=>openExt("mailto:"+LINKS.email+"?subject="+encodeURIComponent("Gully Badminton "+GAME_VERSION));
+// Contact support: the email draft already carries the phone details we need to fix a problem.
+// Nothing is sent by the game; the player sees the draft and can edit or delete any line before sending.
+let UA_HI=null; try{ if(!ANDROID && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+  navigator.userAgentData.getHighEntropyValues(["model","platformVersion"]).then(v=>UA_HI=v).catch(()=>{}); }catch(e){}
+function gbSize(b){ return b>0 ? (b/1073741824).toFixed(1)+" GB" : "unknown"; }
+function supportDetails(){
+  const ua=navigator.userAgent||"", L=[], chrome=(ua.match(/Chrome\/([\d.]+)/)||[])[1];
+  const scr=Math.round(screen.width*(devicePixelRatio||1))+" x "+Math.round(screen.height*(devicePixelRatio||1))+" px";
+  if(ANDROID){ let d={}; try{ if(GBAndroid.deviceInfo) d=JSON.parse(GBAndroid.deviceInfo()); }catch(e){}
+    L.push("Game: Gully Badminton "+GAME_VERSION+" (Play Store app"+(d.appCode?", build "+d.appCode:"")+")");
+    L.push("Phone: "+((d.maker||"")+" "+(d.model||"unknown")).trim());
+    L.push("Android: "+(d.android||"?")+(d.sdk?" (API "+d.sdk+")":""));
+    L.push("RAM: "+gbSize(d.ramTotal)+" ("+gbSize(d.ramFree)+" free"+(d.lowRam?", low-RAM phone":"")+")");
+    L.push("Storage: "+gbSize(d.romTotal)+" ("+gbSize(d.romFree)+" free)");
+    L.push("Screen: "+(d.screen?d.screen+" px, "+d.dpi+" dpi":scr));
+    if(d.abi) L.push("Chip: "+d.abi);
+    L.push("WebView: "+(chrome?"Chrome "+chrome:"unknown"));
+    L.push("Language: "+(d.lang||navigator.language||"?"));
+  } else {
+    const os=(ua.match(/Android [\d.]+/)||ua.match(/iPhone OS [\d_]+|CPU OS [\d_]+/)||ua.match(/Windows NT [\d.]+|Mac OS X [\d_.]+|CrOS|Linux/)||["unknown OS"])[0].replace(/_/g,".");
+    const model=(UA_HI&&UA_HI.model)||((ua.match(/Android [\d.]+; ([^;)]+)/)||[])[1]||"").replace(/^K$/,"");
+    const br=(ua.match(/(Edg|SamsungBrowser|OPR|Firefox|CriOS|Chrome|Version)\/[\d.]+/)||["unknown"])[0].replace("Version/","Safari ").replace("/"," ");
+    L.push("Game: Gully Badminton "+GAME_VERSION+" (web)");
+    L.push("Device: "+(model?model+", ":"")+os);
+    L.push("RAM: "+(navigator.deviceMemory?"about "+navigator.deviceMemory+" GB":"unknown (the browser doesn't say)"));
+    L.push("Screen: "+scr+" ("+window.innerWidth+" x "+window.innerHeight+" in the game)");
+    L.push("Browser: "+br);
+    L.push("Language: "+(navigator.language||"?"));
+  }
+  L.push("Sound: "+(SAVE.sfxOff?"off":"on")+", music "+(SAVE.musicOff?"off":"on"));
+  return L.join("\n");
+}
+function openSupport(){
+  track("support-opened");
+  const body="Hi MajorBeast team,\n\n(Tell us what happened here. A screenshot helps a lot!)\n\n\n\n---- Phone details (added by the game to help us fix it; you can delete any line) ----\n"+supportDetails()+"\n";
+  openExt("mailto:"+LINKS.email+"?subject="+encodeURIComponent("Gully Badminton "+GAME_VERSION+" – support")+"&body="+encodeURIComponent(body));
+}
+$("sMail").onclick=openSupport;
 $("sRate").onclick=()=>openExt("market://details?id="+LINKS.playId);
 $("sPriv").onclick=()=>openSub("privacy");
 $("sCred").onclick=()=>openSub("credits");
@@ -2461,7 +2518,7 @@ $("sReset").onclick=$("pReset").onclick=()=>askReset();
 
 // Privacy
 function refreshPrivacy(){
-  if(!ANDROID&&!NO_EXT) $("pSaveTxt").textContent="Your stars and chapters stay on this device. No account, no sign-in. We never ask for your name. Your email only if you choose to join the Google Play beta waitlist, and only to send you the invite.";
+  if(!ANDROID&&!NO_EXT) $("pSaveTxt").textContent="Your stars and chapters stay on this device. No account, no sign-in. We never ask for your name. Your email only if you choose to join the Google Play beta waitlist, and only to send you the invite. Visits are counted anonymously, with no cookies.";
   $("pAds").hidden=!PLAT.adChoices; $("pPol").hidden=!(LINKS.privacy && !NO_EXT);
   $("pMail").hidden=!(LINKS.email && !NO_EXT); $("pMailAddr").textContent=LINKS.email;
 }
@@ -2694,16 +2751,16 @@ function renderCrowd(){ const got=V25.nbUnlocked(), s=SAVE.nb||{};
 const BETA_FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSc3t2275wRjCIsbjYVaYOnnkATSoV5x5x0Q5dhXgn06wC2vQA/formResponse", field:"entry.2087615688"}; // url: https://docs.google.com/forms/d/e/<id>/formResponse, field: entry.<number>
 function betaShow(on){ $("beta").hidden=!on; if(on){ const done=!!SAVE.betaJoined; $("btForm").hidden=done; $("btDone").hidden=!done; $("btErr").hidden=true; if(!done) setTimeout(()=>$("btEmail").focus(),60); } }
 function betaRefresh(){ const b=$("betaBtn"); b.hidden=ANDROID||NO_EXT; $("betaBtnS").textContent=SAVE.betaJoined?"YOU'RE ON THE LIST":"BETA WAITLIST"; }
-$("betaBtn").onclick=()=>{ unlockAudio(); sfx("click",-4); betaShow(true); };
+$("betaBtn").onclick=()=>{ unlockAudio(); sfx("click",-4); betaShow(true); track("waitlist-opened"); };
 $("btBack").onclick=()=>{ sfx("click",-4); betaShow(false); };
 $("btEmail").onkeydown=e=>{ if(e.key==="Enter") $("btGo").click(); };
 $("btGo").onclick=()=>{ const em=$("btEmail").value.trim(), err=$("btErr");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ err.textContent="Please enter a valid email address."; err.hidden=false; return; }
   const b=$("btGo"); b.disabled=true; b.textContent="…";
-  const done=()=>{ SAVE.betaJoined=1; persist(); b.disabled=false; b.textContent="JOIN THE BETA"; $("btForm").hidden=true; $("btDone").hidden=false; betaRefresh(); sfx("crowd_cheer",-8); buzz(HAPTIC.win); };
+  const done=()=>{ SAVE.betaJoined=1; persist(); track("waitlist-joined"); b.disabled=false; b.textContent="JOIN THE BETA"; $("btForm").hidden=true; $("btDone").hidden=false; betaRefresh(); sfx("crowd_cheer",-8); buzz(HAPTIC.win); };
   if(!BETA_FORM.url){ done(); return; } // preview: nothing is sent
   fetch(BETA_FORM.url,{method:"POST",mode:"no-cors",body:new URLSearchParams({[BETA_FORM.field]:em})}).then(done).catch(()=>{ b.disabled=false; b.textContent="JOIN THE BETA"; err.textContent="Couldn't send. Check your internet and try again."; err.hidden=false; }); };
-betaRefresh();
+betaRefresh(); gcStart();
 const NB_ADS=10;
 function nbAdTap(c){ SAVE.nbAds=SAVE.nbAds||{}; const b=document.querySelector(`[data-nbad="${c}"]`); if(b) b.disabled=true;
   coinAd().then(ok=>{ if(ok){ SAVE.nbAds[c]=(SAVE.nbAds[c]||0)+1; if(SAVE.nbAds[c]>=NB_ADS){ SAVE.nb=SAVE.nb||{}; SAVE.nb[c]=1; V25.refreshCrowd&&V25.refreshCrowd(); toast(V25.NB_NAME[V25.NB_OF[c]].toUpperCase()+T(" JOINED YOUR CROWD!")+" 🎉",2600); sfx("crowd_cheer",-6);
@@ -2994,12 +3051,9 @@ function matchTitle(win,margin){
   return "GULLY HERO";
 }
 function showResult(win){
-  if(G && G.newNb){ const n=G.newNb; G.newNb=null; setTimeout(()=>{ toast(V25.NB_NAME[n].toUpperCase()+T(" JOINED YOUR CROWD! They'll cheer for you in every match."),3600); sfx("crowd_cheer",-6); },1100);
-    if(V25.nbUnlocked().length===5 && !SAVE.nbAll){ SAVE.nbAll=1; persist(); setTimeout(()=>{ addCoins(200,T("the whole mohalla is on your side!")); toast(T("NEW TITLE: MOHALLA FAVOURITE"),3200); },5000); } }
-  if(G && G.newNb){ const n=G.newNb; G.newNb=null; setTimeout(()=>{ toast(V25.NB_NAME[n].toUpperCase()+T(" JOINED YOUR CROWD! They'll cheer for you in every match."),3600); sfx("crowd_cheer",-6); },1100);
-    if(V25.nbUnlocked().length===5 && !SAVE.nbAll){ SAVE.nbAll=1; persist(); setTimeout(()=>{ toast(T("NEW TITLE: MOHALLA FAVOURITE"),3200); },5000); } }
   if(G && G.newNb){ const n=G.newNb; G.newNb=null; setTimeout(()=>{ toast(V25.NB_NAME[n].toUpperCase()+T(" JOINED YOUR CROWD!")+" 🎉",3000); sfx("crowd_cheer",-6); },1100);
     if(V25.nbUnlocked().length===5 && !SAVE.nbAll){ SAVE.nbAll=1; persist(); setTimeout(()=>{ toast(T("NEW TITLE: MOHALLA FAVOURITE"),3200); },5000); } }
+  if(G){ track((G.mode||"match")+(win?"-win":"-lose")); if(win && RUN && G.mode==="story" && !RUN.replay) track("story-cleared-ch"+RUN.ch+"-st"+RUN.st); }
   buzz(win?HAPTIC.win:HAPTIC.lose);
   const margin=Math.abs(G.score[0]-G.score[1]), met=goalMet(G.goal);
   const stars = win ? 1+(met?1:0)+(margin>=3?1:0) : 0;
