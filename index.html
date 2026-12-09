@@ -434,6 +434,18 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .hrings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(310px,100%);text-align:center;font:700 11px/1.1 var(--body)}
 .hrings div div{width:52px;height:52px;border-radius:50%;box-sizing:border-box;border:6px solid;margin:0 auto 6px}
 /* confirm dialog */
+.playbeta{align-self:center;display:flex;align-items:center;gap:10px;background:#000;color:#fff;border:2px solid #9b8fc0;border-radius:12px;padding:7px 16px 7px 12px;cursor:pointer;text-align:left;position:relative;z-index:2}
+.playbeta small{display:block;font:700 10px/1 var(--body);letter-spacing:.1em;color:var(--lime)}
+.playbeta b{display:block;font:600 18px/1.1 var(--body)}
+.playbeta:active{transform:translateY(2px)}
+#beta{background:rgba(20,10,40,.8);align-items:center;justify-content:center;z-index:20;overflow-y:auto}
+#beta .dlg{margin-block:56px 20px}
+.btlab{display:block;text-align:left;font:700 13px/1 var(--body);margin:6px 0 6px}
+#btEmail{width:100%;box-sizing:border-box;border:3px solid var(--ink);border-radius:12px;padding:12px;font:600 16px/1 var(--body);color:var(--ink);background:#fff}
+#btEmail:focus{outline:3px solid var(--purple);outline-offset:1px}
+.bterr{color:#c2185b!important;font-size:13px!important;margin:6px 0 0!important}
+.btsmall{display:block;font:500 12px/1.35 var(--body);color:#5b4a86;margin-top:8px}
+#btForm{display:flex;flex-direction:column;gap:6px}
 #confirm{background:rgba(20,10,40,.8);align-items:center;justify-content:center;z-index:20}
 .dlg{position:relative;width:min(316px,86%);background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:54px 18px 18px;display:flex;flex-direction:column;gap:10px;text-align:center;margin-top:40px}
 .dface{position:absolute;left:50%;top:-44px;width:84px;height:84px;margin-left:-42px;border-radius:50%;border:4px solid var(--pink);background:#fff;overflow:hidden;box-sizing:border-box}
@@ -679,6 +691,7 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
         <button class="tile tblue" id="surviveBtn"><img src="a-0.6.4/shuttle.png" alt=""><span><b>PRACTICE</b><small>No timer, no pressure</small></span></button>
       </div>
       <div class="news"><span>GULLY NEWS</span><b id="mNews"></b></div>
+      <button class="playbeta" id="betaBtn" hidden aria-label="Join the Google Play beta"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6L21 12.6c.4-.2.4-.9 0-1.2L4.9 2C4.5 1.8 4 2.1 4 2.6z" fill="#C6FF3D" stroke="#1B1230" stroke-width="1.6" stroke-linejoin="round"/></svg><span><small id="betaBtnS">BETA WAITLIST</small><b>Google Play</b></span></button>
       <div class="sig bigsig">Made with <span>❤</span> by MajorBeast</div>
       <small class="ver" id="mVer"></small>
       <div class="yard" id="yard"><div class="ground"></div></div>
@@ -786,6 +799,25 @@ button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       <h2 id="dayT">DAILY REWARD</h2><p id="dayTxt"></p>
       <div class="days" id="dayGrid"></div>
       <button class="big-btn lime" id="dayBtn">COLLECT</button>
+    </div>
+  </div>
+
+  <!-- Google Play beta waitlist (web build only) -->
+  <div class="layer" id="beta" hidden>
+    <div class="dlg" role="dialog" aria-labelledby="btT">
+      <div class="dface"><img src="a-0.6.4/kunicka-idle.png" alt="Kunicka Aunty"></div>
+      <div id="btForm">
+        <h2 id="btT">Coming soon to Google Play</h2>
+        <p>Gully Badminton is coming to the Play Store. Before that, we're testing it with a few players.</p>
+        <p class="dq">Join the beta: leave the email of the Google account on your phone's Play Store and we'll send you an invite.</p>
+        <label class="btlab" for="btEmail">Your email</label>
+        <input id="btEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" maxlength="120">
+        <p class="bterr" id="btErr" hidden></p>
+        <button class="big-btn lime" id="btGo">JOIN THE BETA</button>
+        <small class="btsmall">We'll only email you about the beta. Your email is never shown to other players. Under 13? Ask a parent to sign up for you.</small>
+      </div>
+      <div id="btDone" hidden><h2>You're on the list! 🎉</h2><p>Watch your inbox for the Play Store invite. Till then, keep beating Kunicka here.</p></div>
+      <button class="dno" id="btBack">BACK</button>
     </div>
   </div>
 
@@ -2657,6 +2689,20 @@ function renderCrowd(){ const got=V25.nbUnlocked(), s=SAVE.nb||{};
   $("nbGrid").innerHTML=V25.COURT_ORDER.map(c=>{ const k=V25.NB_OF[c], on=!!s[c], nm=V25.NB_NAME[k];
     return `<div class="nbcard ${on?"":"lock"}"><div class="nbpic" style="background-image:linear-gradient(#1a112966,#1a112966),url(${COURTS[c].img})"><img src="a-0.6.4/n/${k}_cheer.png" alt="${on?nm:T("Locked")}"></div><span class="nbtag">${on?T("IN YOUR CROWD"):"🔒 "+T("LOCKED")}</span><div class="nbname">${on?nm:"???"}</div><div class="nbct">${on?T("In your crowd"):T("Win")+" "+NB_COURT_NAME[c]+" "+T("in Story")}</div>${(on||!COIN_ADS)?"":`<div class="nbor">${T("or")}</div><button class="nbad" data-nbad="${c}" onclick="nbAdTap('${c}')">📺 ${T("Watch ads")} · ${(SAVE.nbAds||{})[c]||0}/${NB_ADS}</button><div class="nbbar"><i style="width:${(((SAVE.nbAds||{})[c]||0)/NB_ADS*100)|0}%"></i></div>`}</div>`; }).join("");
   $("nbBonus").innerHTML=got.length===5?"<b>"+T("MOHALLA FAVOURITE")+"</b> · "+T("the whole mohalla is on your side!"):T("Collect all 5 to become")+" <b>"+T("Mohalla Favourite")+"</b>. "+(COIN_ADS?T("Finish Story mode to win them, or watch 10 ads for each one."):T("Win every court in Story mode to bring them all.")); }
+// ---- Google Play beta waitlist (web only). Emails go to the owner's Google Form (Sheet). Fill in after the form exists.
+const BETA_FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLSc3t2275wRjCIsbjYVaYOnnkATSoV5x5x0Q5dhXgn06wC2vQA/formResponse", field:"entry.2087615688"}; // url: https://docs.google.com/forms/d/e/<id>/formResponse, field: entry.<number>
+function betaShow(on){ $("beta").hidden=!on; if(on){ const done=!!SAVE.betaJoined; $("btForm").hidden=done; $("btDone").hidden=!done; $("btErr").hidden=true; if(!done) setTimeout(()=>$("btEmail").focus(),60); } }
+function betaRefresh(){ const b=$("betaBtn"); b.hidden=ANDROID||NO_EXT; $("betaBtnS").textContent=SAVE.betaJoined?"YOU'RE ON THE LIST":"BETA WAITLIST"; }
+$("betaBtn").onclick=()=>{ unlockAudio(); sfx("click",-4); betaShow(true); };
+$("btBack").onclick=()=>{ sfx("click",-4); betaShow(false); };
+$("btEmail").onkeydown=e=>{ if(e.key==="Enter") $("btGo").click(); };
+$("btGo").onclick=()=>{ const em=$("btEmail").value.trim(), err=$("btErr");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ err.textContent="Please enter a valid email address."; err.hidden=false; return; }
+  const b=$("btGo"); b.disabled=true; b.textContent="…";
+  const done=()=>{ SAVE.betaJoined=1; persist(); b.disabled=false; b.textContent="JOIN THE BETA"; $("btForm").hidden=true; $("btDone").hidden=false; betaRefresh(); sfx("crowd_cheer",-8); buzz(HAPTIC.win); };
+  if(!BETA_FORM.url){ done(); return; } // preview: nothing is sent
+  fetch(BETA_FORM.url,{method:"POST",mode:"no-cors",body:new URLSearchParams({[BETA_FORM.field]:em})}).then(done).catch(()=>{ b.disabled=false; b.textContent="JOIN THE BETA"; err.textContent="Couldn't send. Check your internet and try again."; err.hidden=false; }); };
+betaRefresh();
 const NB_ADS=10;
 function nbAdTap(c){ SAVE.nbAds=SAVE.nbAds||{}; const b=document.querySelector(`[data-nbad="${c}"]`); if(b) b.disabled=true;
   coinAd().then(ok=>{ if(ok){ SAVE.nbAds[c]=(SAVE.nbAds[c]||0)+1; if(SAVE.nbAds[c]>=NB_ADS){ SAVE.nb=SAVE.nb||{}; SAVE.nb[c]=1; V25.refreshCrowd&&V25.refreshCrowd(); toast(V25.NB_NAME[V25.NB_OF[c]].toUpperCase()+T(" JOINED YOUR CROWD!")+" 🎉",2600); sfx("crowd_cheer",-6);
